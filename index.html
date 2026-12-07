@@ -1635,7 +1635,7 @@
       </div>
     </section>
 
-    <!-- Lead Capture / Application Section (Crisp Alabaster Contrast) -->
+<!-- Lead Capture / Application Section (Crisp Alabaster Contrast) -->
     <section class="apply-section section-light" id="apply">
       <div class="container apply-grid">
         <div class="apply-info reveal">
@@ -1664,7 +1664,7 @@
         </div>
 
         <div class="form-card-wrapper reveal" style="--delay: 0.12s;">
-          <form class="lead-form" id="leadForm" novalidate>
+          <form class="lead-form p360-universal-form" id="leadForm" novalidate>
             <div class="form-header">
               <h3>Book Your Strategy Consultation</h3>
               <p>Complete the brief below to lock in your priority review.</p>
@@ -1676,11 +1676,9 @@
             </div>
 
             <div class="form-group">
-              <label for="fullName">Mobile no <span class="req">*</span></label>
-              <input type="text" id="Mobile_no" name="mobile_no" placeholder="e.g., +919876543210" required />
+              <label for="mobile">Mobile no <span class="req">*</span></label>
+              <input type="tel" id="mobile" name="mobile" placeholder="e.g., +919876543210" required />
             </div>
-            
-
 
             <div class="form-row">
               <div class="form-group">
@@ -1689,15 +1687,15 @@
               </div>
 
               <div class="form-group">
-                <label for="linkedinUrl">LinkedIn Profile URL <span class="req">*</span></label>
-                <input type="url" id="linkedinUrl" name="linkedinUrl" placeholder="https://linkedin.com/in/username" />
+                <label for="linkedin">LinkedIn Profile URL <span class="req">*</span></label>
+                <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/username" required />
               </div>
             </div>
 
             <div class="form-group">
-              <label for="programSelect">Select Program <span class="req">*</span></label>
+              <label for="program">Select Program <span class="req">*</span></label>
               <div class="select-wrapper">
-                <select id="programSelect" name="program" required>
+                <select id="program" name="program" required>
                   <option value="" disabled selected>Choose an engagement track...</option>
                   <option value="LinkedIn Management Program">LinkedIn Management Program (Flagship)</option>
                   <option value="Job-Ready Program">Job-Ready Program (Career Acceleration)</option>
@@ -1707,8 +1705,8 @@
             </div>
 
             <div class="form-group">
-              <label for="message">Current Goal / Target Role or Revenue Objective <span class="req">*</span></label>
-              <textarea id="message" name="message" rows="3" placeholder="Tell us about your target role, industry, or personal branding goals..." required></textarea>
+              <label for="goal">Current Goal / Target Role or Revenue Objective <span class="req">*</span></label>
+              <textarea id="goal" name="goal" rows="3" placeholder="Tell us about your target role, industry, or personal branding goals..." required></textarea>
             </div>
 
             <button type="submit" class="btn btn-gold btn-block submit-btn" id="submitBtn">
@@ -1727,7 +1725,7 @@
               </div>
               <div>
                 <strong>Application Received by Prevoxa360</strong>
-                <p>Thank you! Our senior strategist is reviewing your LinkedIn profile and will reach out shortly.</p>
+                <p>Thank you and you can directly contact us on whatsapp 9411433295.</p>
               </div>
             </div>
           </form>
@@ -1766,12 +1764,14 @@
       <p class="footer-sub">Executive Personal Branding &amp; Career Acceleration</p>
     </div>
   </footer>
-
-  <script>
+<script>
     // ========================================================================
     // CONFIGURATION: Replace with your deployed Google Apps Script Web App URL
     // ========================================================================
-    const SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzNP_HwHRXLOEEtE_6j6rKELEez6iKfWNd4wbAYiiw4DTYvT95LTOneCjjLU0ZIJhBp/exec';
+    const WHATSAPP_NUMBER = '9411433295';
+
+    captureUniversalTracking();
 
     document.addEventListener('DOMContentLoaded', () => {
       const yearEl = document.getElementById('currentYear');
@@ -1784,13 +1784,46 @@
       initLeadFormSubmission();
     });
 
+    function captureUniversalTracking() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+
+        utmKeys.forEach((key) => {
+          const val = params.get(key);
+          if (val) {
+            sessionStorage.setItem('p360_' + key, val);
+          }
+        });
+
+        const clickId = params.get('gclid') || params.get('fbclid') || params.get('li_fat_id') || '';
+        if (clickId) {
+          sessionStorage.setItem('p360_click_id', clickId);
+        }
+
+        if (!sessionStorage.getItem('p360_referrerUrl') && document.referrer) {
+          sessionStorage.setItem('p360_referrerUrl', document.referrer);
+        }
+      } catch (err) {
+        // Ignore storage restrictions in private browsing modes
+      }
+    }
+
+    function getStoredTracking(key) {
+      try {
+        return sessionStorage.getItem('p360_' + key) || '';
+      } catch (err) {
+        return '';
+      }
+    }
+
     function initNavbar() {
       const navbar = document.getElementById('navbar');
       const hamburger = document.getElementById('hamburger');
       const navLinks = document.getElementById('navLinks');
 
       window.addEventListener('scroll', () => {
-        navbar.classList.toggle('scrolled', window.scrollY > 24);
+        if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 24);
       }, { passive: true });
 
       if (hamburger && navLinks) {
@@ -1858,7 +1891,7 @@
 
     function initProgramAutoSelect() {
       const triggers = document.querySelectorAll('[data-select-program]');
-      const programSelect = document.getElementById('programSelect');
+      const programSelect = document.getElementById('programSelect') || document.getElementById('program');
 
       triggers.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1875,31 +1908,39 @@
 
     function initLeadFormSubmission() {
       const form = document.getElementById('leadForm');
+      if (!form) return;
+
       const submitBtn = document.getElementById('submitBtn');
-      const btnText = submitBtn.querySelector('.btn-text');
+      const btnText = submitBtn ? submitBtn.querySelector('.btn-text') : null;
       const formError = document.getElementById('formError');
       const formSuccess = document.getElementById('formSuccess');
 
-      if (!form) return;
-
       form.addEventListener('submit', async (e) => {
         e.preventDefault();
-        formError.hidden = true;
-        formSuccess.hidden = true;
+        if (formError) formError.hidden = true;
+        if (formSuccess) formSuccess.hidden = true;
         clearInvalidStates(form);
 
-        const fullName = form.fullName.value.trim();
-        const email = form.email.value.trim();
-        const linkedinUrl = form.linkedinUrl.value.trim();
-        const program = form.program.value.trim();
-        const message = form.message.value.trim();
+        const mobileField = form.mobile || form.mobile_no;
+        const linkedinField = form.linkedin || form.linkedinUrl;
+        const goalField = form.goal || form.message;
+
+        const fullName = form.fullName ? form.fullName.value.trim() : '';
+        const mobile = mobileField ? mobileField.value.trim() : '';
+        const email = form.email ? form.email.value.trim() : '';
+        const linkedin = linkedinField ? linkedinField.value.trim() : '';
+        const program = form.program ? form.program.value.trim() : '';
+        const goal = goalField ? goalField.value.trim() : '';
+
+        const cleanPhoneDigits = mobile.replace(/[^0-9]/g, '');
 
         const errors = [];
         if (!fullName) { markInvalid(form.fullName); errors.push('Full Name'); }
+        if (!mobile || cleanPhoneDigits.length < 10) { markInvalid(mobileField); errors.push('valid Mobile No'); }
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { markInvalid(form.email); errors.push('valid Email Address'); }
-        if (!linkedinUrl || !linkedinUrl.toLowerCase().includes('linkedin.com')) { markInvalid(form.linkedinUrl); errors.push('valid LinkedIn Profile URL'); }
+        if (!linkedin || !linkedin.toLowerCase().includes('linkedin.com')) { markInvalid(linkedinField); errors.push('valid LinkedIn Profile URL'); }
         if (!program) { markInvalid(form.program); errors.push('Program Selection'); }
-        if (!message) { markInvalid(form.message); errors.push('Current Goal / Message'); }
+        if (!goal) { markInvalid(goalField); errors.push('Current Goal / Message'); }
 
         if (errors.length > 0) {
           showError(`Please provide your ${errors.join(', ')}.`);
@@ -1913,53 +1954,74 @@
 
         setLoading(true);
 
-        try {
-          const formData = new FormData();
-          formData.append('timestamp', new Date().toISOString());
-          formData.append('fullName', fullName);
-          formData.append('email', email);
-          formData.append('linkedinUrl', linkedinUrl);
-          formData.append('program', program);
-          formData.append('message', message);
+        const payload = {
+          fullName: fullName,
+          email: email,
+          mobile: mobile,
+          linkedin: linkedin,
+          program: program,
+          goal: goal,
+          currentUrl: window.location.href,
+          pageTitle: document.title,
+          referrerUrl: getStoredTracking('referrerUrl') || document.referrer || 'Direct',
+          utm_source: getStoredTracking('utm_source'),
+          utm_medium: getStoredTracking('utm_medium'),
+          utm_campaign: getStoredTracking('utm_campaign'),
+          utm_term: getStoredTracking('utm_term'),
+          utm_content: getStoredTracking('utm_content'),
+          click_id: getStoredTracking('click_id'),
+          userAgent: navigator.userAgent
+        };
 
-          const response = await fetch(SCRIPT_URL, {
+        try {
+          await fetch(SCRIPT_URL, {
             method: 'POST',
-            body: formData,
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
           });
 
-          if (!response.ok) {
-            throw new Error(`Server responded with status ${response.status}`);
-          }
-
-          const result = await response.json();
-          if (result.status === 'success') {
-            form.reset();
+          form.reset();
+          if (formSuccess) {
             formSuccess.hidden = false;
+            formSuccess.innerHTML =
+              '<div class="success-checkmark">' +
+              '<svg viewBox="0 0 52 52" aria-hidden="true">' +
+              '<circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none" />' +
+              '<path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8" />' +
+              '</svg>' +
+              '</div>' +
+              '<div>' +
+              '<strong>Application Received by Prevoxa360</strong>' +
+              `<p>Thank you and you can directly contact us on whatsapp <a href="https://wa.me/91${WHATSAPP_NUMBER}" target="_blank" rel="noopener">${WHATSAPP_NUMBER}</a>.</p>` +
+              '</div>';
             formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          } else {
-            throw new Error(result.message || 'Submission failed.');
           }
         } catch (err) {
           console.error('Lead submission error:', err);
-          showError('We could not submit your request right now. Please try again or connect with us directly on LinkedIn.');
+          showError(`We could not submit your request right now. Thank you and you can directly contact us on whatsapp ${WHATSAPP_NUMBER}.`);
         } finally {
           setLoading(false);
         }
       });
 
       function setLoading(isLoading) {
+        if (!submitBtn) return;
         submitBtn.classList.toggle('is-loading', isLoading);
         submitBtn.disabled = isLoading;
-        btnText.textContent = isLoading ? 'Submitting Application...' : 'Submit Application';
+        if (btnText) {
+          btnText.textContent = isLoading ? 'Submitting Application...' : 'Submit Application';
+        }
       }
 
       function showError(msg) {
+        if (!formError) return;
         formError.textContent = msg;
         formError.hidden = false;
       }
 
       function markInvalid(field) {
-        field.classList.add('input-invalid');
+        if (field && field.classList) field.classList.add('input-invalid');
       }
 
       function clearInvalidStates(formEl) {
