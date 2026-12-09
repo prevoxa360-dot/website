@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://www.prevoxa360.com/sitemap.xml

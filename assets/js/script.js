@@ -172,7 +172,12 @@
         if (!fullName) { markInvalid(form.fullName); errors.push('Full Name'); }
         if (!mobile || cleanPhoneDigits.length < 10) { markInvalid(mobileField); errors.push('valid Mobile No'); }
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { markInvalid(form.email); errors.push('valid Email Address'); }
-        if (!linkedin || !linkedin.toLowerCase().includes('linkedin.com')) { markInvalid(linkedinField); errors.push('valid LinkedIn Profile URL'); }
+        const isLinkedInTrack = /linkedin/i.test(program);
+        if (linkedin && !linkedin.toLowerCase().includes('linkedin.com')) {
+          markInvalid(linkedinField); errors.push('valid LinkedIn Profile URL');
+        } else if (isLinkedInTrack && !linkedin) {
+          markInvalid(linkedinField); errors.push('LinkedIn Profile URL');
+        }
         if (!program) { markInvalid(form.program); errors.push('Program Selection'); }
         if (!goal) { markInvalid(goalField); errors.push('Current Goal / Message'); }
 
@@ -211,11 +216,15 @@
           await fetch(SCRIPT_URL, {
             method: 'POST',
             mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            // text/plain is a CORS-safelisted content type and works with
+            // Apps Script doPost(e) when the server parses e.postData.contents as JSON.
+            headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
             body: JSON.stringify(payload)
           });
 
           form.reset();
+          window.location.href = '/thank-you/';
+          return;
           if (formSuccess) {
             formSuccess.hidden = false;
             formSuccess.innerHTML =
@@ -226,8 +235,8 @@
               '</svg>' +
               '</div>' +
               '<div>' +
-              '<strong>Application Received by Prevoxa360</strong>' +
-              `<p>Thank you and you can directly contact us on whatsapp <a href="https://wa.me/91${WHATSAPP_NUMBER}" target="_blank" rel="noopener">${WHATSAPP_NUMBER}</a>.</p>` +
+              '<strong>Request sent to Prevoxa360</strong>' +
+              `<p>Your browser has sent the request. For time-sensitive enquiries, you can also reach us on WhatsApp: <a href="https://wa.me/91${WHATSAPP_NUMBER}" target="_blank" rel="noopener">${WHATSAPP_NUMBER}</a>.</p>` +
               '</div>';
             formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
           }
