@@ -27,7 +27,7 @@
   ============================================================ */
 
   const P360_CONFIG = Object.freeze({
-    SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbzNP_HwHRXLOEEtE_6j6rKELEez6iKfWNd4wbAYiiw4DTYvT95LTOneCjjLU0ZIJhBp/exec',
+    SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbwYjFRXPYZ64jfLBR2D-pDuJYYMSC0d_YhKHvBSy13KC7YiO2xoP9Go4_ib3ZXBU511/exec',
     WHATSAPP_NUMBER: '9411433295',
     TIMEZONE: 'Asia/Kolkata',
     THANK_YOU_URL: '/thank-you/',
