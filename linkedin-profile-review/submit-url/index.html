@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font-family:'DM Sans',Arial,sans-serif;color:#14213d;line-height:1.65;background:#f7fafc}h1{font-family:Manrope,Arial,sans-serif;color:#0b1120}.wrap{max-width:640px;margin:auto;padding:44px 22px}.card{background:#fff;border-radius:18px;padding:30px;box-shadow:0 18px 45px rgba(11,17,32,.14)}label{font-weight:700;font-size:14px;display:block;margin:14px 0 6px}input{width:100%;padding:13px 14px;border:1px solid #cfd9e6;border-radius:10px;font-size:16px}.cta{display:block;text-align:center;background:#d4a72c;color:#0b1120;font-weight:800;font-size:18px;padding:16px;border-radius:12px;text-decoration:none;margin-top:22px;border:0;width:100%;cursor:pointer}.logo{font-family:Manrope;font-weight:800;font-size:24px}.logo span{color:#d4a72c}.small{font-size:13px;opacity:.75}</style><title>Submit Your LinkedIn URL | Prevoxa360</title></head><body><div class="wrap">
+<div class="logo">Prevoxa<span>360</span></div>
+<div class="card"><h1>Payment Done? Submit Your LinkedIn URL</h1>
+<p>Share your profile link so our expert can start your section-by-section review. Your report will be delivered within <strong>24 hours</strong>.</p>
+<form id="urlForm">
+<label>Your Name *</label><input name="name" required placeholder="Full name">
+<label>Mobile Number (WhatsApp) *</label><input name="mobile" required inputmode="tel" placeholder="+91 98765 43210">
+<label>Current Designation *</label><input name="designation" required placeholder="e.g. Assistant Manager – Sales">
+<label>LinkedIn Profile URL *</label><input name="linkedin" required placeholder="https://linkedin.com/in/yourname">
+<label>Target Role / Goal</label><input name="goal" placeholder="e.g. Inside Sales Manager roles / Personal branding">
+<button class="cta" type="submit">Submit My Profile →</button>
+<p class="small">On submit, WhatsApp will open with your details pre-filled — just press send. We never ask for your LinkedIn password.</p>
+</form></div></div>
+<script>
+document.getElementById('urlForm').addEventListener('submit',function(e){
+ e.preventDefault();var f=new FormData(e.target);
+ var msg='Hi Prevoxa360, I have paid for the ₹79 LinkedIn Profile Review.%0A'
+  +'Name: '+encodeURIComponent(f.get('name'))+'%0A'
+  +'Mobile: '+encodeURIComponent(f.get('mobile'))+'%0A'
+  +'Designation: '+encodeURIComponent(f.get('designation'))+'%0A'
+  +'LinkedIn: '+encodeURIComponent(f.get('linkedin'))+'%0A'
+  +'Goal: '+encodeURIComponent(f.get('goal')||'-');
+ window.open('https://wa.me/919211487714?text='+msg,'_blank');
+ window.location.href='/linkedin-profile-review/thank-you/';
+});
+</script></body></html>
