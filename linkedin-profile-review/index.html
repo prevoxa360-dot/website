@@ -75,7 +75,7 @@ footer{background:#071426;color:#cbd5e1;padding:44px 0 30px}footer h3{color:#fff
 <p class="small" style="text-align:left">One-time payment · Delivered within 24 hours · Expert connects after delivery</p>
 <form id="reviewForm">
 <label>Your Name *</label><input name="name" required placeholder="Full name" autocomplete="name">
-<label>Mobile Number (WhatsApp) *</label><input name="mobile" required inputmode="tel" placeholder="+91 98765 43210" autocomplete="tel">
+<label>Mobile Number (WhatsApp) *</label><input name="mobile" required inputmode="tel" placeholder="+91 98765 43210" autocomplete="tel" pattern="[6-9][0-9]{9}" maxlength="10" minlength="10" inputmode="numeric" title="Enter 10 digit mobile number">
 <label>Email Address *</label><input name="email" type="email" required placeholder="you@example.com" autocomplete="email">
 <label>Current Designation *</label><input name="designation" required placeholder="e.g. Assistant Manager – Sales">
 <button class="cta" type="submit">Pay ₹79 &amp; Get My Report →</button>
@@ -148,4 +148,5 @@ document.getElementById('reviewForm').addEventListener('submit',function(e){
  setTimeout(function(){window.location.href='https://pages.razorpay.com/pl_UF63hW6QG0Y7xK/view';},400);
 });
 </script>
+<script>document.querySelectorAll('input[name="mobile"]').forEach(function(i){i.classList.add('mobile10');i.addEventListener('input',function(){i.value=i.value.replace(/\D/g,'').slice(0,10);});});</script>
 </body></html>
