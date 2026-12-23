@@ -142,7 +142,10 @@ footer{background:#071426;color:#cbd5e1;padding:44px 0 30px}footer h3{color:#fff
 <script>
 document.getElementById('reviewForm').addEventListener('submit',function(e){
  e.preventDefault();
- window.location.href='https://pages.razorpay.com/pl_UF63hW6QG0Y7xK/view';
+ var f=new FormData(this);
+ var data={name:f.get('name'),mobile:f.get('mobile'),email:f.get('email'),designation:f.get('designation'),source:'Profile Review 79',page:location.pathname};
+ try{navigator.sendBeacon('https://script.google.com/macros/s/AKfycbxC1pZM_ITJs_5eSPaulYTcr_U_qa_4hDno5vWWnJ-E3juDm3LZysKtw_pfN7LHe2Oe/exec',JSON.stringify(data));}catch(err){}
+ setTimeout(function(){window.location.href='https://pages.razorpay.com/pl_UF63hW6QG0Y7xK/view';},400);
 });
 </script>
 </body></html>
