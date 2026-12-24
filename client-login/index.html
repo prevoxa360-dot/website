@@ -51,7 +51,9 @@ footer{background:#071426;color:#cbd5e1;padding:30px 0;text-align:center;font-si
 </div>
 <footer>Prevoxa360 - LinkedIn Optimisation Studio - Gurugram, India</footer>
 <script>
+// Set after Apps Script deployment (see apps-script.gs in the backend sheet project)
 var API_URL = "https://script.google.com/macros/s/AKfycbzsC1xhC5lMAhKcTNyvD0AHe1l-CbRQMLtZogQrFJcvXBD1_5LYbS2WqtNfsCJTXKYG/exec";
+function imgUrl(u){var m=String(u||'').match(/drive\.google\.com\/uc\?export=view&id=([\w-]+)/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1200':u;}
 function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function login(){
   var m=document.getElementById("mobile").value.replace(/\D/g,"");
@@ -65,12 +67,12 @@ function login(){
     document.getElementById("loginBox").style.display="none";
     if(!d||d.status!=="ok"){document.getElementById("processBox").style.display="block";return}
     var c=d.client,h="";
-    if(c.bannerUrl)h+='<img class="banner" src="'+esc(c.bannerUrl)+'" alt="Your LinkedIn cover banner">';
+    if(c.bannerUrl)h+='<img class="banner" src="'+esc(imgUrl(c.bannerUrl))+'" alt="Your LinkedIn cover banner">';
     h+='<div class="head-card">';
-    if(c.photoUrl)h+='<img class="photo" src="'+esc(c.photoUrl)+'" alt="Your profile photo"><br>';
+    if(c.photoUrl)h+='<img class="photo" src="'+esc(imgUrl(c.photoUrl))+'" alt="Your profile photo"><br>';
     h+='<h2 style="margin:8px 0 0">'+esc(c.name)+'</h2><p style="margin:4px 0;color:#475569">'+esc(c.title)+(c.company?", "+esc(c.company):"")+(c.location?" - "+esc(c.location):"")+'</p>';
-    if(c.photoUrl)h+='<a class="dl" href="'+esc(c.photoUrl)+'" download>Download Profile Photo</a>';
-    if(c.bannerUrl)h+='<a class="dl" href="'+esc(c.bannerUrl)+'" download>Download Cover Banner</a>';
+    if(c.photoUrl)h+='<a class="dl" href="'+esc(imgUrl(c.photoUrl))+'" download>Download Profile Photo</a>';
+    if(c.bannerUrl)h+='<a class="dl" href="'+esc(imgUrl(c.bannerUrl))+'" download>Download Cover Banner</a>';
     h+="</div>";
     (d.sections||[]).forEach(function(s,i){
       h+='<div class="sec"><h3>'+esc(s.title)+'</h3><div class="ba">';
