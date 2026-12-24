@@ -163,7 +163,7 @@ var editingMobile = "";
 var photoUrl = "";
 var bannerUrl = "";
 
-function imgUrl(u){var m=String(u||'').match(/drive\.google\.com\/uc\?export=view&id=([\w-]+)/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1200':u;}
+function imgUrl(u){var m=String(u||'').match(/drive\.google\.com\/uc\?export=view&id=([\w-]+)/);return m?'https://lh3.googleusercontent.com/d/'+m[1]+'=w1200':u;}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function $(id){return document.getElementById(id)}
 function show(id){["loadingBox","setPinBox","loginBox","app"].forEach(function(x){$(x).style.display=(x===id?"block":"none")})}
