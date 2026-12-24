@@ -163,6 +163,7 @@ var editingMobile = "";
 var photoUrl = "";
 var bannerUrl = "";
 
+function imgUrl(u){var m=String(u||'').match(/drive\.google\.com\/uc\?export=view&id=([\w-]+)/);return m?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1200':u;}
 function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
 function $(id){return document.getElementById(id)}
 function show(id){["loadingBox","setPinBox","loginBox","app"].forEach(function(x){$(x).style.display=(x===id?"block":"none")})}
@@ -289,8 +290,8 @@ function closeEditor(){$("editor").style.display="none";editingMobile=""}
 
 function updatePreviews(){
   var pp=$("photoPrev"),bp=$("bannerPrev");
-  if(photoUrl){pp.src=photoUrl;pp.style.display="block"}else{pp.removeAttribute("src");pp.style.display="none"}
-  if(bannerUrl){bp.src=bannerUrl;bp.style.display="block"}else{bp.removeAttribute("src");bp.style.display="none"}
+  if(photoUrl){pp.src=imgUrl(photoUrl);pp.style.display="block"}else{pp.removeAttribute("src");pp.style.display="none"}
+  if(bannerUrl){bp.src=imgUrl(bannerUrl);bp.style.display="block"}else{bp.removeAttribute("src");bp.style.display="none"}
   $("photoHint").textContent=photoUrl?"Photo saved. Choose a new image to replace it.":"Choose an image to upload. Enter mobile number first.";
   $("bannerHint").textContent=bannerUrl?"Banner saved. Choose a new image to replace it.":"Choose an image to upload. Enter mobile number first.";
 }
