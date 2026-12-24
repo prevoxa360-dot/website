@@ -216,4 +216,5 @@ function checkReport(){
     rep.scrollIntoView({behavior:"smooth"});
   }).catch(function(){btn.disabled=false;btn.textContent="View My Score";msg.textContent="Network error. Please try again.";msg.className="msg err"});
 }
+(function(){var q=new URLSearchParams(location.search);var m=(q.get("m")||"").replace(/\D/g,"");var c=(q.get("c")||"").trim().toUpperCase();if(m.length===10&&c.length===6){document.getElementById("cMobile").value=m;document.getElementById("cCode").value=c;checkReport();}})();
 </script></body></html>
