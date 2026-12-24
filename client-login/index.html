@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Client Login | Prevoxa360</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Calibri,Arial,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.6}
+nav{background:#071426;color:#fff;padding:15px 0}nav .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.wrap{max-width:1000px;margin:auto;padding:0 20px}
+.logo{font-weight:800;font-size:24px;color:#fff;text-decoration:none}.logo span{color:#f5b301}
+.links a{color:#e2e8f0;text-decoration:none;font-weight:600;margin-left:18px;font-size:15px}
+.login{max-width:440px;margin:56px auto;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:34px;box-shadow:0 16px 40px rgba(15,23,42,.08);text-align:center}
+.login h1{font-size:28px;margin:0 0 8px}.login p{color:#475569}
+input{width:100%;padding:15px;font-size:18px;border:1.5px solid #cbd5e1;border-radius:12px;text-align:center;letter-spacing:2px;margin:8px 0}
+button{background:linear-gradient(135deg,#f5b301,#f59e0b);border:0;color:#111827;font-weight:800;padding:15px 28px;border-radius:12px;font-size:16px;cursor:pointer;width:100%;margin-top:10px}
+button.copy{width:auto;padding:8px 18px;font-size:14px}
+.process{display:none;max-width:560px;margin:56px auto;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:40px;text-align:center;box-shadow:0 16px 40px rgba(15,23,42,.08)}
+#dash{display:none;padding:34px 0 60px}
+.banner{width:100%;border-radius:16px;display:block}
+.head-card,.sec{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:24px;margin-top:18px}
+.sec h3{margin:0 0 14px;font-size:21px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box{border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px}
+.before{background:#fef2f2;border:1px solid #fecaca}.after{background:#f0fdf4;border:1px solid #bbf7d0}
+.tag{font-weight:800;font-size:12px;letter-spacing:1.5px;margin-bottom:8px}
+.before .tag{color:#b91c1c}.after .tag{color:#15803d}
+.dl{display:inline-block;background:#071426;color:#fff;text-decoration:none;font-weight:700;padding:10px 20px;border-radius:10px;margin-top:12px;margin-right:8px}
+.photo{width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid #f5b301}
+footer{background:#071426;color:#cbd5e1;padding:30px 0;text-align:center;font-size:14px}
+@media(max-width:700px){.ba{grid-template-columns:1fr}.links{display:none}}
+</style></head><body>
+<nav><div class="wrap"><a class="logo" href="/"><img src="/logo.png" alt="Prevoxa360" style="height:34px;vertical-align:middle;margin-right:8px">Prevoxa<span>360</span></a>
+<div class="links"><a href="/linkedin-profile-makeover/">Makeover</a><a href="/job-ready/">Job-Ready</a><a href="/linkedin-management/">Management</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div></div></nav>
+<div class="wrap">
+<div class="login" id="loginBox">
+<h1>Client Login</h1>
+<p>Enter your registered mobile number and PIN to see your LinkedIn makeover.</p>
+<input id="mobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
+<input id="pin" inputmode="numeric" maxlength="4" type="password" placeholder="4-digit PIN">
+<button id="loginBtn" onclick="login()">View My Makeover</button>
+<p id="msg" style="font-size:13px;color:#b91c1c"></p>
+</div>
+<div class="process" id="processBox">
+<div style="font-size:52px">&#9203;</div>
+<h2>Your makeover is under process</h2>
+<p>Our team is working on your LinkedIn profile. It will be delivered here shortly. You will get a WhatsApp message once it is ready.</p>
+<p><a href="https://wa.me/919211487714">Chat with us on WhatsApp</a></p>
+</div>
+<div id="dash"></div>
+</div>
+<footer>Prevoxa360 - LinkedIn Optimisation Studio - Gurugram, India</footer>
+<script>
+var API_URL = "https://script.google.com/macros/s/AKfycbzsC1xhC5lMAhKcTNyvD0AHe1l-CbRQMLtZogQrFJcvXBD1_5LYbS2WqtNfsCJTXKYG/exec";
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function login(){
+  var m=document.getElementById("mobile").value.replace(/\D/g,"");
+  var p=document.getElementById("pin").value.replace(/\D/g,"");
+  var msg=document.getElementById("msg");
+  if(m.length!==10||p.length!==4){msg.textContent="Enter your 10-digit mobile number and 4-digit PIN.";return}
+  var btn=document.getElementById("loginBtn");btn.disabled=true;btn.textContent="Loading...";msg.textContent="";
+  fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({mobile:m,pin:p})})
+  .then(function(r){return r.json()})
+  .then(function(d){
+    document.getElementById("loginBox").style.display="none";
+    if(!d||d.status!=="ok"){document.getElementById("processBox").style.display="block";return}
+    var c=d.client,h="";
+    if(c.bannerUrl)h+='<img class="banner" src="'+esc(c.bannerUrl)+'" alt="Your LinkedIn cover banner">';
+    h+='<div class="head-card">';
+    if(c.photoUrl)h+='<img class="photo" src="'+esc(c.photoUrl)+'" alt="Your profile photo"><br>';
+    h+='<h2 style="margin:8px 0 0">'+esc(c.name)+'</h2><p style="margin:4px 0;color:#475569">'+esc(c.title)+(c.company?", "+esc(c.company):"")+(c.location?" - "+esc(c.location):"")+'</p>';
+    if(c.photoUrl)h+='<a class="dl" href="'+esc(c.photoUrl)+'" download>Download Profile Photo</a>';
+    if(c.bannerUrl)h+='<a class="dl" href="'+esc(c.bannerUrl)+'" download>Download Cover Banner</a>';
+    h+="</div>";
+    (d.sections||[]).forEach(function(s,i){
+      h+='<div class="sec"><h3>'+esc(s.title)+'</h3><div class="ba">';
+      h+='<div class="box before"><div class="tag">BEFORE</div>'+esc(s.before)+'</div>';
+      h+='<div class="box after"><div class="tag">AFTER - COPY THIS</div><span id="after'+i+'">'+esc(s.after)+'</span><br><button class="copy" onclick="copyText('+i+',this)">Copy</button></div>';
+      h+="</div></div>";
+    });
+    var dash=document.getElementById("dash");dash.innerHTML=h;dash.style.display="block";window.scrollTo(0,0);
+  })
+  .catch(function(){btn.disabled=false;btn.textContent="View My Makeover";msg.textContent="Something went wrong. Please try again or WhatsApp us."});
+}
+function copyText(i,btn){navigator.clipboard.writeText(document.getElementById("after"+i).innerText).then(function(){btn.textContent="Copied";setTimeout(function(){btn.textContent="Copy"},1800)})}
+document.getElementById("pin").addEventListener("keydown",function(e){if(e.key==="Enter")login()});
+</script>
+</body></html>
