@@ -39,15 +39,16 @@ button:disabled{opacity:.6;cursor:wait}
 .prio-card span{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#92400e;background:#fef3c7;padding:3px 9px;border-radius:6px}
 .prio-card p{margin:10px 0 0;color:#475569;font-size:14px}
 .panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
-.cat{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #f1f5f9}.cat:last-child{border:0}
-.cat .lab{font-weight:700;font-size:14px}.cat .val{text-align:right;font-weight:800;color:#0a2540}.cat .val span{color:#94a3b8;font-weight:600}
+.cat{display:grid;grid-template-columns:150px 1fr 110px;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #f1f5f9}.cat:last-child{border:0}
+.cat .lab{font-weight:700;font-size:16px}.cat .val{text-align:right;font-weight:800;color:#0a2540;font-size:28px;line-height:1}.cat .val span{color:#94a3b8;font-weight:700;font-size:16px}
 .cat .bar{height:10px;background:#f1f5f9;border-radius:99px;overflow:hidden}.cat .fill{height:100%;background:linear-gradient(90deg,#f59e0b,#d97706);border-radius:99px}
 .cat.low .fill{background:linear-gradient(90deg,#ef4444,#dc2626)}.cat.low .val{color:#dc2626}
 .diag{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
 .diag-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #f1f5f9}
-.diag-top h4{margin:0;font-size:17px;color:#0a2540}.pts{font-size:12px;font-weight:800;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:8px;white-space:nowrap}
-.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.col{border-radius:12px;padding:14px;font-size:13.5px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0}
+.diag-top h4{margin:0;font-size:20px;color:#0a2540}.pts{font-weight:800;background:#fef3c7;color:#92400e;padding:6px 14px;border-radius:10px;white-space:nowrap;line-height:1}.pts b{font-size:36px}.pts span{font-size:16px;color:#b45309}
+.current{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px 16px;margin-bottom:12px;font-size:15px;color:#334155}.current b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#92400e;margin-bottom:5px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col{border-radius:12px;padding:16px;font-size:15px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0}
 .col.fix{background:#eff6ff;border-color:#bfdbfe}
 .col b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
 .col .ok{color:#047857}.col .bad{color:#dc2626}.col .dir{color:#0077b5}
@@ -58,7 +59,7 @@ button:disabled{opacity:.6;cursor:wait}
 .cta .wa{background:#25d366;color:#fff}.cta .mk{background:#f5b301;color:#111827}
 .note{font-size:12.5px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:16px;margin-top:26px}
 footer{background:#071426;color:#cbd5e1;padding:30px 0;text-align:center;font-size:14px;margin-top:50px}
-@media(max-width:760px){.links{display:none}.hero h1{font-size:30px}.audit-hero{flex-direction:column;align-items:stretch;padding:26px}.audit-hero h2{font-size:29px}.score-card{display:flex;align-items:center;justify-content:space-between;gap:16px}.prio,.cols{grid-template-columns:1fr}.cat{grid-template-columns:105px 1fr 58px;gap:10px}.cta a{width:100%}}
+@media(max-width:760px){.links{display:none}.hero h1{font-size:30px}.audit-hero{flex-direction:column;align-items:stretch;padding:26px}.audit-hero h2{font-size:29px}.score-card{display:flex;align-items:center;justify-content:space-between;gap:16px}.prio,.cols{grid-template-columns:1fr}.cat{grid-template-columns:100px 1fr 86px;gap:10px}.cat .val{font-size:24px}.pts b{font-size:30px}.cta a{width:100%}}
 </style></head><body>
 <nav><div class="wrap"><a class="logo" href="/"><img src="/logo.png" alt="Prevoxa360" style="height:34px;vertical-align:middle;margin-right:8px">Prevoxa<span>360</span></a>
 <div class="links"><a href="/linkedin-profile-makeover/">Makeover</a><a href="/job-ready/">Job-Ready</a><a href="/linkedin-management/">Management</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div></div></nav>
@@ -129,11 +130,28 @@ var SECTIONS=[
  {key:"visibility",label:"Visibility",max:15,field:"visibilityScore",dir:"Your visibility needs a stronger banner, featured proof, a clean profile link and regular activity so the right people find and trust you. We set this foundation up for you in the makeover."}
 ];
 function splitLines(t){return String(t||"").split(/\n|(?<=\.)\s+/).map(function(x){return x.trim()}).filter(function(x){return x.length>8})}
-function cleanGap(t){return String(t||"").replace(/Fix:[\s\S]*$/i,"").replace(/Current:[\s\S]*?Lacking:/i,"").replace(/^Lacking:\s*/i,"").trim()}
+function cleanFix(t,fallback){
+  var f=String(t||"").trim();
+  if(!f)return fallback;
+  if(/sharper positioning and proof led rewrite/i.test(f))return fallback;
+  if(f.indexOf("|")>-1)return fallback;
+  if(/^(use|write|add|pin|change|replace)\b[^.]*[:\u201c"]/i.test(f))return fallback;
+  return f;
+}
 function parseFeedback(fb){
   var out={},text=String(fb||"");
   var re=/(HEADLINE|ABOUT|EXPERIENCE|SKILLS|VISIBILITY)\s*-\s*\d+\s*\/\s*\d+([\s\S]*?)(?=(?:\d+\.\s*)?(?:HEADLINE|ABOUT|EXPERIENCE|SKILLS|VISIBILITY)\s*-\s*\d+\s*\/|OVERALL|$)/gi,m;
-  while((m=re.exec(text))!==null){out[m[1].toLowerCase()]=cleanGap(m[2])}
+  while((m=re.exec(text))!==null){
+    var body=m[2],current="",lacking="",fixing="";
+    var cm=body.match(/Current:\s*([\s\S]*?)(?=Lacking:|$)/i);
+    if(cm)current=cm[1].trim();
+    var lm=body.match(/Lacking:\s*([\s\S]*?)(?=What Needs Fixing:|Fix:|$)/i);
+    if(lm)lacking=lm[1].trim();
+    var fm=body.match(/(?:What Needs Fixing|Fix):\s*([\s\S]*)$/i);
+    if(fm)fixing=fm[1].trim();
+    if(!lacking&&!current)lacking=body.trim();
+    out[m[1].toLowerCase()]={current:current,lacking:lacking,fixing:fixing};
+  }
   return out;
 }
 function catBar(label,val,max){
@@ -177,12 +195,14 @@ function checkReport(){
     h+='<div class="sec-head"><i>3</i><h3>Section-by-Section Diagnostic</h3></div>';
     SECTIONS.forEach(function(sec,i){
       var val=Math.max(0,Math.min(Number(d[sec.field])||0,sec.max));
-      var working=strengths[i]||'There is a base to build on in this section.';
-      var gap=parsed[sec.key]||gaps[i]||'This section is not yet working hard enough for you.';
-      h+='<div class="diag"><div class="diag-top"><h4>'+(i+1)+'. '+sec.label+'</h4><span class="pts">'+val+' / '+sec.max+' pts</span></div><div class="cols">';
-      h+='<div class="col"><b class="ok">What Is Working</b>'+esc(working)+'</div>';
-      h+='<div class="col"><b class="bad">The Gap</b>'+esc(gap)+'</div>';
-      h+='<div class="col fix"><b class="dir">What Needs Fixing</b>'+esc(sec.dir)+'</div>';
+      var secParsed=parsed[sec.key]||{};
+      var gap=secParsed.lacking||gaps[i]||'This section is not yet working hard enough for you.';
+      var fixing=cleanFix(secParsed.fixing,sec.dir);
+      h+='<div class="diag"><div class="diag-top"><h4>'+(i+1)+'. '+sec.label+'</h4><span class="pts"><b>'+val+'</b><span> / '+sec.max+'</span></span></div>';
+      if(secParsed.current)h+='<div class="current"><b>Current</b>'+esc(secParsed.current)+'</div>';
+      h+='<div class="cols">';
+      h+='<div class="col"><b class="bad">Lacking</b>'+esc(gap)+'</div>';
+      h+='<div class="col fix"><b class="dir">What Needs Fixing</b>'+esc(fixing)+'</div>';
       h+='</div></div>';
     });
     h+='<div class="cta-card"><h3>Your profile is lacking here. We can fix it for you.</h3>';
