@@ -118,6 +118,7 @@ function submitRequest(){
       document.getElementById("codeBox").style.display="block";
       document.getElementById("cMobile").value=mobile;
       document.getElementById("cCode").value=d.code;
+      setTimeout(checkReport,15000);
     }else{msg.textContent=d.message||"Something went wrong. Please try again."}
   }).catch(function(){btn.disabled=false;btn.textContent="Analyse My Profile";msg.textContent="Network error. Please try again."});
 }
@@ -174,7 +175,8 @@ function checkReport(){
   post({action:"scoreResult",mobile:mobile,code:code}).then(function(d){
     btn.disabled=false;btn.textContent="View My Score";
     if(d.status==="pending"){
-      msg.textContent="Your analysis is being prepared. Please check again in a few minutes.";
+      msg.textContent="Your analysis is being prepared. This page will check again automatically in 20 seconds. Your report should be ready within about 1 minute.";
+      setTimeout(checkReport,20000);
       return;
     }
     if(d.status!=="done"){msg.textContent=d.message||"Report not found.";msg.className="msg err";return}
