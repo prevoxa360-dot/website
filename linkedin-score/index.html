@@ -22,23 +22,43 @@ button:disabled{opacity:.6;cursor:wait}
 .msg{font-size:14px;margin-top:12px;text-align:center}.err{color:#b91c1c}
 .codebox{display:none;background:#fffbeb;border:1.5px dashed #f5b301;border-radius:14px;padding:18px;text-align:center;margin-top:18px}
 .codebox .code{font-size:34px;font-weight:800;letter-spacing:6px;color:#071426}
-#report{display:none;max-width:760px;margin:36px auto;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:34px;box-shadow:0 16px 40px rgba(15,23,42,.08)}
-.gauge{text-align:center}
-.gauge .num{font-size:76px;font-weight:800;color:#071426;line-height:1}
-.gauge .num span{font-size:28px;color:#94a3b8}
-.gauge .bar{height:16px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:16px 0 6px}
-.gauge .fill{height:100%;background:linear-gradient(90deg,#f59e0b,#f5b301);border-radius:99px}
-.cat{margin-top:16px}.cat .row{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
-.cat .bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:5px}
-.cat .fill{height:100%;background:#071426;border-radius:99px}
-.sec{margin-top:24px}.sec h3{margin:0 0 8px;font-size:20px}
-.sec .box{border-radius:14px;padding:16px;white-space:pre-wrap;font-size:15px}
-.good{background:#f0fdf4;border:1px solid #bbf7d0}.gap{background:#fef2f2;border:1px solid #fecaca}.feed{background:#fffbeb;border:1px solid #fde68a}
-.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.cta a{flex:1;text-align:center;text-decoration:none;font-weight:800;padding:15px 18px;border-radius:12px;font-size:16px;min-width:200px}
-.cta .wa{background:#25d366;color:#fff}.cta .mk{background:#071426;color:#f5b301}
+#report{display:none;max-width:900px;margin:36px auto 10px}
+.audit-hero{background:linear-gradient(135deg,#0a2540,#163a5f);color:#fff;border-radius:24px;padding:34px;display:flex;gap:28px;align-items:center;justify-content:space-between;box-shadow:0 18px 40px rgba(10,37,64,.22);position:relative;overflow:hidden}
+.audit-hero:after{content:"";position:absolute;top:-90px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(245,158,11,.28),transparent 70%);border-radius:50%}
+.eyebrow{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(245,158,11,.45);color:#fcd34d;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;border-radius:99px}
+.audit-hero h2{font-size:36px;margin:12px 0 8px;line-height:1.15}.audit-hero p{color:#cbd5e1;margin:0;max-width:560px}.audit-hero strong{color:#fff}
+.score-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:20px;text-align:center;z-index:1;flex-shrink:0}
+.ring{width:128px;height:128px;border-radius:50%;display:grid;place-items:center;margin:auto;box-shadow:0 0 24px rgba(245,158,11,.3)}
+.ring-in{width:100px;height:100px;border-radius:50%;background:#0a2540;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-in b{font-size:40px;line-height:1}.ring-in span{font-size:10px;letter-spacing:1px;color:#94a3b8;text-transform:uppercase;font-weight:700;margin-top:4px}
+.badge{display:inline-block;margin-top:12px;background:rgba(245,158,11,.2);color:#fcd34d;border:1px solid rgba(245,158,11,.45);font-weight:800;font-size:12px;padding:4px 12px;border-radius:99px}
+.sec-head{display:flex;align-items:center;gap:10px;margin:34px 0 14px}.sec-head i{width:26px;height:26px;border-radius:8px;background:#0a2540;color:#fff;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:13px}
+.sec-head h3{margin:0;font-size:21px;color:#0a2540}
+.prio{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.prio-card{background:#fff;border:1px solid #e2e8f0;border-top:4px solid #f59e0b;border-radius:16px;padding:18px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.prio-card span{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#92400e;background:#fef3c7;padding:3px 9px;border-radius:6px}
+.prio-card p{margin:10px 0 0;color:#475569;font-size:14px}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:22px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.cat{display:grid;grid-template-columns:150px 1fr 70px;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid #f1f5f9}.cat:last-child{border:0}
+.cat .lab{font-weight:700;font-size:14px}.cat .val{text-align:right;font-weight:800;color:#0a2540}.cat .val span{color:#94a3b8;font-weight:600}
+.cat .bar{height:10px;background:#f1f5f9;border-radius:99px;overflow:hidden}.cat .fill{height:100%;background:linear-gradient(90deg,#f59e0b,#d97706);border-radius:99px}
+.cat.low .fill{background:linear-gradient(90deg,#ef4444,#dc2626)}.cat.low .val{color:#dc2626}
+.diag{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:20px;margin-bottom:14px;box-shadow:0 4px 14px rgba(15,23,42,.05)}
+.diag-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #f1f5f9}
+.diag-top h4{margin:0;font-size:17px;color:#0a2540}.pts{font-size:12px;font-weight:800;background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.col{border-radius:12px;padding:14px;font-size:13.5px;color:#334155;background:#f8fafc;border:1px solid #e2e8f0}
+.col.fix{background:#eff6ff;border-color:#bfdbfe}
+.col b{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.col .ok{color:#047857}.col .bad{color:#dc2626}.col .dir{color:#0077b5}
+.cta-card{background:linear-gradient(135deg,#0a2540,#163a5f);color:#fff;border-radius:20px;padding:30px;text-align:center;margin-top:34px}
+.cta-card h3{margin:0 0 8px;font-size:26px}.cta-card p{color:#cbd5e1;margin:0 auto 20px;max-width:560px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.cta a{text-align:center;text-decoration:none;font-weight:800;padding:15px 24px;border-radius:12px;font-size:16px;min-width:220px}
+.cta .wa{background:#25d366;color:#fff}.cta .mk{background:#f5b301;color:#111827}
+.note{font-size:12.5px;color:#64748b;border-top:1px solid #e2e8f0;padding-top:16px;margin-top:26px}
 footer{background:#071426;color:#cbd5e1;padding:30px 0;text-align:center;font-size:14px;margin-top:50px}
-@media(max-width:700px){.links{display:none}.hero h1{font-size:30px}}
+@media(max-width:760px){.links{display:none}.hero h1{font-size:30px}.audit-hero{flex-direction:column;align-items:stretch;padding:26px}.audit-hero h2{font-size:29px}.score-card{display:flex;align-items:center;justify-content:space-between;gap:16px}.prio,.cols{grid-template-columns:1fr}.cat{grid-template-columns:105px 1fr 58px;gap:10px}.cta a{width:100%}}
 </style></head><body>
 <nav><div class="wrap"><a class="logo" href="/"><img src="/logo.png" alt="Prevoxa360" style="height:34px;vertical-align:middle;margin-right:8px">Prevoxa<span>360</span></a>
 <div class="links"><a href="/linkedin-profile-makeover/">Makeover</a><a href="/job-ready/">Job-Ready</a><a href="/linkedin-management/">Management</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div></div></nav>
@@ -100,9 +120,32 @@ function submitRequest(){
     }else{msg.textContent=d.message||"Something went wrong. Please try again."}
   }).catch(function(){btn.disabled=false;btn.textContent="Analyse My Profile";msg.textContent="Network error. Please try again."});
 }
+
+var SECTIONS=[
+ {key:"headline",label:"Headline",max:15,field:"headlineScore",dir:"Your headline needs one clear positioning: who you are, who you help and why it matters, with the right search keywords in the right order. This is positioning work, and getting the words right is exactly what our strategists do for you."},
+ {key:"about",label:"About",max:15,field:"aboutScore",dir:"Your About needs a stronger opening hook, clear proof and one simple next step for the reader. The structure and story need professional rewriting, which is part of the makeover we deliver."},
+ {key:"experience",label:"Experience",max:20,field:"experienceScore",dir:"Your experience needs achievement led entries with measurable results and a clean, consistent timeline. Turning responsibilities into proof is specialist work we handle end to end."},
+ {key:"skills",label:"Skills",max:10,field:"skillsScore",dir:"Your skills need to match the role or clients you want, with the most relevant ones leading. Choosing and ordering them for search is part of our optimisation."},
+ {key:"visibility",label:"Visibility",max:15,field:"visibilityScore",dir:"Your visibility needs a stronger banner, featured proof, a clean profile link and regular activity so the right people find and trust you. We set this foundation up for you in the makeover."}
+];
+function splitLines(t){return String(t||"").split(/\n|(?<=\.)\s+/).map(function(x){return x.trim()}).filter(function(x){return x.length>8})}
+function cleanGap(t){return String(t||"").replace(/Fix:[\s\S]*$/i,"").replace(/Current:[\s\S]*?Lacking:/i,"").replace(/^Lacking:\s*/i,"").trim()}
+function parseFeedback(fb){
+  var out={},text=String(fb||"");
+  var re=/(HEADLINE|ABOUT|EXPERIENCE|SKILLS|VISIBILITY)\s*-\s*\d+\s*\/\s*\d+([\s\S]*?)(?=(?:\d+\.\s*)?(?:HEADLINE|ABOUT|EXPERIENCE|SKILLS|VISIBILITY)\s*-\s*\d+\s*\/|OVERALL|$)/gi,m;
+  while((m=re.exec(text))!==null){out[m[1].toLowerCase()]=cleanGap(m[2])}
+  return out;
+}
 function catBar(label,val,max){
-  var pct=max?Math.round(Math.min(val,max)/max*100):0;
-  return '<div class="cat"><div class="row"><span>'+label+'</span><span>'+val+' / '+max+'</span></div><div class="bar"><div class="fill" style="width:'+pct+'%"></div></div></div>';
+  val=Math.max(0,Math.min(Number(val)||0,max));
+  var pct=max?Math.round(val/max*100):0;
+  return '<div class="cat'+(pct<55?' low':'')+'"><span class="lab">'+label+'</span><div class="bar"><div class="fill" style="width:'+pct+'%"></div></div><span class="val">'+val+' <span>/ '+max+'</span></span></div>';
+}
+function summaryFor(score,name){
+  if(score>=65)return 'You have a strong foundation, <strong>but your profile is still leaving opportunities on the table.</strong> The gaps below are what stop visitors from becoming enquiries, and they are fixable.';
+  if(score>=50)return 'You have built a solid professional foundation, <strong>but your profile does not yet sell what you want to be known for.</strong> The sections below show exactly where it is lacking.';
+  if(score>=35)return 'Your experience may be strong, <strong>but your profile is not showing it.</strong> Recruiters and clients are seeing gaps instead of proof. The diagnostic below shows where it is lacking.';
+  return 'Your profile is currently <strong>working against you.</strong> Most sections need attention before recruiters or clients can take it seriously. The diagnostic below shows where it is lacking.';
 }
 function checkReport(){
   var mobile=document.getElementById("cMobile").value.replace(/\D/g,"");
@@ -118,20 +161,35 @@ function checkReport(){
     }
     if(d.status!=="done"){msg.textContent=d.message||"Report not found.";msg.className="msg err";return}
     var score=Math.min(75,Math.max(0,Number(d.score)||0));
-    var h='<div class="gauge"><div style="font-weight:700;color:#475569">'+esc(d.name)+', your LinkedIn profile score is</div>';
-    h+='<div class="num">'+score+'<span> / 100</span></div>';
-    h+='<div class="bar"><div class="fill" style="width:'+score+'%"></div></div>';
-    h+='<div style="color:#475569;font-size:14px">A strong, recruiter-ready profile scores 85+. See what is holding yours back below.</div></div>';
-    h+=catBar("Headline",d.headlineScore,15);
-    h+=catBar("About",d.aboutScore,15);
-    h+=catBar("Experience",d.experienceScore,20);
-    h+=catBar("Skills",d.skillsScore,10);
-    h+=catBar("Visibility",d.visibilityScore,15);
-    if(d.strengths)h+='<div class="sec"><h3>What Is Working</h3><div class="box good">'+esc(d.strengths)+'</div></div>';
-    if(d.gaps)h+='<div class="sec"><h3>What Is Holding You Back</h3><div class="box gap">'+esc(d.gaps)+'</div></div>';
-    if(d.feedback)h+='<div class="sec"><h3>Detailed Feedback</h3><div class="box feed">'+esc(d.feedback)+'</div></div>';
-    h+='<div class="cta"><a class="wa" href="https://wa.me/919211487714?text='+encodeURIComponent("Hi Prevoxa360, my LinkedIn profile score is "+score+"/100. I want to improve it.")+'" target="_blank" rel="noopener">Chat on WhatsApp</a>';
-    h+='<a class="mk" href="/linkedin-profile-makeover/">Get LinkedIn Makeover</a></div>';
+    var gaps=splitLines(d.gaps), strengths=splitLines(d.strengths), parsed=parseFeedback(d.feedback);
+    var h='<div class="audit-hero"><div><span class="eyebrow">Profile Diagnostic and Positioning Strategy</span>';
+    h+='<h2>'+esc(d.name)+'</h2><p>'+summaryFor(score,d.name)+'</p></div>';
+    h+='<div class="score-card"><div class="ring" style="background:conic-gradient(#f59e0b '+score+'%,rgba(255,255,255,.16) 0)"><div class="ring-in"><b>'+score+'</b><span>out of 100</span></div></div>';
+    h+='<div><span class="badge">Growth Ready</span><div style="font-size:11px;color:#94a3b8;margin-top:8px">Baseline Profile Score</div></div></div></div>';
+    if(gaps.length){
+      h+='<div class="sec-head"><i>1</i><h3>Top 3 Priority Fixes</h3></div><div class="prio">';
+      gaps.slice(0,3).forEach(function(g,i){h+='<div class="prio-card"><span>Priority '+(i+1)+'</span><p>'+esc(g)+'</p></div>'});
+      h+='</div>';
+    }
+    h+='<div class="sec-head"><i>2</i><h3>Profile Scorecard Breakdown</h3></div><div class="panel">';
+    SECTIONS.forEach(function(sec){h+=catBar(sec.label,d[sec.field],sec.max)});
+    h+='</div>';
+    h+='<div class="sec-head"><i>3</i><h3>Section-by-Section Diagnostic</h3></div>';
+    SECTIONS.forEach(function(sec,i){
+      var val=Math.max(0,Math.min(Number(d[sec.field])||0,sec.max));
+      var working=strengths[i]||'There is a base to build on in this section.';
+      var gap=parsed[sec.key]||gaps[i]||'This section is not yet working hard enough for you.';
+      h+='<div class="diag"><div class="diag-top"><h4>'+(i+1)+'. '+sec.label+'</h4><span class="pts">'+val+' / '+sec.max+' pts</span></div><div class="cols">';
+      h+='<div class="col"><b class="ok">What Is Working</b>'+esc(working)+'</div>';
+      h+='<div class="col"><b class="bad">The Gap</b>'+esc(gap)+'</div>';
+      h+='<div class="col fix"><b class="dir">What Needs Fixing</b>'+esc(sec.dir)+'</div>';
+      h+='</div></div>';
+    });
+    h+='<div class="cta-card"><h3>Your profile is lacking here. We can fix it for you.</h3>';
+    h+='<p>This review shows you where the gaps are. Fixing them properly takes strategy, positioning and the right words in every section. That is exactly what the Prevoxa360 LinkedIn Makeover does, done for you.</p>';
+    h+='<div class="cta"><a class="wa" href="https://wa.me/919211487714?text='+encodeURIComponent("Hi Prevoxa360, my LinkedIn profile score is "+score+"/100. I want you to fix my profile.")+'" target="_blank" rel="noopener">Chat on WhatsApp</a>';
+    h+='<a class="mk" href="/linkedin-profile-makeover/">Get LinkedIn Makeover</a></div></div>';
+    h+='<p class="note"><strong>Note:</strong> Scores are a strategist judgement by Prevoxa360, not a LinkedIn metric. A strong, recruiter ready profile scores 85+. This diagnostic is for understanding where your profile is lacking.</p>';
     var rep=document.getElementById("report");rep.innerHTML=h;rep.style.display="block";
     rep.scrollIntoView({behavior:"smooth"});
   }).catch(function(){btn.disabled=false;btn.textContent="View My Score";msg.textContent="Network error. Please try again.";msg.className="msg err"});
