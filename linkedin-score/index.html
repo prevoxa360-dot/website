@@ -70,7 +70,7 @@ footer{background:#071426;color:#cbd5e1;padding:30px 0;text-align:center;font-si
 <div class="wrap">
 <div class="card" id="reqCard">
 <h2>Get My Profile Score</h2>
-<p>Analysis taiyaar hone me kuch der lag sakti hai. Aapko ek code milega, usi se yahin apna report check karna.</p>
+<p>Your analysis may take a few minutes. You will get a code to check your report here.</p>
 <label>Your Name</label>
 <input id="name" placeholder="Full name" autocomplete="name">
 <label>Mobile Number</label>
@@ -82,7 +82,7 @@ footer{background:#071426;color:#cbd5e1;padding:30px 0;text-align:center;font-si
 <div class="codebox" id="codeBox">
 <div>Your request code is</div>
 <div class="code" id="codeVal"></div>
-<p style="margin:6px 0 0">Is code ko note kar lo. Analysis taiyaar ho raha hai, kuch der me neeche mobile number aur isi code se apna report check karo.</p>
+<p style="margin:6px 0 0">Please note this code. Your analysis is being prepared. Check your report below in a few minutes using your mobile number and this code.</p>
 </div>
 </div>
 <div class="card" id="checkCard">
@@ -174,7 +174,7 @@ function checkReport(){
   post({action:"scoreResult",mobile:mobile,code:code}).then(function(d){
     btn.disabled=false;btn.textContent="View My Score";
     if(d.status==="pending"){
-      msg.textContent="Aapka analysis taiyaar ho raha hai. Kuch der me dobara check karo.";
+      msg.textContent="Your analysis is being prepared. Please check again in a few minutes.";
       return;
     }
     if(d.status!=="done"){msg.textContent=d.message||"Report not found.";msg.className="msg err";return}
