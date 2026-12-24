@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | Prevoxa360</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Calibri,Arial,sans-serif;background:#f8fafc;color:#0f172a;line-height:1.55}
+nav{background:#071426;color:#fff;padding:15px 0}
+.wrap{max-width:1000px;margin:auto;padding:0 18px}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:24px;color:#fff;text-decoration:none}.logo span{color:#f5b301}
+.admin-tag{color:#f5b301;font-weight:800;letter-spacing:2px;font-size:13px}
+.card{max-width:440px;margin:48px auto;background:#fff;border:1px solid #e2e8f0;border-radius:20px;padding:32px;box-shadow:0 16px 40px rgba(15,23,42,.08);text-align:center}
+.card h1{font-size:26px;margin:0 0 8px}.card p{color:#475569}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 5px;text-align:left}
+input,select,textarea{width:100%;padding:12px 14px;font-size:16px;font-family:inherit;border:1.5px solid #cbd5e1;border-radius:12px;background:#fff}
+textarea{min-height:110px;resize:vertical}
+.pin-input{text-align:center;letter-spacing:6px;font-size:22px}
+button{background:linear-gradient(135deg,#f5b301,#f59e0b);border:0;color:#111827;font-weight:800;padding:13px 24px;border-radius:12px;font-size:15px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}
+button.ghost{background:#fff;border:1.5px solid #cbd5e1;color:#0f172a}
+button.dark{background:#071426;color:#fff}
+button.danger{background:#b91c1c;color:#fff}
+button.small{padding:8px 14px;font-size:13px;border-radius:9px}
+.wide{width:100%;margin-top:14px}
+.msg{font-size:14px;min-height:20px;margin:10px 0 0}
+.msg.err{color:#b91c1c}.msg.ok{color:#15803d}
+#app{display:none;padding:28px 0 70px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar h1{font-size:26px;margin:0}
+.panel{background:#fff;border:1px solid #e2e8f0;border-radius:18px;padding:22px;margin-top:18px}
+.panel h2{margin:0 0 6px;font-size:20px}
+.hint{color:#64748b;font-size:13px;margin:0}
+.client-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap}
+.client-row:last-child{border-bottom:0}
+.client-name{font-weight:800;font-size:17px}
+.client-meta{color:#475569;font-size:14px}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;font-weight:700;font-size:12px;padding:2px 10px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.img-box{border:1.5px dashed #cbd5e1;border-radius:14px;padding:16px;margin-top:8px;text-align:center}
+.img-box img{max-width:100%;border-radius:10px;display:none;margin:0 auto 10px}
+.img-box img.photo-prev{width:140px;height:140px;object-fit:cover;border-radius:50%;border:4px solid #f5b301}
+.img-box img.banner-prev{width:100%}
+input[type=file]{border:0;padding:6px 0;font-size:14px}
+.sec-card{border:1px solid #e2e8f0;border-radius:16px;padding:18px;margin-top:16px;background:#fcfdff}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sec-head .num{font-weight:800;color:#b45309}
+.sec-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+label.before-l{color:#b91c1c}label.after-l{color:#15803d}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+footer{background:#071426;color:#cbd5e1;padding:26px 0;text-align:center;font-size:14px}
+@media(max-width:700px){.grid2,.ba{grid-template-columns:1fr}.card{margin:28px auto;padding:26px 20px}}
+</style></head><body>
+<nav><div class="wrap">
+<a class="logo" href="/"><img src="/logo.png" alt="Prevoxa360" style="height:34px;vertical-align:middle;margin-right:8px">Prevoxa<span>360</span></a>
+<span class="admin-tag">ADMIN</span>
+</div></nav>
+<div class="wrap">
+
+<div class="card" id="loadingBox"><h1>Admin</h1><p>Loading...</p></div>
+
+<div class="card" id="setPinBox" style="display:none">
+<h1>Set Admin PIN</h1>
+<p>First-time setup. Choose a 6-digit admin PIN. You will use it every time you open this page. Do not share it with clients.</p>
+<input id="newAdminPin" class="pin-input" inputmode="numeric" maxlength="6" type="password" placeholder="6-digit PIN">
+<input id="newAdminPin2" class="pin-input" inputmode="numeric" maxlength="6" type="password" placeholder="Repeat PIN" style="margin-top:10px">
+<button class="wide" id="setPinBtn" onclick="setAdminPin()">Set PIN and Open Admin</button>
+<p class="msg err" id="setPinMsg"></p>
+</div>
+
+<div class="card" id="loginBox" style="display:none">
+<h1>Admin Login</h1>
+<p>Enter your 6-digit admin PIN to manage clients and makeovers.</p>
+<input id="adminPinInput" class="pin-input" inputmode="numeric" maxlength="6" type="password" placeholder="6-digit PIN">
+<button class="wide" id="loginBtn" onclick="adminLogin()">Open Admin</button>
+<p class="msg err" id="loginMsg"></p>
+</div>
+
+<div id="app">
+<div class="toolbar">
+<h1>Clients</h1>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="ghost" onclick="loadClients()">Refresh</button>
+<button onclick="newClient()">+ Add Client</button>
+<button class="dark" onclick="logout()">Lock</button>
+</div>
+</div>
+<p class="msg" id="appMsg"></p>
+
+<div class="panel">
+<h2>All Clients</h2>
+<p class="hint">Clients login at prevoxa360.com/client-login/ with their mobile number and 4-digit PIN.</p>
+<div id="clientList"><p class="hint" style="margin-top:12px">Loading clients...</p></div>
+</div>
+
+<div class="panel" id="editor" style="display:none">
+<h2 id="editorTitle">Add Client</h2>
+<p class="hint">Fill client details, upload photo and banner, write Before / After sections, then Save All. The client sees it immediately on login.</p>
+
+<div class="grid2">
+<div><label>Client name *</label><input id="fName" placeholder="e.g. Ranvijay Singh"></div>
+<div><label>Mobile number (login ID) *</label><input id="fMobile" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div>
+<div><label>Client PIN (4-digit)</label><input id="fPin" inputmode="numeric" maxlength="4" placeholder="Required for new client; blank = keep old"></div>
+<div><label>Status</label>
+<select id="fStatus">
+<option>Under Process</option>
+<option>Delivered</option>
+<option>Management</option>
+</select></div>
+<div><label>Title / Designation</label><input id="fTitle" placeholder="e.g. Deputy Manager"></div>
+<div><label>Company</label><input id="fCompany" placeholder="e.g. ICICI Bank"></div>
+<div><label>Location</label><input id="fLocation" placeholder="e.g. Gurugram, Haryana, India"></div>
+</div>
+
+<div class="grid2">
+<div>
+<label>Profile photo</label>
+<div class="img-box">
+<img id="photoPrev" class="photo-prev" alt="Profile photo preview">
+<input type="file" id="photoFile" accept="image/*" onchange="uploadImage('photo')">
+<p class="hint" id="photoHint">Choose an image to upload. Enter mobile number first.</p>
+</div>
+</div>
+<div>
+<label>Cover banner</label>
+<div class="img-box">
+<img id="bannerPrev" class="banner-prev" alt="Cover banner preview">
+<input type="file" id="bannerFile" accept="image/*" onchange="uploadImage('banner')">
+<p class="hint" id="bannerHint">Choose an image to upload. Enter mobile number first.</p>
+</div>
+</div>
+</div>
+
+<h2 style="margin-top:30px">Makeover Sections</h2>
+<p class="hint">Before = client's current LinkedIn content. After = your optimised content the client copies. Add one section per experience: Experience 1, Experience 2, and so on.</p>
+<div id="sectionsBox"></div>
+<button class="ghost" style="margin-top:16px" onclick="addSection()">+ Add Section</button>
+
+<div class="btn-row">
+<button id="saveAllBtn" onclick="saveAll()">Save All</button>
+<button class="ghost" onclick="saveClientOnly()">Save Client Only</button>
+<button class="ghost" onclick="saveSectionsOnly()">Save Sections Only</button>
+<button class="danger" id="deleteBtn" style="display:none" onclick="deleteClient()">Delete Client</button>
+<button class="ghost" onclick="closeEditor()">Close</button>
+</div>
+<p class="msg" id="editorMsg"></p>
+</div>
+</div>
+</div>
+<footer>Prevoxa360 - Admin - Do not share this page link with clients</footer>
+<script>
+// Same Apps Script /exec URL as client-login (set at deploy time)
+var API_URL = "https://script.google.com/macros/s/AKfycbzsC1xhC5lMAhKcTNyvD0AHe1l-CbRQMLtZogQrFJcvXBD1_5LYbS2WqtNfsCJTXKYG/exec";
+var adminPin = "";
+var clients = [];
+var editingMobile = "";
+var photoUrl = "";
+var bannerUrl = "";
+
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function $(id){return document.getElementById(id)}
+function show(id){["loadingBox","setPinBox","loginBox","app"].forEach(function(x){$(x).style.display=(x===id?"block":"none")})}
+function setMsg(id,text,ok){var el=$(id);el.textContent=text||"";el.className="msg "+(ok?"ok":"err")}
+
+function api(body){
+  return fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body)})
+    .then(function(r){return r.json()});
+}
+function adminApi(action,extra){
+  var body={action:action,adminPin:adminPin};
+  if(extra)for(var k in extra)body[k]=extra[k];
+  return api(body);
+}
+
+api({action:"adminStatus"}).then(function(d){
+  if(d&&d.status==="ok"&&d.pinSet){show("loginBox");$("adminPinInput").focus()}
+  else if(d&&d.status==="ok"){show("setPinBox")}
+  else{$("loadingBox").innerHTML="<h1>Admin</h1><p>Could not connect. Please refresh.</p>"}
+}).catch(function(){$("loadingBox").innerHTML="<h1>Admin</h1><p>Could not connect. Please refresh.</p>"});
+
+function setAdminPin(){
+  var p1=$("newAdminPin").value.replace(/\D/g,""),p2=$("newAdminPin2").value.replace(/\D/g,"");
+  if(p1.length!==6){setMsg("setPinMsg","PIN must be exactly 6 digits.");return}
+  if(p1!==p2){setMsg("setPinMsg","Both PINs do not match.");return}
+  var btn=$("setPinBtn");btn.disabled=true;btn.textContent="Setting...";
+  api({action:"adminSetPin",adminPin:p1}).then(function(d){
+    btn.disabled=false;btn.textContent="Set PIN and Open Admin";
+    if(d&&d.status==="ok"){adminPin=p1;openApp()}
+    else setMsg("setPinMsg",(d&&d.message)||"PIN is already set. Refresh and login.");
+  }).catch(function(){btn.disabled=false;btn.textContent="Set PIN and Open Admin";setMsg("setPinMsg","Something went wrong. Try again.")});
+}
+
+function adminLogin(){
+  var p=$("adminPinInput").value.replace(/\D/g,"");
+  if(p.length!==6){setMsg("loginMsg","Enter your 6-digit admin PIN.");return}
+  var btn=$("loginBtn");btn.disabled=true;btn.textContent="Checking...";
+  api({action:"adminLogin",adminPin:p}).then(function(d){
+    btn.disabled=false;btn.textContent="Open Admin";
+    if(d&&d.status==="ok"){adminPin=p;$("adminPinInput").value="";openApp()}
+    else setMsg("loginMsg","Wrong PIN.");
+  }).catch(function(){btn.disabled=false;btn.textContent="Open Admin";setMsg("loginMsg","Something went wrong. Try again.")});
+}
+$("adminPinInput").addEventListener("keydown",function(e){if(e.key==="Enter")adminLogin()});
+$("newAdminPin2").addEventListener("keydown",function(e){if(e.key==="Enter")setAdminPin()});
+
+function openApp(){show("app");loadClients()}
+function logout(){adminPin="";clients=[];closeEditor();show("loginBox")}
+
+function loadClients(){
+  setMsg("appMsg","");
+  adminApi("adminList").then(function(d){
+    if(!d||d.status!=="ok"){setMsg("appMsg","Could not load clients. Lock and login again.");return}
+    clients=d.clients||[];
+    renderList();
+  }).catch(function(){setMsg("appMsg","Could not load clients. Check connection.")});
+}
+function renderList(){
+  var box=$("clientList");
+  if(!clients.length){box.innerHTML='<p class="hint" style="margin-top:12px">No clients yet. Tap "+ Add Client".</p>';return}
+  box.innerHTML=clients.map(function(c,i){
+    return '<div class="client-row"><div>'+
+      '<span class="client-name">'+esc(c.name)+'</span><span class="badge">'+esc(c.status||"Under Process")+'</span>'+
+      '<div class="client-meta">'+esc(c.mobile)+(c.title?" - "+esc(c.title):"")+(c.company?", "+esc(c.company):"")+' - '+c.sectionsCount+' sections</div>'+
+      '</div><button class="small" onclick="editClient('+i+')">Edit / Upload</button></div>';
+  }).join("");
+}
+
+var STANDARD_SECTIONS=["Headline","About","Experience 1","Skills","Settings for Better Visibility"];
+
+function newClient(){
+  editingMobile="";photoUrl="";bannerUrl="";
+  $("editorTitle").textContent="Add Client";
+  ["fName","fMobile","fPin","fTitle","fCompany","fLocation"].forEach(function(id){$(id).value=""});
+  $("fMobile").disabled=false;
+  $("fStatus").value="Under Process";
+  $("deleteBtn").style.display="none";
+  updatePreviews();
+  $("sectionsBox").innerHTML="";
+  STANDARD_SECTIONS.forEach(function(t){addSection(t,"","")});
+  setMsg("editorMsg","");
+  $("editor").style.display="block";
+  $("editor").scrollIntoView({behavior:"smooth"});
+  $("fName").focus();
+}
+
+function editClient(i){
+  var c=clients[i];if(!c)return;
+  editingMobile=c.mobile;photoUrl=c.photoUrl||"";bannerUrl=c.bannerUrl||"";
+  $("editorTitle").textContent="Edit: "+c.name;
+  $("fName").value=c.name||"";$("fMobile").value=c.mobile;$("fMobile").disabled=true;
+  $("fPin").value="";$("fTitle").value=c.title||"";$("fCompany").value=c.company||"";
+  $("fLocation").value=c.location||"";$("fStatus").value=c.status||"Under Process";
+  $("deleteBtn").style.display="inline-block";
+  updatePreviews();
+  $("sectionsBox").innerHTML='<p class="hint">Loading sections...</p>';
+  setMsg("editorMsg","");
+  $("editor").style.display="block";
+  $("editor").scrollIntoView({behavior:"smooth"});
+  adminApi("adminGetSections",{mobile:c.mobile}).then(function(d){
+    $("sectionsBox").innerHTML="";
+    if(d&&d.status==="ok"&&d.sections&&d.sections.length){
+      d.sections.forEach(function(s){addSection(s.title,s.before,s.after)});
+    }else{
+      STANDARD_SECTIONS.forEach(function(t){addSection(t,"","")});
+    }
+    renumber();
+  }).catch(function(){
+    $("sectionsBox").innerHTML="";
+    STANDARD_SECTIONS.forEach(function(t){addSection(t,"","")});
+    setMsg("editorMsg","Could not load saved sections. Do not save sections until they load - refresh and edit again.");
+  });
+}
+
+function closeEditor(){$("editor").style.display="none";editingMobile=""}
+
+function updatePreviews(){
+  var pp=$("photoPrev"),bp=$("bannerPrev");
+  if(photoUrl){pp.src=photoUrl;pp.style.display="block"}else{pp.removeAttribute("src");pp.style.display="none"}
+  if(bannerUrl){bp.src=bannerUrl;bp.style.display="block"}else{bp.removeAttribute("src");bp.style.display="none"}
+  $("photoHint").textContent=photoUrl?"Photo saved. Choose a new image to replace it.":"Choose an image to upload. Enter mobile number first.";
+  $("bannerHint").textContent=bannerUrl?"Banner saved. Choose a new image to replace it.":"Choose an image to upload. Enter mobile number first.";
+}
+
+function uploadImage(kind){
+  var input=$(kind==="photo"?"photoFile":"bannerFile");
+  var file=input.files&&input.files[0];
+  if(!file)return;
+  var mobile=$("fMobile").value.replace(/\D/g,"");
+  if(mobile.length!==10){setMsg("editorMsg","Enter the client's 10-digit mobile number first, then upload.");input.value="";return}
+  if(file.size>6*1024*1024){setMsg("editorMsg","Image is too large. Please use an image under 6 MB.");input.value="";return}
+  var hint=$(kind==="photo"?"photoHint":"bannerHint");
+  hint.textContent="Uploading "+file.name+"...";
+  var reader=new FileReader();
+  reader.onload=function(){
+    var base64=String(reader.result).split(",")[1]||"";
+    adminApi("adminUploadImage",{mobile:mobile,kind:kind,mimeType:file.type||"image/png",filename:file.name,dataBase64:base64})
+    .then(function(d){
+      input.value="";
+      if(d&&d.status==="ok"){
+        if(kind==="photo")photoUrl=d.url;else bannerUrl=d.url;
+        updatePreviews();
+        setMsg("editorMsg",(kind==="photo"?"Photo":"Banner")+" uploaded. Now tap Save All to finish.",true);
+      }else{
+        hint.textContent="Upload failed. Try again.";
+        setMsg("editorMsg",(d&&d.message)||"Upload failed. Try again.");
+      }
+    }).catch(function(){input.value="";hint.textContent="Upload failed. Try again.";setMsg("editorMsg","Upload failed. Check connection and try again.")});
+  };
+  reader.readAsDataURL(file);
+}
+
+function addSection(title,before,after){
+  var card=document.createElement("div");
+  card.className="sec-card";
+  card.innerHTML=
+    '<div class="sec-head"><span class="num"></span>'+
+    '<div class="sec-actions">'+
+    '<button type="button" class="ghost small" onclick="moveSection(this,-1)">Move Up</button>'+
+    '<button type="button" class="ghost small" onclick="moveSection(this,1)">Move Down</button>'+
+    '<button type="button" class="danger small" onclick="removeSection(this)">Remove</button>'+
+    '</div></div>'+
+    '<label>Section title</label><input class="s-title" placeholder="e.g. Experience 2 - Company Name">'+
+    '<div class="ba"><div><label class="before-l">BEFORE (current LinkedIn)</label><textarea class="s-before"></textarea></div>'+
+    '<div><label class="after-l">AFTER (optimised - client copies this)</label><textarea class="s-after"></textarea></div></div>';
+  card.querySelector(".s-title").value=title||"";
+  card.querySelector(".s-before").value=before||"";
+  card.querySelector(".s-after").value=after||"";
+  $("sectionsBox").appendChild(card);
+  renumber();
+}
+function renumber(){
+  var cards=$("sectionsBox").querySelectorAll(".sec-card");
+  for(var i=0;i<cards.length;i++)cards[i].querySelector(".num").textContent="Section "+(i+1);
+}
+function removeSection(btn){
+  if(!confirm("Remove this section?"))return;
+  btn.closest(".sec-card").remove();renumber();
+}
+function moveSection(btn,dir){
+  var card=btn.closest(".sec-card");
+  if(dir<0&&card.previousElementSibling)card.parentNode.insertBefore(card,card.previousElementSibling);
+  if(dir>0&&card.nextElementSibling)card.parentNode.insertBefore(card.nextElementSibling,card);
+  renumber();
+}
+function collectSections(){
+  var out=[];
+  var cards=$("sectionsBox").querySelectorAll(".sec-card");
+  for(var i=0;i<cards.length;i++){
+    out.push({
+      title:cards[i].querySelector(".s-title").value.trim(),
+      before:cards[i].querySelector(".s-before").value,
+      after:cards[i].querySelector(".s-after").value
+    });
+  }
+  return out;
+}
+
+function clientPayload(){
+  return {
+    mobile:$("fMobile").value.replace(/\D/g,""),
+    pin:$("fPin").value.replace(/\D/g,""),
+    name:$("fName").value.trim(),
+    title:$("fTitle").value.trim(),
+    company:$("fCompany").value.trim(),
+    location:$("fLocation").value.trim(),
+    status:$("fStatus").value,
+    photoUrl:photoUrl,
+    bannerUrl:bannerUrl
+  };
+}
+function validateClient(p){
+  if(!p.name)return "Enter the client name.";
+  if(p.mobile.length!==10)return "Mobile number must be exactly 10 digits.";
+  if(p.pin&&p.pin.length!==4)return "Client PIN must be exactly 4 digits.";
+  if(!editingMobile&&!p.pin)return "Set a 4-digit PIN for the new client.";
+  return "";
+}
+function saveClientOnly(){
+  var p=clientPayload(),err=validateClient(p);
+  if(err){setMsg("editorMsg",err);return}
+  setMsg("editorMsg","Saving client...");
+  adminApi("adminSaveClient",p).then(function(d){
+    if(d&&d.status==="ok"){
+      editingMobile=p.mobile;$("fMobile").disabled=true;$("fPin").value="";
+      $("deleteBtn").style.display="inline-block";
+      setMsg("editorMsg","Client saved. Login: "+p.mobile+" with the PIN you set.",true);
+      loadClients();
+    }else setMsg("editorMsg",(d&&d.message)||"Could not save client.");
+  }).catch(function(){setMsg("editorMsg","Could not save. Check connection.")});
+}
+function saveSectionsOnly(){
+  var mobile=$("fMobile").value.replace(/\D/g,"");
+  if(mobile.length!==10){setMsg("editorMsg","Enter the client's 10-digit mobile number first.");return}
+  setMsg("editorMsg","Saving sections...");
+  adminApi("adminSaveSections",{mobile:mobile,sections:collectSections()}).then(function(d){
+    if(d&&d.status==="ok"){setMsg("editorMsg",d.saved+" sections saved. Client will see them on login.",true);loadClients()}
+    else setMsg("editorMsg",(d&&d.message)||"Could not save sections.");
+  }).catch(function(){setMsg("editorMsg","Could not save sections. Check connection.")});
+}
+function saveAll(){
+  var p=clientPayload(),err=validateClient(p);
+  if(err){setMsg("editorMsg",err);return}
+  var btn=$("saveAllBtn");btn.disabled=true;btn.textContent="Saving...";
+  setMsg("editorMsg","Saving client and sections...");
+  adminApi("adminSaveClient",p).then(function(d){
+    if(!d||d.status!=="ok")throw new Error((d&&d.message)||"Could not save client.");
+    return adminApi("adminSaveSections",{mobile:p.mobile,sections:collectSections()});
+  }).then(function(d){
+    btn.disabled=false;btn.textContent="Save All";
+    if(d&&d.status==="ok"){
+      editingMobile=p.mobile;$("fMobile").disabled=true;$("fPin").value="";
+      $("deleteBtn").style.display="inline-block";
+      $("editorTitle").textContent="Edit: "+p.name;
+      setMsg("editorMsg","Saved. "+p.name+" can login at prevoxa360.com/client-login/ with mobile "+p.mobile+" and the PIN you set. "+d.saved+" sections live.",true);
+      loadClients();
+    }else setMsg("editorMsg",(d&&d.message)||"Client saved but sections failed. Tap Save Sections Only.");
+  }).catch(function(e){
+    btn.disabled=false;btn.textContent="Save All";
+    setMsg("editorMsg",e.message||"Could not save. Check connection.");
+  });
+}
+function deleteClient(){
+  var mobile=editingMobile||$("fMobile").value.replace(/\D/g,"");
+  var name=$("fName").value.trim()||mobile;
+  if(!confirm("Delete "+name+" ("+mobile+") and all their sections? This cannot be undone."))return;
+  adminApi("adminDeleteClient",{mobile:mobile}).then(function(d){
+    if(d&&d.status==="ok"){closeEditor();setMsg("appMsg","Client deleted.",true);loadClients()}
+    else setMsg("editorMsg",(d&&d.message)||"Could not delete client.");
+  }).catch(function(){setMsg("editorMsg","Could not delete. Check connection.")});
+}
+</script>
+</body></html>
