@@ -65,7 +65,7 @@ footer{background:#071426;color:#cbd5e1;padding:30px 0;text-align:center;font-si
 <div class="links"><a href="/linkedin-profile-makeover/">Makeover</a><a href="/job-ready/">Job-Ready</a><a href="/linkedin-management/">Management</a><a href="/blog/">Blog</a><a href="/contact/">Contact</a></div></div></nav>
 <div class="hero"><div class="wrap">
 <h1>Your LinkedIn Profile <span>Score</span></h1>
-<p>Just enter your LinkedIn profile URL. Our team will analyse your headline, about, experience, skills and visibility, and prepare your score with detailed feedback.</p>
+<p>Just enter your LinkedIn profile URL. Our team will analyse your headline, about, banner, profile photo, experience, skills and visibility, and prepare your score with detailed feedback.</p>
 </div></div>
 <div class="wrap">
 <div class="card" id="reqCard">
@@ -124,10 +124,12 @@ function submitRequest(){
 }
 
 var SECTIONS=[
- {key:"headline",label:"Headline",max:20,field:"headlineScore",dir:"Your headline needs one clear positioning: who you are, who you help and why it matters, with the right search keywords in the right order. This is positioning work, and getting the words right is exactly what our strategists do for you."},
- {key:"about",label:"About",max:20,field:"aboutScore",dir:"Your About needs a stronger opening hook, clear proof and one simple next step for the reader. The structure and story need professional rewriting, which is part of the makeover we deliver."},
+ {key:"headline",label:"Headline",max:10,field:"headlineScore",dir:"Your headline needs one clear positioning: who you are, who you help and why it matters, with the right search keywords in the right order. This is positioning work, and getting the words right is exactly what our strategists do for you."},
+ {key:"about",label:"About",max:15,field:"aboutScore",dir:"Your About needs a stronger opening hook, clear proof and one simple next step for the reader. The structure and story need professional rewriting, which is part of the makeover we deliver."},
+ {key:"banner",label:"Banner",max:10,field:"bannerScore",dir:"Your banner needs to reflect your domain at a glance, with the right domain keywords, your key skill or top achievements visible on it. A missing or generic banner scores low because it says nothing about what you do. Designing a banner that positions you correctly is part of the makeover we deliver."},
+ {key:"photo",label:"Profile Photo",max:10,field:"photoScore",dir:"Your profile photo needs to be a professional headshot: clear, well lit, face clearly visible and dressed for the role you want. A casual selfie, group photo, cropped or low quality photo scores low because it is the first trust signal on your profile. Getting this right is part of the makeover we deliver."},
  {key:"experience",label:"Experience",max:25,field:"experienceScore",dir:"Your experience needs achievement led entries with measurable results and a clean, consistent timeline. Turning responsibilities into proof is specialist work we handle end to end."},
- {key:"skills",label:"Skills",max:15,field:"skillsScore",dir:"Your skills need to match the role or clients you want, with the most relevant ones leading. Choosing and ordering them for search is part of our optimisation."},
+ {key:"skills",label:"Skills",max:10,field:"skillsScore",dir:"Your skills need to match the role or clients you want, with the most relevant ones leading. Choosing and ordering them for search is part of our optimisation."},
  {key:"visibility",label:"Visibility",max:20,field:"visibilityScore",dir:"Your visibility needs a stronger banner, featured proof, a clean profile link and regular activity so the right people find and trust you. We set this foundation up for you in the makeover."}
 ];
 function splitLines(t){return String(t||"").split(/\n|(?<=\.)\s+/).map(function(x){return x.trim()}).filter(function(x){return x.length>8})}
@@ -141,7 +143,7 @@ function cleanFix(t,fallback){
 }
 function parseFeedback(fb){
   var out={},text=String(fb||"");
-  var re=/(HEADLINE|ABOUT|EXPERIENCE|SKILLS|VISIBILITY)\s*-\s*\d+\s*\/\s*\d+([\s\S]*?)(?=(?:\d+\.\s*)?(?:HEADLINE|ABOUT|EXPERIENCE|SKILLS|VISIBILITY)\s*-\s*\d+\s*\/|OVERALL|$)/gi,m;
+  var re=/(HEADLINE|ABOUT|BANNER|PROFILE PHOTO|PHOTO|EXPERIENCE|SKILLS|VISIBILITY)\s*-\s*\d+\s*\/\s*\d+([\s\S]*?)(?=(?:\d+\.\s*)?(?:HEADLINE|ABOUT|BANNER|PROFILE PHOTO|PHOTO|EXPERIENCE|SKILLS|VISIBILITY)\s*-\s*\d+\s*\/|OVERALL|$)/gi,m;
   while((m=re.exec(text))!==null){
     var body=m[2],current="",lacking="",fixing="";
     var cm=body.match(/Current:\s*([\s\S]*?)(?=Lacking:|$)/i);
@@ -151,7 +153,7 @@ function parseFeedback(fb){
     var fm=body.match(/(?:What Needs Fixing|Fix):\s*([\s\S]*)$/i);
     if(fm)fixing=fm[1].trim();
     if(!lacking&&!current)lacking=body.trim();
-    out[m[1].toLowerCase()]={current:current,lacking:lacking,fixing:fixing};
+    out[m[1].toLowerCase().replace("profile photo","photo")]={current:current,lacking:lacking,fixing:fixing};
   }
   return out;
 }
@@ -181,6 +183,8 @@ function checkReport(){
     }
     if(d.status!=="done"){msg.textContent=d.message||"Report not found.";msg.className="msg err";return}
     var score=Math.min(75,Math.max(0,Number(d.score)||0));
+    if(d.bannerScore===undefined||d.bannerScore===null||d.bannerScore===""){var bm=String(d.feedback||"").match(/BANNER\s*-\s*(\d+(?:\.\d+)?)\s*\/\s*10/i);d.bannerScore=bm?Number(bm[1]):0;}
+    if(d.photoScore===undefined||d.photoScore===null||d.photoScore===""){var pm=String(d.feedback||"").match(/(?:PROFILE PHOTO|PHOTO)\s*-\s*(\d+(?:\.\d+)?)\s*\/\s*10/i);d.photoScore=pm?Number(pm[1]):0;}
     var gaps=splitLines(d.gaps), strengths=splitLines(d.strengths), parsed=parseFeedback(d.feedback);
     var h='<div class="audit-hero"><div><span class="eyebrow">Profile Diagnostic and Positioning Strategy</span>';
     h+='<h2>'+esc(d.name)+'</h2><p>'+summaryFor(score,d.name)+'</p></div>';
