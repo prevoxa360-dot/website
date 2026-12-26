@@ -143,7 +143,7 @@ function cleanFix(t,fallback){
 }
 function parseFeedback(fb){
   var out={},text=String(fb||"");
-  var re=/(HEADLINE|ABOUT|BANNER|PROFILE PHOTO|PHOTO|EXPERIENCE|SKILLS|VISIBILITY)\s*-\s*\d+\s*\/\s*\d+([\s\S]*?)(?=(?:\d+\.\s*)?(?:HEADLINE|ABOUT|BANNER|PROFILE PHOTO|PHOTO|EXPERIENCE|SKILLS|VISIBILITY)\s*-\s*\d+\s*\/|OVERALL|$)/gi,m;
+  var re=/(HEADLINE|ABOUT|BANNER|PROFILE PHOTO|PHOTO|EXPERIENCE|SKILLS|VISIBILITY)\s*(?:[-:–—]\s*|\(\s*)\d+\s*\/\s*\d+([\s\S]*?)(?=(?:\d+\.\s*)?(?:HEADLINE|ABOUT|BANNER|PROFILE PHOTO|PHOTO|EXPERIENCE|SKILLS|VISIBILITY)\s*(?:[-:–—]\s*|\(\s*)\d+\s*\/|OVERALL|$)/gi,m;
   while((m=re.exec(text))!==null){
     var body=m[2],current="",lacking="",fixing="";
     var cm=body.match(/Current:\s*([\s\S]*?)(?=Lacking:|$)/i);
@@ -183,8 +183,8 @@ function checkReport(){
     }
     if(d.status!=="done"){msg.textContent=d.message||"Report not found.";msg.className="msg err";return}
     var score=Math.min(75,Math.max(0,Number(d.score)||0));
-    if(d.bannerScore===undefined||d.bannerScore===null||d.bannerScore===""){var bm=String(d.feedback||"").match(/BANNER\s*-\s*(\d+(?:\.\d+)?)\s*\/\s*10/i);d.bannerScore=bm?Number(bm[1]):0;}
-    if(d.photoScore===undefined||d.photoScore===null||d.photoScore===""){var pm=String(d.feedback||"").match(/(?:PROFILE PHOTO|PHOTO)\s*-\s*(\d+(?:\.\d+)?)\s*\/\s*10/i);d.photoScore=pm?Number(pm[1]):0;}
+    if(d.bannerScore===undefined||d.bannerScore===null||d.bannerScore===""){var bm=String(d.feedback||"").match(/BANNER\s*(?:[-:–—]\s*|\(\s*)(\d+(?:\.\d+)?)\s*\/\s*10/i);d.bannerScore=bm?Number(bm[1]):0;}
+    if(d.photoScore===undefined||d.photoScore===null||d.photoScore===""){var pm=String(d.feedback||"").match(/(?:PROFILE PHOTO|PHOTO)\s*(?:[-:–—]\s*|\(\s*)(\d+(?:\.\d+)?)\s*\/\s*10/i);d.photoScore=pm?Number(pm[1]):0;}
     var gaps=splitLines(d.gaps), strengths=splitLines(d.strengths), parsed=parseFeedback(d.feedback);
     var h='<div class="audit-hero"><div><span class="eyebrow">Profile Diagnostic and Positioning Strategy</span>';
     h+='<h2>'+esc(d.name)+'</h2><p>'+summaryFor(score,d.name)+'</p></div>';
