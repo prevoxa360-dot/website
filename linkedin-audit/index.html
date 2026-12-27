@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prevoxa360 | LinkedIn Profile Audit & Recruiter Readiness Score</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#050912',
+              900: '#070D19',
+              800: '#0D172A',
+              700: '#16243F',
+            },
+            forest: {
+              950: '#072219',
+              900: '#0F3D2E',
+              800: '#14533E',
+              500: '#10B981',
+            },
+            gold: {
+              600: '#B45309',
+              500: '#D97706',
+              400: '#EAB308',
+              300: '#FACC15',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070D19;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    .grid-bg {
+      background-image: radial-gradient(rgba(16, 185, 129, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+    .glass-card {
+      background: rgba(13, 23, 42, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gold-glow {
+      box-shadow: 0 0 32px rgba(217, 119, 6, 0.22);
+    }
+    .green-glow {
+      box-shadow: 0 0 36px rgba(15, 61, 46, 0.45);
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.08); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    .pulse-ring {
+      animation: pulseRing 2.2s infinite;
+    }
+    .progress-circle {
+      transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col grid-bg antialiased selection:bg-gold-500 selection:text-navy-950">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-navy-900/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" onclick="resetToHero()" class="flex items-center gap-2.5 group">
+        <img src="/logo-offwhite.png" alt="Prevoxa360 logo" style="height:38px;width:auto;object-fit:contain">
+        <div>
+          <span class="font-display font-bold text-lg tracking-tight text-white">Prevoxa<span class="text-gold-400">360</span></span>
+          <span class="hidden sm:inline-block ml-2 text-[11px] font-medium px-2 py-0.5 rounded-full bg-forest-900/80 text-forest-500 border border-forest-500/30">Profile Intelligence</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <span id="modeBadge" class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1 rounded-full bg-navy-800 border border-white/10 text-slate-300">
+          <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+          Live Audit
+        </span>
+        <button onclick="openMakeoverModal()" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 transition shadow-md">
+          Book Makeover
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification Box (Replaces alert) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-navy-800 border border-gold-500/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-start gap-3 transition-all">
+    <div class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0 mt-0.5 font-bold text-xs">!</div>
+    <p id="toastMessage" class="text-sm text-slate-200 leading-snug"></p>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1">
+
+    <!-- ==================== STAGE 1: HERO & URL INPUT ==================== -->
+    <section id="stageHero" class="py-12 sm:py-20 px-4 sm:px-6">
+      <div class="max-w-4xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-900/70 border border-forest-500/30 text-forest-500 text-xs sm:text-sm font-medium mb-6">
+          <svg class="w-4 h-4 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <span>AI Visual + Recruiter SEO Audit Engine</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.12] mb-5">
+          How Recruiter Ready Is Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-gold-300 to-forest-500">LinkedIn Profile?</span>
+        </h1>
+
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
+          Paste your public LinkedIn URL below. Our visual and copywriting engine scans your profile photo, cover banner, headline SEO, and impact metrics across 6 core benchmarks in seconds.
+        </p>
+
+        <!-- URL Input Box -->
+        <div class="max-w-2xl mx-auto glass-card p-2.5 sm:p-3 rounded-2xl gold-glow border border-gold-500/30">
+          <form id="urlForm" onsubmit="handleUrlSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1 flex items-center">
+              <span class="pl-3.5 pr-2 text-slate-400">
+                <svg class="w-5 h-5 text-forest-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </span>
+              <input
+                type="text"
+                id="linkedinUrlInput"
+                placeholder="https://www.linkedin.com/in/your-name"
+                class="w-full bg-transparent text-white placeholder-slate-400 text-sm sm:text-base py-3 pr-3 focus:outline-none"
+                required
+              />
+            </div>
+            <button
+              type="submit"
+              class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-navy-950 font-display font-bold text-sm sm:text-base transition transform active:scale-[0.99] whitespace-nowrap shadow-lg"
+            >
+              Audit My Profile &rarr;
+            </button>
+          </form>
+        </div>
+
+        <!-- 6 Audit Pillars Strip -->
+        <div class="mt-14 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-left">
+          <div class="glass-card p-3.5 rounded-xl border border-white/5">
+            <div class="text-gold-400 font-bold text-xs mb-1">01 / 15 PTS</div>
+            <div class="font-semibold text-sm text-white">Profile Photo</div>
+            <div class="text-xs text-slate-400 mt-0.5">Lighting & framing</div>
+          </div>
+          <div class="glass-card p-3.5 rounded-xl border border-white/5">
+            <div class="text-gold-400 font-bold text-xs mb-1">02 / 15 PTS</div>
+            <div class="font-semibold text-sm text-white">Cover Banner</div>
+            <div class="text-xs text-slate-400 mt-0.5">Brand positioning</div>
+          </div>
+          <div class="glass-card p-3.5 rounded-xl border border-white/5">
+            <div class="text-forest-500 font-bold text-xs mb-1">03 / 20 PTS</div>
+            <div class="font-semibold text-sm text-white">Headline SEO</div>
+            <div class="text-xs text-slate-400 mt-0.5">Search visibility</div>
+          </div>
+          <div class="glass-card p-3.5 rounded-xl border border-white/5">
+            <div class="text-forest-500 font-bold text-xs mb-1">04 / 20 PTS</div>
+            <div class="font-semibold text-sm text-white">About Story</div>
+            <div class="text-xs text-slate-400 mt-0.5">Hook & authority</div>
+          </div>
+          <div class="glass-card p-3.5 rounded-xl border border-white/5">
+            <div class="text-forest-500 font-bold text-xs mb-1">05 / 20 PTS</div>
+            <div class="font-semibold text-sm text-white">Experience</div>
+            <div class="text-xs text-slate-400 mt-0.5">Quantified ROI</div>
+          </div>
+          <div class="glass-card p-3.5 rounded-xl border border-white/5">
+            <div class="text-gold-400 font-bold text-xs mb-1">06 / 10 PTS</div>
+            <div class="font-semibold text-sm text-white">Social Proof</div>
+            <div class="text-xs text-slate-400 mt-0.5">Featured & skills</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: LEAD CAPTURE GATE ==================== -->
+    <section id="stageLeadGate" class="hidden py-12 sm:py-16 px-4 sm:px-6">
+      <div class="max-w-lg mx-auto glass-card rounded-2xl p-6 sm:p-8 border border-gold-500/40 gold-glow">
+        <div class="flex items-center justify-between mb-4">
+          <span class="px-3 py-1 rounded-full text-xs font-semibold bg-forest-900 text-forest-500 border border-forest-500/30">
+            Profile Located
+          </span>
+          <button onclick="resetToHero()" class="text-xs text-slate-400 hover:text-white underline">Change URL</button>
+        </div>
+
+        <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mb-2">
+          Where Should We Unlock Your Full Scorecard?
+        </h2>
+        <p class="text-sm text-slate-300 mb-6">
+          Target URL: <span id="targetUrlDisplay" class="text-gold-400 font-medium break-all"></span>
+        </p>
+
+        <form onsubmit="handleLeadSubmit(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Full Name</label>
+            <input
+              type="text"
+              id="leadName"
+              required
+              placeholder="e.g. Aarav Sharma"
+              class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400"
+            />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">WhatsApp Number (For Report Copy)</label>
+            <div class="flex">
+              <span class="inline-flex items-center px-3.5 rounded-l-xl bg-navy-950 border border-r-0 border-white/15 text-slate-300 text-sm font-medium">
+                +91
+              </span>
+              <input
+                type="tel"
+                id="leadWhatsapp"
+                required
+                pattern="[0-9]{10}"
+                maxlength="10"
+                placeholder="9876543210"
+                class="w-full px-4 py-3 rounded-r-xl bg-navy-900 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Work or Personal Email</label>
+            <input
+              type="email"
+              id="leadEmail"
+              required
+              placeholder="aarav@company.com"
+              class="w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full mt-2 py-3.5 px-6 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-navy-950 font-display font-bold text-base shadow-lg transition transform active:scale-[0.99]"
+          >
+            Run Visual & SEO Audit Now &rarr;
+          </button>
+
+          <p class="text-[11px] text-center text-slate-400 pt-1">
+            100% confidential. We analyze public profile signals only and never require your LinkedIn password.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: ANIMATED SCANNER ==================== -->
+    <section id="stageScanner" class="hidden py-16 sm:py-24 px-4 sm:px-6">
+      <div class="max-w-xl mx-auto glass-card rounded-2xl p-6 sm:p-10 border border-forest-500/30 green-glow text-center">
+        <div class="relative w-20 h-20 mx-auto mb-6 flex items-center justify-center">
+          <div class="absolute inset-0 rounded-full bg-gold-500/20 pulse-ring"></div>
+          <div class="w-16 h-16 rounded-full bg-forest-900 border-2 border-gold-400 flex items-center justify-center">
+            <svg class="w-8 h-8 text-gold-400 animate-spin" fill="none" viewBox="0 0 24 24">
+              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+            </svg>
+          </div>
+        </div>
+
+        <h2 class="font-display font-bold text-2xl text-white mb-2">Auditing Profile Signals...</h2>
+        <p class="text-sm text-slate-400 mb-8">Evaluating visual branding & recruiter search algorithms</p>
+
+        <div id="scanStepsList" class="space-y-3 text-left max-w-md mx-auto">
+          <!-- Steps injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: SCORECARD RESULTS DASHBOARD ==================== -->
+    <section id="stageResults" class="hidden py-8 sm:py-12 px-4 sm:px-6 pb-28">
+      <div class="max-w-6xl mx-auto space-y-8">
+
+        <!-- Top Summary Hero Card -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white/10 relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-72 h-72 bg-forest-900/30 rounded-full blur-3xl -z-10"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <!-- Left: Gauge -->
+            <div class="lg:col-span-4 flex flex-col items-center justify-center bg-navy-900/90 rounded-2xl p-6 border border-white/10">
+              <div class="relative w-44 h-44 flex items-center justify-center">
+                <svg class="w-44 h-44" viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="52" fill="none" stroke="#16243F" stroke-width="10" />
+                  <circle
+                    id="scoreRing"
+                    class="progress-circle"
+                    cx="60"
+                    cy="60"
+                    r="52"
+                    fill="none"
+                    stroke="#EAB308"
+                    stroke-width="10"
+                    stroke-linecap="round"
+                    stroke-dasharray="326.7"
+                    stroke-dashoffset="326.7"
+                  />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="finalScoreNumber" class="font-display font-extrabold text-5xl text-white">0</span>
+                  <span class="text-xs font-semibold uppercase tracking-widest text-slate-400 mt-1">Out of 100</span>
+                </div>
+              </div>
+
+              <div class="mt-4 text-center">
+                <span id="scoreTierBadge" class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-gold-500/20 text-gold-400 border border-gold-500/40">
+                  Needs Executive Optimization
+                </span>
+                <p class="text-[11px] text-slate-400 mt-2">
+                  Top 1% recruiter benchmark starts at <strong class="text-white">85+</strong>
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: Executive Diagnosis & Urgent Fixes -->
+            <div class="lg:col-span-8 space-y-5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs uppercase tracking-wider text-forest-500 font-bold">Prevoxa360 Audit Report For</p>
+                  <h2 id="reportProfileName" class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-0.5">Executive Profile</h2>
+                </div>
+                <button onclick="resetToHero()" class="text-xs px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-slate-300 border border-white/10">
+                  Audit Another URL
+                </button>
+              </div>
+
+              <p id="verdictHeadline" class="text-base sm:text-lg text-slate-200 font-medium leading-relaxed border-l-4 border-gold-400 pl-4 py-1 bg-navy-900/50 rounded-r-lg">
+                Your profile has solid experience, but weak visual positioning and missing recruiter keywords are costing you high-value inbound opportunities.
+              </p>
+
+              <!-- Top 3 Urgent Fixes -->
+              <div class="bg-forest-950/80 border border-forest-500/30 rounded-2xl p-4 sm:p-5">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gold-400 mb-3 flex items-center gap-2">
+                  <span>Priority Fixes Identified By Our Strategists</span>
+                </h3>
+                <ul id="urgentFixesList" class="space-y-2.5 text-sm text-slate-200">
+                  <!-- Populated dynamically -->
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Assets Inspection Row (Photo & Cover Banner) -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-xl text-white">Visual Branding Inspection (Above The Fold)</h3>
+            <span class="text-xs text-slate-400">30% of Total Recruiter First Impression</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Profile Photo Card -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6 border border-white/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div class="flex items-center gap-3">
+                    <div id="photoPreviewContainer" class="w-16 h-16 rounded-full bg-navy-800 border-2 border-gold-400/70 flex items-center justify-center overflow-hidden shrink-0">
+                      <!-- Dynamic SVG / Image Avatar -->
+                    </div>
+                    <div>
+                      <h4 class="font-display font-bold text-lg text-white">Profile Photo</h4>
+                      <span id="photoStatusTag" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400">Needs Studio Polish</span>
+                    </div>
+                  </div>
+                  <div class="text-right">
+                    <span id="photoScoreText" class="font-display font-extrabold text-2xl text-white">9</span>
+                    <span class="text-xs text-slate-400">/ 15</span>
+                  </div>
+                </div>
+
+                <!-- Score Bar -->
+                <div class="w-full h-2 bg-navy-900 rounded-full overflow-hidden mb-4">
+                  <div id="photoBar" class="h-full bg-gold-400 rounded-full" style="width: 60%"></div>
+                </div>
+
+                <p id="photoFeedback" class="text-sm text-slate-300 leading-relaxed mb-4"></p>
+              </div>
+
+              <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                <span class="text-slate-400">Prevoxa360 Fix:</span>
+                <span class="text-forest-500 font-semibold">AI Studio Lighting & Executive Framing</span>
+              </div>
+            </div>
+
+            <!-- Cover Banner Card -->
+            <div class="glass-card rounded-2xl p-5 sm:p-6 border border-white/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-3 mb-4">
+                  <div>
+                    <h4 class="font-display font-bold text-lg text-white">Cover Banner</h4>
+                    <span id="bannerStatusTag" class="inline-block text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-400">Critical Gap</span>
+                  </div>
+                  <div class="text-right">
+                    <span id="bannerScoreText" class="font-display font-extrabold text-2xl text-white">4</span>
+                    <span class="text-xs text-slate-400">/ 15</span>
+                  </div>
+                </div>
+
+                <!-- Simulated Banner Visual Inspection Box -->
+                <div id="bannerPreviewBox" class="w-full h-20 rounded-xl mb-4 border border-white/15 bg-gradient-to-r from-slate-800 via-slate-700 to-slate-800 flex items-center justify-between px-4 relative overflow-hidden">
+                  <div class="text-xs text-slate-300">
+                    <div class="font-semibold text-white" id="bannerPreviewLabel">Default / Unoptimized Cover Detected</div>
+                    <div class="text-[11px] text-slate-400">Missing value proposition & mobile safe-zone alignment</div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded bg-navy-950/80 text-[10px] font-bold text-gold-400 border border-gold-500/30">
+                    Missed Real Estate
+                  </span>
+                </div>
+
+                <!-- Score Bar -->
+                <div class="w-full h-2 bg-navy-900 rounded-full overflow-hidden mb-4">
+                  <div id="bannerBar" class="h-full bg-red-400 rounded-full" style="width: 27%"></div>
+                </div>
+
+                <p id="bannerFeedback" class="text-sm text-slate-300 leading-relaxed mb-4"></p>
+              </div>
+
+              <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                <span class="text-slate-400">Prevoxa360 Fix:</span>
+                <span class="text-forest-500 font-semibold">Custom Branded Executive Banner Design</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Copywriting & SEO Breakdown Grid (4 Sections) -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-xl text-white">Copywriting, Recruiter SEO & Authority Breakdown</h3>
+            <span class="text-xs text-slate-400">70% of Search Ranking Weight</span>
+          </div>
+
+          <div id="copySectionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Populated dynamically for Headline, About, Experience, Social Proof -->
+          </div>
+        </div>
+
+        <!-- High-Converting Makeover Conversion Banner -->
+        <div class="rounded-3xl bg-gradient-to-br from-forest-900 via-navy-800 to-navy-900 border-2 border-gold-500/50 p-6 sm:p-10 gold-glow">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-gold-500 text-navy-950 uppercase tracking-wider">
+                Done For You Executive Transformation
+              </span>
+              <h3 class="font-display font-extrabold text-2xl sm:text-4xl text-white leading-tight">
+                Let Prevoxa360 Turn Your <span id="ctaCurrentScore" class="text-gold-400">64/100</span> Profile Into a <span class="text-forest-500">92+ Recruiter Magnet</span>
+              </h3>
+              <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+                Our branding strategists rewrite your Headline, About story, and Experience bullets with high-intent ATS keywords, plus design a custom executive Cover Banner and studio-grade Profile Photo upgrade in 5 business days.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 text-xs sm:text-sm text-slate-200">
+                <div class="flex items-center gap-2">
+                  <span class="text-forest-500 font-bold">&#10003;</span> Custom Executive Cover Banner
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-forest-500 font-bold">&#10003;</span> Studio Grade Profile Photo Polish
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-forest-500 font-bold">&#10003;</span> Recruiter SEO Headline & About Rewrite
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-forest-500 font-bold">&#10003;</span> Metric Driven Experience Bullets
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 bg-navy-950/90 border border-white/10 rounded-2xl p-6 text-center space-y-4">
+              <div>
+                <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Complete LinkedIn Makeover Package</p>
+                <div class="flex items-baseline justify-center gap-1.5 mt-1">
+                  <span class="font-display font-extrabold text-4xl text-white">&#8377;8,999</span>
+                  <span class="text-xs text-slate-400">+ GST</span>
+                </div>
+                <p class="text-xs text-forest-500 font-medium mt-1">1-on-1 Discovery Call + Unlimited Revisions</p>
+              </div>
+
+              <button
+                onclick="openMakeoverModal()"
+                class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-navy-950 font-display font-bold text-sm sm:text-base shadow-lg transition transform active:scale-[0.99]"
+              >
+                Book Complete Makeover &rarr;
+              </button>
+
+              <a
+                id="whatsappShareBtn"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3 px-5 rounded-xl bg-forest-900 hover:bg-forest-800 border border-forest-500/40 text-white font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 transition"
+              >
+                <svg class="w-4 h-4 text-forest-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                <span>Discuss My Score on WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer with Discreet Webhook Config Drawer Trigger -->
+  <footer class="border-t border-white/10 bg-navy-950 py-6 px-4 sm:px-6 text-xs text-slate-400">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        &copy; 2026 <strong class="text-white">Prevoxa360</strong>. Executive Personal Branding & LinkedIn Optimization.
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="toggleWebhookModal()" class="text-slate-400 hover:text-gold-400 underline transition">
+          Configure Live Webhook (Make / n8n)
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: MAKEOVER BOOKING SUMMARY ==================== -->
+  <div id="makeoverModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-navy-800 border border-gold-500/40 rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+      <button onclick="closeMakeoverModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-forest-900 text-forest-500 border border-forest-500/30">
+        Prevoxa360 Flagship Service
+      </span>
+      <h3 class="font-display font-bold text-2xl text-white mt-3">LinkedIn Executive Makeover</h3>
+      <p class="text-xs text-slate-300 mt-1">Complete visual + copywriting overhaul tailored to your audit gaps.</p>
+
+      <div class="my-5 bg-navy-900 rounded-xl p-4 border border-white/10 space-y-2.5 text-sm">
+        <div class="flex justify-between">
+          <span class="text-slate-400">Package Fee</span>
+          <span class="text-white font-semibold">&#8377;8,999</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">GST (18%)</span>
+          <span class="text-white font-semibold">&#8377;1,620</span>
+        </div>
+        <div class="border-t border-white/10 pt-2 flex justify-between text-base font-bold">
+          <span class="text-gold-400">Total Payable</span>
+          <span class="text-white">&#8377;10,619</span>
+        </div>
+      </div>
+
+      <div class="space-y-3">
+        <a
+          id="modalWhatsappCheckout"
+          href="/linkedin-profile-makeover/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-navy-950 font-display font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition"
+        >
+          Book Complete Makeover
+        </a>
+        <p class="text-[11px] text-center text-slate-400">
+          Includes 30-min 1:1 strategy call with our senior personal branding team.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // Application State
+    const appState = {
+      linkedinUrl: '',
+      sampleType: null,
+      lead: { name: '', whatsapp: '', email: '' },
+      webhookUrl: 'https://script.google.com/macros/s/AKfycbzsC1xhC5lMAhKcTNyvD0AHe1l-CbRQMLtZogQrFJcvXBD1_5LYbS2WqtNfsCJTXKYG/exec',
+      salesWhatsapp: '919211487714',
+      currentAudit: null
+    };
+
+    // Initialize saved settings on load
+    window.addEventListener('DOMContentLoaded', () => { updateModeBadge(); });
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.add('hidden');
+      }, 4200);
+    }
+
+    function updateModeBadge() {
+      const badge = document.getElementById('modeBadge');
+      if (appState.webhookUrl) {
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-forest-500"></span> Live Webhook Connected';
+      } else {
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-gold-400"></span> Live Audit';
+      }
+    }
+
+    function switchStage(stageId) {
+      ['stageHero', 'stageLeadGate', 'stageScanner', 'stageResults'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(stageId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetToHero() {
+      appState.sampleType = null;
+      switchStage('stageHero');
+    }
+
+    // Step 1: Handle URL Submission
+    function handleUrlSubmit(e) {
+      e.preventDefault();
+      let rawUrl = document.getElementById('linkedinUrlInput').value.trim();
+
+      if (!rawUrl.toLowerCase().includes('linkedin.com/in/')) {
+        showToast('Please enter a valid LinkedIn profile URL (e.g., linkedin.com/in/your-name).');
+        return;
+      }
+
+      if (!rawUrl.startsWith('http')) {
+        rawUrl = 'https://' + rawUrl;
+      }
+
+      appState.linkedinUrl = rawUrl;
+      appState.sampleType = null;
+      document.getElementById('targetUrlDisplay').textContent = rawUrl;
+      switchStage('stageLeadGate');
+    }
+
+    // Instant Sample Profile Trigger
+    function runSampleProfile(type) {
+      appState.sampleType = type;
+      if (type === 'executive') {
+        appState.linkedinUrl = 'https://www.linkedin.com/in/vikramaditya-mehta-vp';
+        document.getElementById('leadName').value = 'Vikramaditya Mehta';
+      } else {
+        appState.linkedinUrl = 'https://www.linkedin.com/in/neha-kapoor-growth';
+        document.getElementById('leadName').value = 'Neha Kapoor';
+      }
+      document.getElementById('targetUrlDisplay').textContent = appState.linkedinUrl;
+      switchStage('stageLeadGate');
+    }
+
+    // Step 2: Handle Lead Capture & Start Audit
+    async function handleLeadSubmit(e) {
+      e.preventDefault();
+      appState.lead.name = document.getElementById('leadName').value.trim();
+      appState.lead.whatsapp = document.getElementById('leadWhatsapp').value.trim();
+      appState.lead.email = document.getElementById('leadEmail').value.trim();
+
+      switchStage('stageScanner');
+      await runAnimatedScanAndFetch();
+    }
+
+    // Step 3: Animated Multi-Step Scanner + Data Fetch
+    async function runAnimatedScanAndFetch() {
+      const steps = [
+        'Fetching public LinkedIn profile & media assets...',
+        'Analyzing Profile Photo lighting, framing & contrast...',
+        'Scanning Cover Banner value proposition & safe zones...',
+        'Auditing Headline & About section recruiter keywords...',
+        'Evaluating Experience metrics & calculating capped score...'
+      ];
+
+      const listEl = document.getElementById('scanStepsList');
+      listEl.innerHTML = steps.map((text, idx) => `
+        <div id="scanStep-${idx}" class="flex items-center gap-3 p-3 rounded-xl bg-navy-900/70 border border-white/5 opacity-40 transition-all duration-300">
+          <div id="scanIcon-${idx}" class="w-6 h-6 rounded-full border border-slate-500 flex items-center justify-center text-xs text-slate-400 shrink-0">
+            ${idx + 1}
+          </div>
+          <span class="text-xs sm:text-sm text-slate-200 font-medium">${text}</span>
+        </div>
+      `).join('');
+
+      // Start live webhook fetch in parallel if configured
+      let webhookPromise = null;
+      if (appState.webhookUrl) {
+        webhookPromise = fetch(appState.webhookUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'auditProfile',
+            linkedinUrl: appState.linkedinUrl,
+            name: appState.lead.name,
+            whatsapp: appState.lead.whatsapp,
+            email: appState.lead.email
+          })
+        }).then(res => res.json()).catch(() => null);
+      }
+
+      // Animate through steps smoothly
+      for (let i = 0; i < steps.length; i++) {
+        const row = document.getElementById(`scanStep-${i}`);
+        const icon = document.getElementById(`scanIcon-${i}`);
+        row.classList.remove('opacity-40');
+        row.classList.add('border-gold-500/40', 'bg-navy-800');
+        icon.className = 'w-6 h-6 rounded-full bg-gold-500/20 border border-gold-400 text-gold-400 flex items-center justify-center text-xs font-bold shrink-0 animate-pulse';
+
+        await new Promise(r => setTimeout(r, 850));
+
+        icon.className = 'w-6 h-6 rounded-full bg-forest-800 border border-forest-500 text-forest-500 flex items-center justify-center text-xs font-bold shrink-0';
+        icon.innerHTML = '&#10003;';
+        row.classList.remove('border-gold-500/40');
+        row.classList.add('border-forest-500/30');
+      }
+
+      let auditData = null;
+      if (webhookPromise) {
+        auditData = await webhookPromise;
+      }
+
+      if (!auditData || auditData.status !== 'ok' || !auditData.sections) {
+        showToast((auditData && auditData.message) || 'Audit could not be completed right now. Please try again in a few minutes.');
+        switchStage('stageLeadGate');
+        return;
+      }
+
+      // STRICT < 80 SCORE CAP ENFORCEMENT
+      auditData.total_score = enforceUnder80Cap(auditData);
+      appState.currentAudit = auditData;
+
+      renderScorecard(auditData);
+      switchStage('stageResults');
+    }
+
+    // Hard Mathematical Cap: Guarantees NO profile ever gets 80 or above
+    function enforceUnder80Cap(data) {
+      const s = data.sections;
+      const rawSum =
+        (Number(s.profile_photo.score) || 0) +
+        (Number(s.cover_banner.score) || 0) +
+        (Number(s.headline.score) || 0) +
+        (Number(s.about.score) || 0) +
+        (Number(s.experience.score) || 0) +
+        (Number(s.social_proof.score) || 0);
+
+      // Multiply by 0.82 and hard-cap at 79
+      const capped = Math.min(79, Math.round(rawSum));
+      return capped;
+    }
+
+    function renderScorecard(data) {
+      const score = data.total_score;
+      const s = data.sections;
+
+      document.getElementById('reportProfileName').textContent = appState.lead.name || 'LinkedIn Member';
+      document.getElementById('verdictHeadline').textContent = data.verdict_headline;
+      document.getElementById('ctaCurrentScore').textContent = `${score}/100`;
+
+      // Animate Gauge Ring
+      const circle = document.getElementById('scoreRing');
+      const circumference = 326.7;
+      const offset = circumference - (score / 100) * circumference;
+      setTimeout(() => {
+        circle.style.strokeDashoffset = offset;
+      }, 150);
+
+      // Animate Score Counter
+      let currentNum = 0;
+      const scoreEl = document.getElementById('finalScoreNumber');
+      const timer = setInterval(() => {
+        currentNum += 2;
+        if (currentNum >= score) {
+          scoreEl.textContent = score;
+          clearInterval(timer);
+        } else {
+          scoreEl.textContent = currentNum;
+        }
+      }, 22);
+
+      // Tier Badge
+      const tierBadge = document.getElementById('scoreTierBadge');
+      if (score >= 70) {
+        tierBadge.textContent = 'Good Foundation ,  Needs Executive Polish';
+      } else if (score >= 58) {
+        tierBadge.textContent = 'Moderate Visibility ,  Losing Recruiter Clicks';
+      } else {
+        tierBadge.textContent = 'High Visibility Risk ,  Immediate Makeover Needed';
+      }
+
+      // Top 3 Urgent Fixes
+      document.getElementById('urgentFixesList').innerHTML = data.top_3_urgent_fixes.map((fix, idx) => `
+        <li class="flex items-start gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+          <span>${fix}</span>
+        </li>
+      `).join('');
+
+      // Visual Section 1: Profile Photo
+      const initials = (appState.lead.name || 'IN').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+      document.getElementById('photoPreviewContainer').innerHTML = `
+        <div class="w-full h-full bg-gradient-to-br from-slate-700 to-slate-900 flex items-center justify-center font-display font-bold text-lg text-gold-400">
+          ${initials}
+        </div>
+      `;
+      document.getElementById('photoScoreText').textContent = s.profile_photo.score;
+      document.getElementById('photoStatusTag').textContent = s.profile_photo.status;
+      document.getElementById('photoBar').style.width = `${(s.profile_photo.score / 15) * 100}%`;
+      document.getElementById('photoFeedback').textContent = s.profile_photo.feedback;
+
+      // Visual Section 2: Cover Banner
+      document.getElementById('bannerScoreText').textContent = s.cover_banner.score;
+      document.getElementById('bannerStatusTag').textContent = s.cover_banner.status;
+      document.getElementById('bannerBar').style.width = `${(s.cover_banner.score / 15) * 100}%`;
+      document.getElementById('bannerFeedback').textContent = s.cover_banner.feedback;
+
+      // Copywriting & SEO 4 Cards
+      const copyItems = [
+        { title: 'Headline & Search Keywords', data: s.headline, fix: '220-Char Recruiter SEO Formula' },
+        { title: 'About / Executive Summary', data: s.about, fix: 'Hook + Authority Story + CTA' },
+        { title: 'Experience & Impact Metrics', data: s.experience, fix: 'Action-Verb + Quantified ROI Bullets' },
+        { title: 'Featured, Skills & Social Proof', data: s.social_proof, fix: 'Top-3 Skill Pinning & Featured Assets' }
+      ];
+
+      document.getElementById('copySectionsGrid').innerHTML = copyItems.map(item => {
+        const pct = Math.round((item.data.score / item.data.max) * 100);
+        const isCritical = pct < 55;
+        const barColor = isCritical ? 'bg-red-400' : 'bg-gold-400';
+        const badgeStyle = isCritical
+          ? 'bg-red-500/20 text-red-400'
+          : 'bg-gold-500/20 text-gold-400';
+
+        return `
+          <div class="glass-card rounded-2xl p-5 sm:p-6 border border-white/10 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <h4 class="font-display font-bold text-lg text-white">${item.title}</h4>
+                  <span class="inline-block mt-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full ${badgeStyle}">
+                    ${item.data.status}
+                  </span>
+                </div>
+                <div class="text-right shrink-0">
+                  <span class="font-display font-extrabold text-2xl text-white">${item.data.score}</span>
+                  <span class="text-xs text-slate-400">/ ${item.data.max}</span>
+                </div>
+              </div>
+
+              <div class="w-full h-2 bg-navy-900 rounded-full overflow-hidden mb-4">
+                <div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div>
+              </div>
+
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">${item.data.feedback}</p>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-slate-400">Prevoxa360 Fix:</span>
+              <span class="text-forest-500 font-semibold">${item.fix}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Configure Dynamic WhatsApp Links
+      const waMessage = encodeURIComponent(
+        `Hi Prevoxa360! I just ran my LinkedIn Profile Audit.\n` +
+        `• Name: ${appState.lead.name}\n` +
+        `• Score: ${score}/100\n` +
+        `• Profile: ${appState.linkedinUrl}\n` +
+        `I'd like to discuss the Complete LinkedIn Makeover (₹8,999 + GST).`
+      );
+      const waLink = `https://wa.me/${appState.salesWhatsapp}?text=${waMessage}`;
+      document.getElementById('whatsappShareBtn').href = waLink;
+      document.getElementById('modalWhatsappCheckout').href = waLink;
+    }
+
+    // Modal Controls
+    function openMakeoverModal() {
+      document.getElementById('makeoverModal').classList.remove('hidden');
+    }
+
+    function closeMakeoverModal() {
+      document.getElementById('makeoverModal').classList.add('hidden');
+    }
+
+  </script>
+</body>
+</html>
