@@ -1,0 +1,12 @@
+{
+  "name": "Prevoxa360",
+  "short_name": "Prevoxa360",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#071426",
+  "theme_color": "#071426",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/logo-offwhite.png", "sizes": "460x440", "type": "image/png", "purpose": "any" }
+  ]
+}
