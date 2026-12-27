@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prevoxa360 — Expert Resume Writing & LinkedIn Personal Branding</title>
+  <meta name="description" content="Get shortlisted 3x faster with recruiter-written, ATS-proof resumes and LinkedIn personal branding by Prevoxa360." />
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{brand:{50:'#eef2ff',100:'#e0e7ff',200:'#c7d2fe',300:'#a5b4fc',500:'#6366f1',600:'#4f46e5',700:'#4338ca',800:'#3730a3',900:'#312e81',950:'#1e1b4b'}},fontFamily:{sans:['Inter','sans-serif'],display:['Plus Jakarta Sans','sans-serif']},boxShadow:{soft:'0 20px 50px -20px rgba(30,27,75,.18)',glow:'0 10px 30px -8px rgba(79,70,229,.5)',xs:'0 1px 2px rgba(0,0,0,.05)'},spacing:{18:'4.5rem'}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<style>html{scroll-behavior:smooth}.bg-grid-slate{background-image:radial-gradient(#cbd5e1 1px,transparent 1px);background-size:24px 24px}
+
+    @keyframes pulseSlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .animate-pulse-slow {
+      animation: pulseSlow 3s infinite ease-in-out;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #full-resume-print-area, #full-resume-print-area * { visibility: visible; }
+      #full-resume-print-area { position: absolute; left: 0; top: 0; width: 100%; }
+    }
+  </style>
+<style>
+:root{--navy:#0b1b33!important;--green:#0d3b2e!important;--gold:#d9a514!important;--cream:#fbf7ee!important}
+body{background:#fbf7ee!important;color:#14213d!important}
+header,nav{background:#fbf7ee!important}
+[class*="hero"],[class*="Hero"]{background:linear-gradient(180deg,#0d3b2e,#0b2a33 40%,#0b1b33)!important;color:#fff!important}
+button,[class*="btn"],[class*="Btn"],[class*="cta"],[class*="Cta"]{background:#f2b705!important;color:#14213d!important;border-color:#f2b705!important}
+a{color:#0d5c46}
+footer{background:#0b1220!important;color:#eef2fa!important}
+</style><meta name="robots" content="noindex,nofollow"></head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-3.5">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-900 via-brand-700 to-brand-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <span class="font-display font-extrabold text-xl tracking-tight text-slate-900">Prevoxa<span class="text-brand-600">360</span></span>
+              <span class="hidden sm:inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">Resume & LinkedIn Branding</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <a href="#templates" class="hover:text-brand-600 transition-colors">Real Templates</a>
+          <a href="#transformations" class="hover:text-brand-600 transition-colors">Before vs. After</a>
+          <a href="#ats-checker" class="hover:text-brand-600 transition-colors">Free ATS Check</a>
+          <a href="#pricing" class="hover:text-brand-600 transition-colors">Pricing</a>
+        </nav>
+
+        <!-- Desktop CTA & Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <button onclick="openAtsModal()" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 rounded-xl transition-colors">
+            Check Free ATS Score
+          </button>
+          <a href="#pricing" class="inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-sm hover:shadow transition-all">
+            Get My Resume Written
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+          <!-- Mobile Hamburger -->
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#templates" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Real Resume Templates (4)</a>
+      <a href="#transformations" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Before vs. After Examples</a>
+      <a href="#ats-checker" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Free ATS Score Checker</a>
+      <a href="#pricing" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-slate-50">Pricing (₹799 – ₹3,499)</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-white via-indigo-50/40 to-slate-50 bg-grid-slate pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <!-- Decorative Blurred Orbs -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-brand-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-200 shadow-xs mb-6">
+            <span class="flex h-2 w-2 rounded-full bg-emerald-500 animate-ping"></span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-700">Expert Resume & LinkedIn Branding by Prevoxa360</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] text-slate-950 leading-[1.15] tracking-tight mb-6">
+            Get Shortlisted <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-indigo-800">3x Faster</span> with Recruiter-Written, ATS-Proof Resumes
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Over 75% of Indian job applications on Naukri, LinkedIn, and corporate ATS portals get filtered out before reaching a hiring manager. Work 1-on-1 with Prevoxa360's domain-certified writers to turn your career into a high-converting executive brand in 48 hours.
+          </p>
+
+          <!-- Dual CTAs -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+            <a href="#pricing" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 text-base font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-2xl shadow-glow transition-all transform hover:-translate-y-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              Get My Resume Written
+            </a>
+            <a href="#ats-checker" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-4 text-base font-bold text-slate-800 bg-white hover:bg-slate-100 border border-slate-200 rounded-2xl shadow-sm transition-all">
+              Check Free ATS Score
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-slate-200/80 max-w-xl mx-auto lg:mx-0">
+            <div>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">15,000+</p>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">Professionals Assisted</p>
+            </div>
+            <div>
+              <div class="flex items-center justify-center lg:justify-start gap-1">
+                <p class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">4.9/5</p>
+                <svg class="w-5 h-5 text-amber-400 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">Verified Client Rating</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-xl sm:text-2xl text-emerald-600">48-Hr</p>
+              <p class="text-xs sm:text-sm text-slate-500 font-medium">Guaranteed Turnaround</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Resume Score Mockup Card -->
+        <div class="lg:col-span-5">
+          <div class="relative bg-white rounded-3xl border border-slate-200/90 shadow-soft p-5 sm:p-7">
+            <!-- Floating Transformation Toggle -->
+            <div class="flex items-center justify-between bg-slate-100 p-1.5 rounded-2xl mb-6">
+              <button id="hero-btn-before" onclick="toggleHeroMockup('before')" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 transition-all">
+                Before Prevoxa360 (44/100)
+              </button>
+              <button id="hero-btn-after" onclick="toggleHeroMockup('after')" class="flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm transition-all">
+                After Prevoxa360 (95/100) ✨
+              </button>
+            </div>
+
+            <!-- Score Gauge & Status -->
+            <div class="flex items-center justify-between mb-5 pb-5 border-b border-slate-100">
+              <div class="flex items-center gap-3.5">
+                <div id="hero-score-badge" class="w-14 h-14 rounded-2xl bg-emerald-50 border-2 border-emerald-500 flex flex-col items-center justify-center text-emerald-700 transition-colors">
+                  <span id="hero-score-num" class="font-display font-extrabold text-xl leading-none">95</span>
+                  <span class="text-[10px] font-bold uppercase">ATS</span>
+                </div>
+                <div>
+                  <span id="hero-status-pill" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-1">
+                    Top 2% Recruiter Shortlist
+                  </span>
+                  <h3 class="font-display font-bold text-slate-900 text-base">Ananya Krishnan — Senior PM</h3>
+                </div>
+              </div>
+              <div class="text-right hidden sm:block">
+                <span class="text-xs text-slate-400 block">Shortlist Odds</span>
+                <span id="hero-odds-text" class="text-sm font-extrabold text-emerald-600">High (4.1x)</span>
+              </div>
+            </div>
+
+            <!-- Dynamic Resume Bullet Comparison -->
+            <div class="space-y-3.5 mb-6">
+              <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Impact Bullet Transformation</div>
+              <div id="hero-bullet-box" class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-sm text-slate-700 leading-relaxed">
+                <p class="font-semibold text-brand-900 mb-1">✓ Quantified FinTech Product ROI:</p>
+                "Spearheaded UPI AutoPay checkout redesign across Android & Web for 4.5M+ MAUs, cutting payment drop-offs by <strong>28%</strong> and unlocking <strong>₹22.5 Cr</strong> incremental GTV."
+              </div>
+            </div>
+
+            <!-- Keyword Match Pills -->
+            <div>
+              <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2.5">
+                <span>ATS Keyword Density</span>
+                <span id="hero-kw-count" class="text-emerald-600 font-bold">18 / 18 Matched</span>
+              </div>
+              <div id="hero-keywords" class="flex flex-wrap gap-1.5">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">✓ UPI & FinTech</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">✓ Funnel Optimization</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">✓ P&L Ownership</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">✓ SQL & Mixpanel</span>
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">✓ Agile / GTM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REAL, FULL-DETAIL RESUME TEMPLATES SHOWCASE ==================== -->
+  <section id="templates" class="py-20 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full">4 Real Indian Career Templates</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3">
+            Inspect Real Recruiter-Written Resume Samples
+          </h2>
+          <p class="text-slate-600 mt-2 max-w-2xl">
+            Switch between 4 authentic Indian industry resumes below—or click <strong>"Preview Full Resume"</strong> to inspect & print the complete 1-page formatted A4 layout.
+          </p>
+        </div>
+
+        <!-- 4 Interactive Style Tabs -->
+        <div class="inline-flex flex-wrap gap-2 bg-slate-100 p-1.5 rounded-2xl">
+          <button onclick="switchTemplate('sales')" id="tab-sales" class="tpl-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow-sm transition-all">
+            Executive & Sales
+          </button>
+          <button onclick="switchTemplate('tech')" id="tab-tech" class="tpl-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Tech & Product
+          </button>
+          <button onclick="switchTemplate('ops')" id="tab-ops" class="tpl-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Operations & Supply Chain
+          </button>
+          <button onclick="switchTemplate('fresher')" id="tab-fresher" class="tpl-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">
+            Freshers / MBA
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Interactive Resume Preview Container -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Template Highlights & Zoom Trigger -->
+        <div class="lg:col-span-4 space-y-6 bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/80">
+          <div>
+            <span id="tpl-badge" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 mb-3">
+              B2B SaaS & EdTech Revenue Leadership
+            </span>
+            <h3 id="tpl-title" class="font-display font-extrabold text-2xl text-slate-900 mb-2">
+              Executive & Sales Leadership
+            </h3>
+            <p id="tpl-desc" class="text-sm text-slate-600 leading-relaxed">
+              Crafted for Regional Sales Managers, VPs, and Enterprise B2B Leaders. Spotlights ARR expansion (₹4.2 Cr → ₹11.8 Cr), SDR team scaling, and CRM pipeline velocity.
+            </p>
+          </div>
+
+          <ul id="tpl-features" class="space-y-3 text-sm text-slate-700 font-medium">
+            <li class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
+              ARR Growth & Quota Attainment Callouts
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
+              Single-Column Workday & Naukri ATS Architecture
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
+              Enterprise Deal Closing & Team Leadership Metrics
+            </li>
+          </ul>
+
+          <div class="pt-4 border-t border-slate-200 space-y-3">
+            <button onclick="openFullResumeModal()" class="w-full py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+              </svg>
+              Preview Full Resume (1-Page Zoom)
+            </button>
+            <button onclick="openOrderModal('Career Pro: Resume + Cover Letter + LinkedIn', '₹1,999')" class="w-full py-3.5 px-5 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition-all">
+              Get This Style Written For Me →
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Visual A4 Resume Sheet Mockup -->
+        <div class="lg:col-span-8">
+          <div id="resume-preview-sheet" class="resume-sheet-transition bg-white rounded-2xl border border-slate-300 shadow-soft p-6 sm:p-9 relative overflow-hidden">
+            <!-- Top Action Bar inside Preview -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+              <span class="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-bold px-3 py-1 rounded-full">
+                ✓ ATS Score: 97/100 Verified by Prevoxa360
+              </span>
+              <button onclick="openFullResumeModal()" class="text-xs font-bold text-brand-600 hover:text-brand-800 inline-flex items-center gap-1">
+                <span>Expand Full Printable Page</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Dynamic Resume Content Rendered Here -->
+            <div id="resume-sheet-content"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== REAL "BEFORE VS. AFTER PREVOXA" TRANSFORMATION EXAMPLES ==================== -->
+  <section id="transformations" class="py-20 bg-slate-50 border-b border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Real Client Case Studies</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 mb-4">
+          Before vs. After Prevoxa360 Transformations
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          See exactly how our writers turn duty-heavy, rejected bullets and generic LinkedIn profiles into shortlist magnets.
+        </p>
+      </div>
+
+      <!-- Transformation Case Study Tabs -->
+      <div class="flex flex-wrap justify-center gap-2.5 mb-10">
+        <button onclick="switchCaseStudy(0)" id="case-tab-0" class="case-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-all">
+          1. Outbound Sales / B2B BD
+        </button>
+        <button onclick="switchCaseStudy(1)" id="case-tab-1" class="case-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all">
+          2. Software Engineer / Backend
+        </button>
+        <button onclick="switchCaseStudy(2)" id="case-tab-2" class="case-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all">
+          3. LinkedIn Headline & About Makeover
+        </button>
+      </div>
+
+      <!-- Side-by-Side Comparison Card -->
+      <div id="case-study-container" class="bg-white rounded-3xl border border-slate-200/90 shadow-soft p-6 sm:p-10">
+        <!-- Dynamically populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE FREE RESUME SCORE CHECKER ==================== -->
+  <section id="ats-checker" class="py-20 bg-gradient-to-b from-indigo-50/70 to-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-white rounded-3xl border border-indigo-100 shadow-soft p-6 sm:p-10 lg:p-12">
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Instant AI Diagnostic</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-3 mb-2">
+            Check Your Free ATS Resume Score in 10 Seconds
+          </h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Paste a few lines from your resume or load a sample preset below to uncover hidden ATS blockers hurting your interview callbacks.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Input Form -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="ats-exp" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Experience Level</label>
+              <button type="button" onclick="loadWeakSample()" class="text-xs font-bold text-brand-600 hover:text-brand-800 bg-brand-50 hover:bg-brand-100 px-3 py-1 rounded-lg transition-colors">
+                ⚡ Load Weak Sample Resume
+              </button>
+            </div>
+            <select id="ats-exp" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="fresher">Fresher / Entry-Level (0–2 Years)</option>
+              <option value="mid" selected>Mid-Career Professional (3–7 Years)</option>
+              <option value="senior">Senior / Lead / Manager (8–14 Years)</option>
+              <option value="exec">Director / VP / Executive (15+ Years)</option>
+            </select>
+
+            <div>
+              <label for="ats-role" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Target Job Role</label>
+              <input id="ats-role" type="text" placeholder="e.g., Senior Product Manager, Backend Developer, Regional Sales Manager" value="Senior Backend Developer" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500" />
+            </div>
+
+            <div>
+              <label for="ats-text" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Paste Resume Summary or 2-3 Bullet Points</label>
+              <textarea id="ats-text" rows="4" placeholder="e.g., Responsible for working on Java APIs, fixing production bugs, and coordinating with the frontend team..." class="w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+            </div>
+
+            <button onclick="runAtsAudit()" class="w-full py-3.5 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              Analyze My Resume Score Now
+            </button>
+          </div>
+
+          <!-- Simulated Live Audit Output -->
+          <div class="lg:col-span-6 bg-slate-50 rounded-2xl border border-slate-200 p-6">
+            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-200">
+              <div>
+                <span class="text-xs font-bold uppercase text-slate-400">Prevoxa360 ATS Diagnostic</span>
+                <h3 id="audit-role-title" class="font-display font-bold text-slate-900 text-lg">Role: Senior Backend Developer</h3>
+              </div>
+              <div id="audit-score-circle" class="w-16 h-16 rounded-2xl bg-rose-100 border-2 border-rose-500 flex flex-col items-center justify-center text-rose-800">
+                <span id="audit-score-val" class="font-display font-extrabold text-2xl leading-none">44</span>
+                <span class="text-[10px] font-bold">/ 100</span>
+              </div>
+            </div>
+
+            <div id="audit-findings" class="space-y-3 text-sm">
+              <div class="flex items-start gap-2.5 text-rose-700 bg-rose-50 p-3 rounded-xl border border-rose-100">
+                <span class="font-bold">✕</span>
+                <p><strong>Low Metric Density:</strong> Missing quantified RPM throughput, latency %, or ₹ revenue impact KPIs.</p>
+              </div>
+              <div class="flex items-start gap-2.5 text-amber-800 bg-amber-50 p-3 rounded-xl border border-amber-100">
+                <span class="font-bold">!</span>
+                <p><strong>Passive Action Verbs:</strong> Click <em>"Load Weak Sample Resume"</em> or paste your bullets above to run a live keyword & verb scan.</p>
+              </div>
+              <div class="flex items-start gap-2.5 text-emerald-800 bg-emerald-50 p-3 rounded-xl border border-emerald-100">
+                <span class="font-bold">✓</span>
+                <p><strong>Prevoxa360 Fix Ready:</strong> Upgrade your score to <strong>95+</strong> with a 1-on-1 Domain Writer in 48 hours.</p>
+              </div>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+              <span class="text-xs text-slate-500">Want a full human rewrite?</span>
+              <button onclick="openOrderModal('Career Pro: Resume + Cover Letter + LinkedIn', '₹1,999')" class="text-xs sm:text-sm font-bold text-brand-600 hover:text-brand-800 underline">
+                Fix With Expert (₹1,999) →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRICING TIERS (IN ₹ INR) ==================== -->
+  <section id="pricing" class="py-20 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold uppercase tracking-widest text-brand-600 bg-brand-50 px-3 py-1 rounded-full">Transparent Indian Pricing</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-3 mb-4">
+          Invest Once, Multiply Your Interview Calls
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          One-time payment. Zero hidden subscriptions. All Prevoxa360 plans include GST invoice & 14-day unlimited revisions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+        
+        <!-- Tier 1: Starter ATS Resume -->
+        <div class="bg-slate-50 rounded-3xl p-8 border border-slate-200 flex flex-col justify-between hover:shadow-soft transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm font-bold uppercase tracking-wider text-slate-500">Starter</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">Expert ATS Rewrite</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-slate-900 mb-2">Starter ATS Resume</h3>
+            <p class="text-sm text-slate-600 mb-6">Ideal for freshers & mid-level professionals needing a crisp ATS-proof CV.</p>
+            <div class="flex items-baseline gap-2 mb-6 pb-6 border-b border-slate-200">
+              <span class="font-display font-extrabold text-4xl text-slate-900">₹799</span>
+              <span class="text-sm text-slate-400 line-through">₹1,599</span>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">50% OFF</span>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>1-on-1 Writer Consultation Call (20 Mins)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>Custom ATS-Optimized Resume (95+ Score)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>Editable Word (.docx) + Recruiter PDF</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>48-Hour Delivery & 7 Days Revisions</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openOrderModal('Starter ATS Resume', '₹799')" class="w-full py-3.5 px-6 rounded-2xl bg-white hover:bg-slate-100 text-slate-900 border border-slate-300 font-bold text-sm transition-all">
+            Select Starter ATS — ₹799
+          </button>
+        </div>
+
+        <!-- Tier 2: Career Pro (Most Popular) -->
+        <div class="bg-slate-900 text-white rounded-3xl p-8 border-2 border-brand-500 shadow-glow flex flex-col justify-between relative transform lg:-translate-y-3">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-brand-500 to-emerald-500 text-white text-xs font-extrabold uppercase tracking-wider px-4 py-1.5 rounded-full shadow-md whitespace-nowrap">
+            ★ Most Popular • 3x Callbacks
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4 pt-2">
+              <span class="text-sm font-bold uppercase tracking-wider text-brand-300">Career Pro</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-900 text-brand-200 border border-brand-700">Resume + LinkedIn</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white mb-2">Resume + Cover Letter + LinkedIn</h3>
+            <p class="text-sm text-slate-300 mb-6">Complete job-search overhaul for active switchers on Naukri & LinkedIn.</p>
+            <div class="flex items-baseline gap-2 mb-6 pb-6 border-b border-slate-800">
+              <span class="font-display font-extrabold text-4xl sm:text-5xl text-white">₹1,999</span>
+              <span class="text-sm text-slate-400 line-through">₹3,999</span>
+              <span class="text-xs font-semibold text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded-md">Save ₹2,000</span>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-slate-200 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span><strong>30-Min 1-on-1 Strategy Call</strong> with Senior Domain Writer</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Custom <strong>ATS-Proof Resume</strong> (95+ Score Guaranteed)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Role-Tailored <strong>Executive Cover Letter</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span>Full <strong>LinkedIn Profile Makeover</strong> (Headline, About & Skills SEO)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-400 font-bold">✓</span>
+                <span><strong>Unlimited Revisions</strong> for 14 Days (DOCX + PDF)</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openOrderModal('Career Pro: Resume + Cover Letter + LinkedIn', '₹1,999')" class="w-full py-4 px-6 rounded-2xl bg-brand-600 hover:bg-brand-500 text-white font-bold text-base shadow-lg transition-all">
+            Book Career Pro — ₹1,999
+          </button>
+        </div>
+
+        <!-- Tier 3: Executive 360 -->
+        <div class="bg-slate-50 rounded-3xl p-8 border border-slate-200 flex flex-col justify-between hover:shadow-soft transition-all">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-sm font-bold uppercase tracking-wider text-indigo-700">Executive 360</span>
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-800">Bespoke Branding</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-slate-900 mb-2">Prevoxa360 Personal Branding</h3>
+            <p class="text-sm text-slate-600 mb-6">End-to-end leadership positioning for Managers, Directors & VPs.</p>
+            <div class="flex items-baseline gap-2 mb-6 pb-6 border-b border-slate-200">
+              <span class="font-display font-extrabold text-4xl text-slate-900">₹3,499</span>
+              <span class="text-sm text-slate-400 line-through">₹6,499</span>
+              <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-md">Best Value</span>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>Everything in <strong>Career Pro</strong> (Resume + Cover + LinkedIn)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span><strong>Naukri & Foundit</strong> Recruiter Algorithm Optimization</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span><strong>LinkedIn Thought-Leadership</strong> Banner & Featured Section</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>Priority <strong>24-Hour Express Turnaround</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-emerald-600 font-bold">✓</span>
+                <span>Recruiter Cold Outreach & CTC Negotiation Playbook</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="openOrderModal('Executive 360: Bespoke Management & Personal Branding', '₹3,499')" class="w-full py-3.5 px-6 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all">
+            Choose Executive 360 — ₹3,499
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FINAL CTA BANNER ==================== -->
+  <section class="py-16 bg-gradient-to-r from-brand-700 via-indigo-800 to-slate-900 text-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl mb-4">
+        Ready to Land Your Next Dream Role with Prevoxa360?
+      </h2>
+      <p class="text-indigo-200 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+        Don't let an outdated resume cost you a ₹5–15 LPA salary jump. Partner with a Prevoxa360 domain writer today.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button onclick="openOrderModal('Career Pro: Resume + Cover Letter + LinkedIn', '₹1,999')" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-slate-950 font-extrabold text-base shadow-lg transition-all">
+          Build My Expert Resume (₹1,999)
+        </button>
+        <a href="#ats-checker" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-base border border-white/20 transition-all">
+          Test Free ATS Score First
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FULL-PAGE RESUME ZOOM MODAL ==================== -->
+  <div id="full-resume-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-xs p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-4xl w-full shadow-2xl border border-slate-200 overflow-hidden my-auto">
+      <!-- Top Modal Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 bg-slate-900 text-white">
+        <div class="flex items-center gap-3">
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/40">
+            ATS Score: 97/100
+          </span>
+          <span id="zoom-modal-subtitle" class="text-sm font-semibold text-slate-200">Full 1-Page Executive Resume Sample</span>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="window.print()" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-bold text-white transition-colors">
+            🖨️ Print / Save PDF
+          </button>
+          <button onclick="openOrderModal('Career Pro: Resume + Cover Letter + LinkedIn', '₹1,999'); closeFullResumeModal();" class="px-3.5 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-xs font-bold text-white transition-colors">
+            Customize This For Me
+          </button>
+          <button onclick="closeFullResumeModal()" aria-label="Close Resume Modal" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable A4 Resume Canvas -->
+      <div id="full-resume-print-area" class="p-6 sm:p-12 max-h-[82vh] overflow-y-auto bg-white text-slate-800">
+        <!-- Populated dynamically with complete 1-page resume -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE RAZORPAY-STYLE CHECKOUT MODAL ==================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <button onclick="closeOrderModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modal-form-view">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-brand-50 text-brand-700">
+            Prevoxa360 Express Checkout
+          </span>
+          <span class="text-xs font-semibold text-emerald-600">🔒 Razorpay Secured</span>
+        </div>
+        <h3 id="modal-plan-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Career Pro Package</h3>
+        <p class="text-sm text-slate-500 mb-5">Amount Payable: <strong id="modal-plan-price" class="text-brand-600 text-base">₹1,999</strong> (Incl. 18% GST & 1-on-1 Call)</p>
+
+        <form onsubmit="submitOrderForm(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Full Name</label>
+            <input type="text" required placeholder="e.g., Rohan Deshmukh" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Email Address (For Draft Delivery)</label>
+            <input type="email" required placeholder="rohan.deshmukh@email.com" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">WhatsApp Number (+91)</label>
+            <input type="tel" required placeholder="+91 98201 45678" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Preferred Payment Method</label>
+            <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+              <div class="p-2.5 rounded-xl border-2 border-brand-600 bg-brand-50 text-brand-800 text-center">UPI / GPay</div>
+              <div class="p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center">Cards</div>
+              <div class="p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center">NetBanking</div>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md transition-all">
+            Confirm Slot & Pay Securely →
+          </button>
+        </form>
+      </div>
+
+      <!-- Confirmation View -->
+      <div id="modal-success-view" class="hidden text-center py-6">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl font-bold">
+          ✓
+        </div>
+        <h3 class="font-display font-extrabold text-2xl text-slate-900 mb-2">Prevoxa360 Order Confirmed!</h3>
+        <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+          Your Senior Domain Writer has been assigned. Check your WhatsApp & Email for your 1-on-1 consultation calendar link and resume upload portal.
+        </p>
+        <button onclick="closeOrderModal()" class="px-6 py-3 rounded-xl bg-slate-900 text-white text-sm font-bold">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VANILLA JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 2. Hero Before/After Interactive Resume Mockup Switcher
+    function toggleHeroMockup(mode) {
+      const btnBefore = document.getElementById('hero-btn-before');
+      const btnAfter = document.getElementById('hero-btn-after');
+      const scoreBadge = document.getElementById('hero-score-badge');
+      const scoreNum = document.getElementById('hero-score-num');
+      const statusPill = document.getElementById('hero-status-pill');
+      const oddsText = document.getElementById('hero-odds-text');
+      const bulletBox = document.getElementById('hero-bullet-box');
+      const kwCount = document.getElementById('hero-kw-count');
+      const keywords = document.getElementById('hero-keywords');
+
+      if (mode === 'before') {
+        btnBefore.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-rose-700 shadow-sm transition-all';
+        btnAfter.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 transition-all';
+        scoreBadge.className = 'w-14 h-14 rounded-2xl bg-rose-50 border-2 border-rose-500 flex flex-col items-center justify-center text-rose-700 transition-colors';
+        scoreNum.textContent = '44';
+        statusPill.className = 'inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 mb-1';
+        statusPill.textContent = 'Filtered Out By ATS';
+        oddsText.className = 'text-sm font-extrabold text-rose-600';
+        oddsText.textContent = 'Low (0.4x)';
+        bulletBox.className = 'p-4 rounded-2xl bg-rose-50/70 border border-rose-100 text-sm text-slate-700 leading-relaxed';
+        bulletBox.innerHTML = `<p class="font-semibold text-rose-900 mb-1">✕ Generic Duty-Based Bullet:</p>"Responsible for managing UPI checkout features and working with engineering and design teams to reduce user drop-offs."`;
+        kwCount.className = 'text-rose-600 font-bold';
+        kwCount.textContent = '4 / 18 Matched';
+        keywords.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">✓ Product Management</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium">✕ UPI AutoPay</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium">✕ P&L Ownership</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium">✕ Mixpanel / SQL</span>
+        `;
+      } else {
+        btnAfter.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-bold bg-white text-brand-700 shadow-sm transition-all';
+        btnBefore.className = 'flex-1 py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 transition-all';
+        scoreBadge.className = 'w-14 h-14 rounded-2xl bg-emerald-50 border-2 border-emerald-500 flex flex-col items-center justify-center text-emerald-700 transition-colors';
+        scoreNum.textContent = '95';
+        statusPill.className = 'inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 mb-1';
+        statusPill.textContent = 'Top 2% Recruiter Shortlist';
+        oddsText.className = 'text-sm font-extrabold text-emerald-600';
+        oddsText.textContent = 'High (4.1x)';
+        bulletBox.className = 'p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 text-sm text-slate-700 leading-relaxed';
+        bulletBox.innerHTML = `<p class="font-semibold text-brand-900 mb-1">✓ Quantified FinTech Product ROI:</p>"Spearheaded UPI AutoPay checkout redesign across Android & Web for 4.5M+ MAUs, cutting payment drop-offs by <strong>28%</strong> and unlocking <strong>₹22.5 Cr</strong> incremental GTV."`;
+        kwCount.className = 'text-emerald-600 font-bold';
+        kwCount.textContent = '18 / 18 Matched';
+        keywords.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">✓ UPI & FinTech</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">✓ Funnel Optimization</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">✓ P&L Ownership</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">✓ SQL & Mixpanel</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium">✓ Agile / GTM</span>
+        `;
+      }
+    }
+
+    // 3. 4 COMPLETE REAL INDIAN RESUME TEMPLATES + FULL-PAGE ZOOM DATA
+    let activeTemplateKey = 'sales';
+
+    const templateData = {
+      sales: {
+        badge: 'B2B SaaS & EdTech Revenue Leadership',
+        title: 'Executive & Sales Leadership',
+        desc: 'Crafted for Regional Sales Managers, VPs, and Enterprise B2B Leaders. Spotlights ARR expansion (₹4.2 Cr → ₹11.8 Cr), 18-member outbound SDR leadership, and Razorpay/Zoho CRM mastery.',
+        features: [
+          'ARR Growth (₹4.2 Cr → ₹11.8 Cr) & Quota Callouts',
+          'Single-Column Workday & Naukri ATS Architecture',
+          'Enterprise Deal Closing & SDR Team Scale Metrics'
+        ],
+        previewHtml: `
+          <div class="border-b-2 border-slate-900 pb-3.5 mb-4">
+            <h4 class="font-display font-extrabold text-xl sm:text-2xl text-slate-950 tracking-tight">ROHAN DESHMUKH</h4>
+            <p class="text-xs sm:text-sm font-bold text-brand-700 mt-0.5">Regional Sales Manager | B2B SaaS & EdTech Enterprise Growth</p>
+            <p class="text-xs text-slate-500 mt-1">Mumbai, India • +91 98204-XXXXX • rohan.deshmukh@email.com • linkedin.com/in/rohandeshmukh-sales</p>
+          </div>
+          <div class="mb-4">
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-200 pb-1 mb-1.5">Executive Summary</h5>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              High-impact B2B Revenue Leader with 9+ years scaling West India enterprise SaaS & EdTech territories. Scaled regional ARR from <strong>₹4.2 Cr to ₹11.8 Cr (2.8x growth)</strong> while leading an 18-member outbound SDR & AE pod.
+            </p>
+          </div>
+          <div class="mb-4">
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-200 pb-1 mb-1.5">Core Competencies & ATS Keywords</h5>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Enterprise B2B Sales • ARR & Pipeline Forecasting • Zoho CRM & Salesforce • Outbound SDR Leadership • CXO Deal Negotiation • Key Account Expansion • Channel Partnerships • Razorpay Payment Links
+            </p>
+          </div>
+          <div>
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-200 pb-1 mb-2">Professional Experience</h5>
+            <div class="flex flex-wrap justify-between text-xs sm:text-sm font-bold text-slate-900">
+              <span>Regional Sales Manager — West India | Classplus (B2B EdTech SaaS)</span>
+              <span class="text-slate-500">Apr 2022 – Present</span>
+            </div>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 mt-1.5">
+              <li>Scaled West Zone ARR from <strong>₹4.2 Cr to ₹11.8 Cr</strong> in 24 months, achieving <strong>126% annual quota attainment</strong>.</li>
+              <li>Built, mentored, and coached an <strong>18-member outbound SDR & closing team</strong>, lifting demo-to-close conversion from 14% to 23%.</li>
+              <li>Architected Zoho CRM automated lead-scoring workflows & Razorpay EMI checkout links, cutting deal cycle time by <strong>11 days</strong>.</li>
+            </ul>
+          </div>
+        `,
+        fullPageHtml: `
+          <div class="max-w-3xl mx-auto font-sans text-slate-800">
+            <div class="border-b-2 border-slate-900 pb-4 mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h1 class="font-display font-extrabold text-3xl text-slate-950 tracking-tight">ROHAN DESHMUKH</h1>
+                <p class="text-sm font-bold text-brand-700 mt-1">Regional Sales Manager | B2B SaaS, FinTech & EdTech Revenue Leadership</p>
+              </div>
+              <div class="text-xs text-slate-600 sm:text-right space-y-0.5">
+                <p>Mumbai, Maharashtra, India</p>
+                <p>+91 98204-77120 | rohan.deshmukh@email.com</p>
+                <p>linkedin.com/in/rohandeshmukh-sales</p>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Executive Summary</h2>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Results-driven B2B Sales & Revenue Leader with 9+ years of experience scaling high-velocity SaaS and EdTech sales engines across Mumbai, Pune, and Ahmedabad. Proven track record growing regional ARR from <strong>₹4.2 Cr to ₹11.8 Cr</strong>, building high-performing 18+ member outbound SDR teams, and closing multi-year enterprise contracts with CXOs and institutional founders.
+              </p>
+            </div>
+
+            <div class="mb-5">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Core Competencies & CRM Stack</h2>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs text-slate-700 font-medium">
+                <span>• Enterprise B2B SaaS Sales</span>
+                <span>• P&L & ARR Forecasting</span>
+                <span>• Zoho CRM & Salesforce</span>
+                <span>• Outbound SDR Coaching</span>
+                <span>• CXO Consultative Selling</span>
+                <span>• Key Account Retention (NRR)</span>
+                <span>• Channel & Reseller Alliances</span>
+                <span>• Sales Playbook Design</span>
+                <span>• Razorpay / HubSpot Automation</span>
+              </div>
+            </div>
+
+            <div class="mb-5 space-y-4">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Professional Experience</h2>
+              
+              <div>
+                <div class="flex flex-wrap justify-between text-sm font-bold text-slate-900">
+                  <span>Regional Sales Manager (West India) — Classplus</span>
+                  <span class="text-slate-600 text-xs">Apr 2022 – Present | Mumbai</span>
+                </div>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 mt-1.5">
+                  <li>Spearheaded West India B2B SaaS revenue growth, scaling annual recurring revenue (ARR) from <strong>₹4.2 Cr to ₹11.8 Cr (181% jump)</strong> across 1,400+ institutional accounts.</li>
+                  <li>Led, trained, and managed an <strong>18-member outbound SDR & Field AE team</strong>; improved SQL-to-close conversion from 14% to 23% via structured objection-handling scripts.</li>
+                  <li>Implemented Zoho CRM pipeline hygiene & Razorpay automated subscription billing, reducing average enterprise sales cycle from 34 days to 23 days.</li>
+                  <li>Awarded <em>"All-India Top Regional Revenue Leader FY 2024–25"</em> for maintaining 94% annual logo retention.</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap justify-between text-sm font-bold text-slate-900">
+                  <span>Enterprise Business Development Lead — Zoho Corporation (Partner Ecosystem)</span>
+                  <span class="text-slate-600 text-xs">Jun 2019 – Mar 2022 | Mumbai</span>
+                </div>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 mt-1.5">
+                  <li>Closed <strong>₹5.4 Cr in net-new mid-market CRM & Finance suite licenses</strong> across BFSI, Manufacturing, and Logistics verticals in Maharashtra.</li>
+                  <li>Onboarded and enabled 22 regional channel partners, driving 35% of quarterly inbound qualified pipeline.</li>
+                  <li>Collaborated with pre-sales solution architects to deliver custom ROI business cases for 50+ C-suite evaluations.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+              <div>
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 mb-1.5">Education</h2>
+                <p class="text-xs sm:text-sm font-bold text-slate-900">MBA in Marketing & Strategy</p>
+                <p class="text-xs text-slate-600">KJ Somaiya Institute of Management, Mumbai • 2017</p>
+              </div>
+              <div>
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 mb-1.5">Certifications & Awards</h2>
+                <p class="text-xs text-slate-700">• MEDDIC Enterprise Sales Certification</p>
+                <p class="text-xs text-slate-700">• Zoho CRM Certified Revenue Architect</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      tech: {
+        badge: 'FinTech, UPI Payments & Consumer Apps',
+        title: 'Tech & Product Management',
+        desc: 'Designed for Senior Product Managers, Product Owners, and Tech Leads in Bengaluru & Hyderabad. Emphasizes UPI AutoPay checkout funnel wins (-28% drop-off), 4.5M+ MAU scale, and SQL/Mixpanel analytics.',
+        features: [
+          'UPI Checkout Funnel & GTV Revenue Metrics',
+          'Product Strategy, SQL, Mixpanel & A/B Testing Keywords',
+          'Cross-Functional Engineering & Design Leadership Proof'
+        ],
+        previewHtml: `
+          <div class="border-b-2 border-brand-600 pb-3.5 mb-4">
+            <h4 class="font-display font-extrabold text-xl sm:text-2xl text-slate-950 tracking-tight">ANANYA KRISHNAN</h4>
+            <p class="text-xs sm:text-sm font-bold text-brand-600 mt-0.5">Senior Product Manager | FinTech, UPI Payments & Checkout Growth</p>
+            <p class="text-xs text-slate-500 mt-1">Bengaluru, India • +91 99012-XXXXX • ananya.krishnan@email.com • linkedin.com/in/ananyakrishnan-pm</p>
+          </div>
+          <div class="mb-4">
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-brand-700 border-b border-slate-200 pb-1 mb-1.5">Product Leadership Summary</h5>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Data-obsessed Senior Product Manager with 7+ years building high-scale consumer FinTech & UPI payment products serving <strong>4.5M+ Monthly Active Users</strong>. Proven ability to cut checkout drop-offs by <strong>28%</strong> and drive <strong>₹22.5 Cr+</strong> incremental GTV.
+            </p>
+          </div>
+          <div class="mb-4">
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-brand-700 border-b border-slate-200 pb-1 mb-1.5">Product & Analytics Stack</h5>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              UPI 2.0 & AutoPay • Payment Gateway Routing • Conversion Funnel Optimization • SQL & Python • Mixpanel & Amplitude • A/B Experimentation • Jira & Agile Scrum • RBI Compliance & KYC Flows
+            </p>
+          </div>
+          <div>
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-brand-700 border-b border-slate-200 pb-1 mb-2">Product Experience</h5>
+            <div class="flex flex-wrap justify-between text-xs sm:text-sm font-bold text-slate-900">
+              <span>Senior Product Manager — Core Payments | FinPay Technologies</span>
+              <span class="text-slate-500">Jul 2022 – Present</span>
+            </div>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 mt-1.5">
+              <li>Led 1-click <strong>UPI AutoPay checkout flow</strong> for 4.5M+ MAUs, reducing payment drop-off by <strong>28%</strong> and lifting repeat subscription retention by 19%.</li>
+              <li>Built dynamic payment gateway smart-routing logic across Razorpay & PayU, boosting transaction success rate from 86.4% to <strong>94.1%</strong>.</li>
+              <li>Partnered with 18 engineers, 3 designers, and risk teams to ship instant video-KYC onboarding in under 90 seconds.</li>
+            </ul>
+          </div>
+        `,
+        fullPageHtml: `
+          <div class="max-w-3xl mx-auto font-sans text-slate-800">
+            <div class="border-b-2 border-brand-600 pb-4 mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h1 class="font-display font-extrabold text-3xl text-slate-950 tracking-tight">ANANYA KRISHNAN</h1>
+                <p class="text-sm font-bold text-brand-600 mt-1">Senior Product Manager | FinTech, UPI Payments & Growth Monetization</p>
+              </div>
+              <div class="text-xs text-slate-600 sm:text-right space-y-0.5">
+                <p>Bengaluru, Karnataka, India</p>
+                <p>+91 99012-88341 | ananya.krishnan@email.com</p>
+                <p>linkedin.com/in/ananyakrishnan-pm</p>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-brand-700 border-b border-slate-300 pb-1 mb-2">Executive Product Summary</h2>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Impact-driven Senior Product Manager with 7+ years of experience owning 0-to-1 and scale-up FinTech products across UPI payments, recurring mandates, and digital lending for <strong>4.5M+ Monthly Active Users</strong>. Skilled at combining SQL/Mixpanel cohort diagnostics with rapid A/B experimentation to reduce checkout friction by <strong>28%</strong> and unlock <strong>₹22.5 Cr+</strong> in incremental annualized GTV.
+              </p>
+            </div>
+
+            <div class="mb-5">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-brand-700 border-b border-slate-300 pb-1 mb-2">Core Product Competencies & Tools</h2>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs text-slate-700 font-medium">
+                <span>• UPI 2.0 & AutoPay Mandates</span>
+                <span>• Checkout Funnel Optimization</span>
+                <span>• Payment Gateway Routing</span>
+                <span>• SQL, BigQuery & Mixpanel</span>
+                <span>• A/B Testing & Cohort Analysis</span>
+                <span>• Product Roadmap & PRDs</span>
+                <span>• RBI Digital Lending Guidelines</span>
+                <span>• Agile Scrum & Jira</span>
+                <span>• GTM & Pricing Strategy</span>
+              </div>
+            </div>
+
+            <div class="mb-5 space-y-4">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-brand-700 border-b border-slate-300 pb-1 mb-2">Product Management Experience</h2>
+              
+              <div>
+                <div class="flex flex-wrap justify-between text-sm font-bold text-slate-900">
+                  <span>Senior Product Manager (UPI & Checkout) — FinPay Technologies</span>
+                  <span class="text-slate-600 text-xs">Jul 2022 – Present | Bengaluru</span>
+                </div>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 mt-1.5">
+                  <li>Spearheaded end-to-end redesign of the <strong>UPI AutoPay checkout flow</strong> across Android & Web for <strong>4.5M+ MAUs</strong>, slashing payment drop-offs by <strong>28%</strong> and generating ₹22.5 Cr incremental GTV.</li>
+                  <li>Engineered real-time multi-PG smart routing across Razorpay, Cashfree, and PayU, improving net payment success rates by <strong>770 bps (86.4% → 94.1%)</strong>.</li>
+                  <li>Led a cross-functional squad of 18 engineers, 3 product designers, and data analysts; prioritized quarterly OKRs using Mixpanel funnel telemetry.</li>
+                  <li>Launched instant CKYC & DigiLocker verification flow, cutting user onboarding time from 6 minutes to <strong>85 seconds</strong> (+31% activation).</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap justify-between text-sm font-bold text-slate-900">
+                  <span>Product Manager (Consumer Growth) — UrbanCart India</span>
+                  <span class="text-slate-600 text-xs">May 2019 – Jun 2022 | Bengaluru</span>
+                </div>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 mt-1.5">
+                  <li>Owned cart-to-order conversion and personalized BNPL (Buy Now Pay Later) nudges, lifting average order value (AOV) by <strong>16%</strong> across Tier-2 cities.</li>
+                  <li>Executed 24+ controlled A/B experiments on post-checkout referral loops, driving 180K organic app installs at 42% lower CAC.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+              <div>
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-brand-700 mb-1.5">Education</h2>
+                <p class="text-xs sm:text-sm font-bold text-slate-900">B.Tech in Information Technology</p>
+                <p class="text-xs text-slate-600">NITK Surathkal • CGPA: 8.7 / 10 • 2019</p>
+              </div>
+              <div>
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-brand-700 mb-1.5">Certifications</h2>
+                <p class="text-xs text-slate-700">• Certified Scrum Product Owner (CSPO)</p>
+                <p class="text-xs text-slate-700">• Reforge Growth & Monetization Fellow</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      ops: {
+        badge: 'E-Commerce, 3PL & Warehouse Logistics',
+        title: 'Operations & Supply Chain',
+        desc: 'Built for Senior Supply Chain, Logistics, and Hub Operations Leaders in Delhi NCR, Mumbai & Bengaluru. Highlights 14+ years at Delhivery & Xpressbees, 34% SLA breach reduction, and cost-per-shipment optimization.',
+        features: [
+          'Last-Mile SLA Breach Reduction (-34%) & Hub Throughput',
+          'WMS, TMS, Lean Six Sigma & Fleet Optimization Keywords',
+          'Pan-India P&L, Cost-Per-Shipment & Vendor Governance'
+        ],
+        previewHtml: `
+          <div class="border-b-2 border-slate-800 pb-3.5 mb-4">
+            <h4 class="font-display font-extrabold text-xl sm:text-2xl text-slate-950 tracking-tight">VIKRAMADITYA BOSE</h4>
+            <p class="text-xs sm:text-sm font-bold text-indigo-800 mt-0.5">Senior Logistics & Supply Chain Manager | E-Commerce, 3PL & Last-Mile Ops</p>
+            <p class="text-xs text-slate-500 mt-1">Gurugram, Delhi NCR • +91 98110-XXXXX • vikramaditya.bose@email.com • linkedin.com/in/vikrambose-scm</p>
+          </div>
+          <div class="mb-4">
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-200 pb-1 mb-1.5">Supply Chain Leadership Profile</h5>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Seasoned Supply Chain & Logistics Operations Leader with <strong>14+ years</strong> scaling North India fulfillment centers, line-haul networks, and 3PL last-mile delivery across <strong>Delhivery & Xpressbees</strong>. Cut last-mile SLA breaches by <strong>34%</strong> while managing 280+ hub personnel.
+            </p>
+          </div>
+          <div class="mb-4">
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-200 pb-1 mb-1.5">Logistics & Operations Skills</h5>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Last-Mile & Mid-Mile Logistics • Warehouse Management (WMS) • 3PL Vendor Management • Cost-Per-Shipment Reduction • S&OP Forecasting • Lean Six Sigma Black Belt • RTO & Reverse Logistics • SAP MM
+            </p>
+          </div>
+          <div>
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-200 pb-1 mb-2">Operations Experience</h5>
+            <div class="flex flex-wrap justify-between text-xs sm:text-sm font-bold text-slate-900">
+              <span>Senior Manager — Regional Supply Chain & Last-Mile | Delhivery</span>
+              <span class="text-slate-500">Aug 2020 – Present</span>
+            </div>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 mt-1.5">
+              <li>Directed end-to-end hub & last-mile operations across 14 NCR fulfillment centers handling <strong>1.8 Lakh+ daily shipments</strong>, cutting SLA breaches by <strong>34%</strong>.</li>
+              <li>Optimized line-haul route consolidation & 3PL fleet utilization, reducing per-parcel logistics cost by <strong>₹6.40 (-14.5%)</strong> and saving ₹4.9 Cr annually.</li>
+              <li>Deployed automated barcode sortation & WMS shift rostering across 280+ associates, lifting peak-sale throughput by 41%.</li>
+            </ul>
+          </div>
+        `,
+        fullPageHtml: `
+          <div class="max-w-3xl mx-auto font-sans text-slate-800">
+            <div class="border-b-2 border-slate-800 pb-4 mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h1 class="font-display font-extrabold text-3xl text-slate-950 tracking-tight">VIKRAMADITYA BOSE</h1>
+                <p class="text-sm font-bold text-indigo-800 mt-1">Senior Logistics & Supply Chain Manager | E-Commerce, 3PL & Fulfillment Ops</p>
+              </div>
+              <div class="text-xs text-slate-600 sm:text-right space-y-0.5">
+                <p>Gurugram, Haryana (Delhi NCR), India</p>
+                <p>+91 98110-64920 | vikramaditya.bose@email.com</p>
+                <p>linkedin.com/in/vikrambose-scm</p>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Executive Operations Summary</h2>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Strategic Supply Chain & Logistics Operations Leader with <strong>14+ years</strong> of experience optimizing multi-city warehousing, line-haul networks, and 3PL last-mile delivery across <strong>Delhivery and Xpressbees</strong>. Proven expertise in scaling peak-season throughput to 1.8L+ parcels/day, slashing last-mile SLA breaches by <strong>34%</strong>, and delivering ₹4.9 Cr+ in annual freight cost savings.
+              </p>
+            </div>
+
+            <div class="mb-5">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Core Supply Chain Competencies</h2>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5 text-xs text-slate-700 font-medium">
+                <span>• Last-Mile & Line-Haul Ops</span>
+                <span>• Warehouse Management (WMS)</span>
+                <span>• 3PL Contract Negotiation</span>
+                <span>• Cost-Per-Shipment Optimization</span>
+                <span>• Lean Six Sigma Black Belt</span>
+                <span>• RTO & Reverse Logistics</span>
+                <span>• S&OP Inventory Planning</span>
+                <span>• SAP MM & Power BI KPIs</span>
+                <span>• Dark Store & Quick-Commerce</span>
+              </div>
+            </div>
+
+            <div class="mb-5 space-y-4">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 border-b border-slate-300 pb-1 mb-2">Operations & Supply Chain Experience</h2>
+              
+              <div>
+                <div class="flex flex-wrap justify-between text-sm font-bold text-slate-900">
+                  <span>Senior Manager — Regional Supply Chain & Last-Mile | Delhivery</span>
+                  <span class="text-slate-600 text-xs">Aug 2020 – Present | Gurugram</span>
+                </div>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 mt-1.5">
+                  <li>Directed North India hub & last-mile delivery operations across 14 NCR centers processing <strong>1.8 Lakh+ daily shipments</strong>, reducing late-delivery SLA breaches by <strong>34%</strong>.</li>
+                  <li>Redesigned line-haul milk-run routing and 3PL fleet contracts, lowering per-shipment logistics cost by <strong>14.5% (₹4.9 Cr annual savings)</strong>.</li>
+                  <li>Led a workforce of 280+ hub supervisors, fleet leads, and associates; introduced automated WMS dock scheduling to boost Big Billion Days throughput by 41%.</li>
+                  <li>Reduced customer Return-to-Origin (RTO) losses by 11% through OTP-verified delivery protocols and regional dark-store redistribution.</li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap justify-between text-sm font-bold text-slate-900">
+                  <span>Hub & Line-Haul Operations Manager — Xpressbees Logistics</span>
+                  <span class="text-slate-600 text-xs">Apr 2015 – Jul 2020 | Delhi NCR</span>
+                </div>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 mt-1.5">
+                  <li>Managed 24x7 mother-hub sortation operations (85,000 sq. ft.), maintaining <strong>99.4% manifest accuracy</strong> and zero safety incidents over 5 years.</li>
+                  <li>Streamlined vendor billing reconciliation via SAP MM, eliminating ₹68 Lakhs in duplicate detention charges.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+              <div>
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 mb-1.5">Education</h2>
+                <p class="text-xs sm:text-sm font-bold text-slate-900">PGDM in Operations & Supply Chain Management</p>
+                <p class="text-xs text-slate-600">IMT Ghaziabad • 2012</p>
+              </div>
+              <div>
+                <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-900 mb-1.5">Certifications</h2>
+                <p class="text-xs text-slate-700">• Lean Six Sigma Black Belt (ASQ)</p>
+                <p class="text-xs text-slate-700">• APICS CSCP Supply Chain Professional</p>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      fresher: {
+        badge: 'Campus Placements, MBA & Analyst Graduates',
+        title: 'Freshers & MBA / Tech Graduates',
+        desc: 'Tailored for MBA Finance/Analytics & Engineering graduates (NMIMS Mumbai, IIMs, IITs, NITs). Converts corporate internships (HDFC Bank) and SQL/Python/Power BI capstone projects into recruiter-ready proof.',
+        features: [
+          'NMIMS MBA Pedigree & Quantified Internship Impact',
+          'SQL, Python, Power BI & Financial Modeling Keywords',
+          'Capstone Analytics Projects & Case Competition Wins'
+        ],
+        previewHtml: `
+          <div class="border-b-2 border-emerald-600 pb-3.5 mb-4">
+            <h4 class="font-display font-extrabold text-xl sm:text-2xl text-slate-950 tracking-tight">SIDDHARTH VERMA</h4>
+            <p class="text-xs sm:text-sm font-bold text-emerald-700 mt-0.5">Business & Financial Analyst Graduate | MBA (NMIMS Mumbai) • SQL • Python • Power BI</p>
+            <p class="text-xs text-slate-500 mt-1">Mumbai, India • +91 97692-XXXXX • siddharth.verma@email.com • linkedin.com/in/siddharthverma-ba</p>
+          </div>
+          <div class="mb-4">
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-800 border-b border-slate-200 pb-1 mb-1.5">Career Objective & Summary</h5>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              Analytical MBA Graduate in Finance & Business Analytics from <strong>NMIMS Mumbai</strong> with hands-on BFSI internship experience at <strong>HDFC Bank</strong>. Proficient in SQL, Python, Power BI, and financial modeling to translate raw banking & retail datasets into actionable growth insights.
+            </p>
+          </div>
+          <div class="mb-4">
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-800 border-b border-slate-200 pb-1 mb-1.5">Education</h5>
+            <div class="flex flex-wrap justify-between text-xs sm:text-sm font-bold text-slate-900">
+              <span>MBA in Finance & Business Analytics — NMIMS School of Business Management, Mumbai</span>
+              <span class="text-slate-500">2024 – 2026</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">CGPA: 3.68 / 4.00 (Top 10% Dean's Merit List) • B.Com (Hons), Hansraj College, Delhi University (8.8 CGPA)</p>
+          </div>
+          <div>
+            <h5 class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-800 border-b border-slate-200 pb-1 mb-2">Summer Internship & Analytics Projects</h5>
+            <div class="flex flex-wrap justify-between text-xs sm:text-sm font-bold text-slate-900">
+              <span>Management Intern — Retail Credit Risk & Analytics | HDFC Bank</span>
+              <span class="text-slate-500">Apr 2025 – Jun 2025</span>
+            </div>
+            <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 mt-1.5">
+              <li>Built an automated <strong>Power BI & SQL credit-delinquency dashboard</strong> tracking 1.2L+ retail personal loan accounts, saving <strong>11 manual hours/week</strong>.</li>
+              <li>Analyzed customer churn predictors using Python (Pandas, Scikit-Learn), identifying 3 high-retention cross-sell segments worth ₹14 Cr in potential AUM.</li>
+            </ul>
+          </div>
+        `,
+        fullPageHtml: `
+          <div class="max-w-3xl mx-auto font-sans text-slate-800">
+            <div class="border-b-2 border-emerald-600 pb-4 mb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <div>
+                <h1 class="font-display font-extrabold text-3xl text-slate-950 tracking-tight">SIDDHARTH VERMA</h1>
+                <p class="text-sm font-bold text-emerald-700 mt-1">Business & Financial Analyst | MBA Finance & Analytics (NMIMS Mumbai)</p>
+              </div>
+              <div class="text-xs text-slate-600 sm:text-right space-y-0.5">
+                <p>Mumbai, Maharashtra, India</p>
+                <p>+91 97692-31094 | siddharth.verma@email.com</p>
+                <p>linkedin.com/in/siddharthverma-ba</p>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-800 border-b border-slate-300 pb-1 mb-2">Profile Summary</h2>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                Detail-oriented MBA Graduate specializing in Finance & Business Analytics from <strong>NMIMS Mumbai</strong>, backed by a Summer Internship at <strong>HDFC Bank</strong>. Skilled in SQL querying, Python data modeling, Power BI executive dashboards, and DCF valuation to drive data-backed business decisions in Consulting, FinTech, and BFSI roles.
+              </p>
+            </div>
+
+            <div class="mb-5">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-800 border-b border-slate-300 pb-1 mb-2">Education</h2>
+              <div class="space-y-2 text-xs sm:text-sm">
+                <div class="flex flex-wrap justify-between font-bold text-slate-900">
+                  <span>MBA (Finance & Business Analytics) — NMIMS School of Business Management, Mumbai</span>
+                  <span class="text-slate-600 text-xs">2024 – 2026 | CGPA: 3.68 / 4.0</span>
+                </div>
+                <div class="flex flex-wrap justify-between font-bold text-slate-900">
+                  <span>B.Com (Honours) — Hansraj College, University of Delhi</span>
+                  <span class="text-slate-600 text-xs">2021 – 2024 | CGPA: 8.82 / 10</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mb-5">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-800 border-b border-slate-300 pb-1 mb-2">Technical & Analytical Skills</h2>
+              <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <strong>Data & BI Tools:</strong> SQL (PostgreSQL, MySQL), Python (Pandas, NumPy, Scikit-Learn), Microsoft Power BI (DAX), Advanced Excel (Pivot, VBA, XLOOKUP)<br/>
+                <strong>Finance & Strategy:</strong> Financial Modeling, Credit Risk Scoring, Cohort Retention Analysis, KPI Benchmarking, Market Sizing
+              </p>
+            </div>
+
+            <div class="mb-5 space-y-4">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-800 border-b border-slate-300 pb-1 mb-2">Corporate Internship Experience</h2>
+              <div>
+                <div class="flex flex-wrap justify-between text-sm font-bold text-slate-900">
+                  <span>Summer Management Intern (Retail Credit Analytics) — HDFC Bank</span>
+                  <span class="text-slate-600 text-xs">Apr 2025 – Jun 2025 | Mumbai</span>
+                </div>
+                <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5 mt-1.5">
+                  <li>Designed an interactive <strong>Power BI & SQL portfolio risk dashboard</strong> tracking 1.2 Lakh+ retail loan accounts across 18 branches, reducing weekly MIS prep time by <strong>11 hours</strong>.</li>
+                  <li>Performed logistic regression & cohort churn analysis in Python on 65,000 credit-card users, uncovering cross-sell triggers projected to add <strong>₹14 Cr in AUM</strong>.</li>
+                  <li>Received <em>Pre-Placement Interview (PPI) commendation</em> from VP, Retail Risk Analytics for executive presentation clarity.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-emerald-800 border-b border-slate-300 pb-1 mb-2">Capstone Projects & Achievements</h2>
+              <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1.5">
+                <li><strong>E-Commerce Customer Lifetime Value (CLV) Predictor:</strong> Built RFM segmentation & SQL + Power BI dashboard on 500K+ retail transactions, improving campaign targeting ROI by 21%.</li>
+                <li><strong>National Finalist (Top 5 of 1,800+ Teams):</strong> FinTech Strategy Case Challenge hosted by IIM Bangalore (Vista 2025).</li>
+              </ul>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    function switchTemplate(key) {
+      const data = templateData[key];
+      if (!data) return;
+      activeTemplateKey = key;
+
+      // Update Tab Styling
+      document.querySelectorAll('.tpl-tab').forEach(btn => {
+        btn.className = 'tpl-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all';
+      });
+      document.getElementById(`tab-${key}`).className = 'tpl-tab px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-brand-600 text-white shadow-sm transition-all';
+
+      // Update Info Panel
+      document.getElementById('tpl-badge').textContent = data.badge;
+      document.getElementById('tpl-title').textContent = data.title;
+      document.getElementById('tpl-desc').textContent = data.desc;
+      document.getElementById('tpl-features').innerHTML = data.features.map(f => `
+        <li class="flex items-center gap-2.5">
+          <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">✓</span>
+          ${f}
+        </li>
+      `).join('');
+
+      // Animate & Render Resume Preview Sheet
+      const sheet = document.getElementById('resume-preview-sheet');
+      sheet.style.opacity = '0.4';
+      sheet.style.transform = 'translateY(6px)';
+      setTimeout(() => {
+        document.getElementById('resume-sheet-content').innerHTML = data.previewHtml;
+        sheet.style.opacity = '1';
+        sheet.style.transform = 'translateY(0)';
+      }, 160);
+    }
+
+    // Full-Page Zoom Modal Functions
+    function openFullResumeModal() {
+      const data = templateData[activeTemplateKey];
+      if (!data) return;
+      document.getElementById('zoom-modal-subtitle').textContent = `Full 1-Page Sample: ${data.title}`;
+      document.getElementById('full-resume-print-area').innerHTML = data.fullPageHtml;
+      const modal = document.getElementById('full-resume-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeFullResumeModal() {
+      const modal = document.getElementById('full-resume-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('full-resume-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'full-resume-modal') closeFullResumeModal();
+    });
+
+    // Initialize Default Template on Load
+    switchTemplate('sales');
+
+    // 4. REAL "BEFORE VS. AFTER PREVOXA" TRANSFORMATION EXAMPLES
+    const caseStudies = [
+      {
+        roleLabel: 'Case Study #1: Outbound Sales / Business Development',
+        beforeScore: '42 / 100',
+        afterScore: '96 / 100',
+        beforeTitle: 'Generic, Duty-Focused Resume Bullet (Rejected by ATS)',
+        beforeText: '"Responsible for calling leads, giving product demos, managing a sales team, and closing sales targets for the company."',
+        beforeIssues: [
+          'Zero revenue numbers (₹ Cr/Lakhs) or quota attainment %',
+          'Passive opening ("Responsible for...") ignored by recruiters in 6-second scan',
+          'Missing high-intent CRM & B2B keywords (MQL-to-SQL, Outbound Pod, ARR)'
+        ],
+        afterTitle: 'Prevoxa360 Quantified Revenue & Leadership Bullet (Shortlisted)',
+        afterText: '"Spearheaded a 12-member outbound sales pod, converting 22% of marketing-qualified leads into ₹3.6 Cr annual revenue while exceeding quarterly quota by 118% via Zoho CRM pipeline automation."',
+        whyItWorks: 'Recruiters immediately see team span (12-member pod), conversion efficiency (22% MQL-to-close), exact ₹ revenue impact (₹3.6 Cr ARR), and CRM tooling—ranking the resume in the top 3% on Naukri & Workday.'
+      },
+      {
+        roleLabel: 'Case Study #2: Software Engineer / Backend Systems',
+        beforeScore: '46 / 100',
+        afterScore: '95 / 100',
+        beforeTitle: 'Vague Engineering Bullet Without Scale or Latency KPIs',
+        beforeText: '"Worked on Java APIs, fixed production bugs, optimized database queries, and collaborated with frontend developers."',
+        beforeIssues: [
+          'Does not specify traffic scale (RPM/QPS), uptime SLA, or latency reduction',
+          'Generic "worked on Java APIs" fails modern Spring Boot / Microservices ATS filters',
+          'No evidence of architectural ownership or measurable business reliability'
+        ],
+        afterTitle: 'Prevoxa360 High-Scale Architecture Bullet (Shortlisted)',
+        afterText: '"Architected high-throughput Spring Boot microservices handling 18,000+ RPM with 99.96% uptime, cutting p99 API latency by 42% (290ms → 168ms) via Redis caching and PostgreSQL query indexing."',
+        whyItWorks: 'Tech recruiters and engineering managers at product startups look for throughput (18,000+ RPM), reliability (99.96% uptime), and concrete p99 latency gains (-42%) paired with Spring Boot, Redis, and PostgreSQL keywords.'
+      },
+      {
+        roleLabel: 'Case Study #3: LinkedIn Headline & About Makeover (Prevoxa360)',
+        beforeScore: '39 / 100',
+        afterScore: '94 / 100',
+        beforeTitle: 'Default Job-Title Headline (Invisible in Recruiter Search)',
+        beforeText: 'Headline: "Manager at XYZ Pvt Ltd | Looking for new opportunities"\nAbout: "Hardworking professional with 8 years of experience seeking a challenging role in a reputed organization."',
+        beforeIssues: [
+          'Wastes 220 characters of LinkedIn SEO headline space with "Looking for opportunities"',
+          'Contains zero searchable domain keywords that headhunters type into LinkedIn Recruiter',
+          'Generic "hardworking professional" objective statement fails to build executive authority'
+        ],
+        afterTitle: 'Prevoxa360 SEO Headline & Value-Driven Summary (4.5x Profile Views)',
+        afterText: 'Headline: "Senior Operations & Supply Chain Leader | Scaled 3PL & Last-Mile Logistics to 1.8L+ Daily Orders | Cut SLA Breaches by 34% | Lean Six Sigma"\nAbout: "I help high-growth e-commerce & 3PL enterprises eliminate last-mile bottlenecks and save ₹4 Cr+ annually in fulfillment OpEx..."',
+        whyItWorks: 'LinkedIn Recruiter search weights the Headline heaviest. Packing high-volume search keywords + a quantified headline hook boosts inbound recruiter InMails by up to 4.5x within 14 days.'
+      }
+    ];
+
+    function switchCaseStudy(idx) {
+      const item = caseStudies[idx];
+      if (!item) return;
+
+      document.querySelectorAll('.case-tab').forEach((btn, i) => {
+        if (i === idx) {
+          btn.className = 'case-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition-all';
+        } else {
+          btn.className = 'case-tab px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100 transition-all';
+        }
+      });
+
+      document.getElementById('case-study-container').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-slate-200">
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">${item.roleLabel}</h3>
+          <div class="flex items-center gap-2 text-xs sm:text-sm font-extrabold">
+            <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700">ATS: ${item.beforeScore}</span>
+            <span class="text-slate-400">→</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">ATS: ${item.afterScore}</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+          <!-- BEFORE CARD -->
+          <div class="rounded-2xl bg-rose-50/50 border border-rose-200 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-rose-100 text-rose-800">✕ Before Prevoxa360</span>
+                <span class="text-xs font-bold text-rose-600">Rejected by ATS</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900 mb-3">${item.beforeTitle}</h4>
+              <div class="p-4 rounded-xl bg-white border border-rose-100 text-sm text-slate-600 italic leading-relaxed whitespace-pre-line mb-4">
+                ${item.beforeText}
+              </div>
+            </div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-rose-800 mb-2">Why It Got Filtered Out:</p>
+              <ul class="space-y-1.5 text-xs text-rose-900">
+                ${item.beforeIssues.map(issue => `<li class="flex items-start gap-2"><span>•</span><span>${issue}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+
+          <!-- AFTER CARD -->
+          <div class="rounded-2xl bg-emerald-50/50 border-2 border-emerald-400 p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">✓ After Prevoxa360</span>
+                <span class="text-xs font-bold text-emerald-700">Top 3% Shortlist</span>
+              </div>
+              <h4 class="font-display font-bold text-base text-slate-900 mb-3">${item.afterTitle}</h4>
+              <div class="p-4 rounded-xl bg-white border border-emerald-200 text-sm text-slate-800 font-medium leading-relaxed whitespace-pre-line mb-4 shadow-xs">
+                ${item.afterText}
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-brand-950 text-white text-xs leading-relaxed">
+              <strong class="text-emerald-400 uppercase tracking-wider block mb-1">Why Recruiters Shortlist This Version:</strong>
+              ${item.whyItWorks}
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
+          <p class="text-xs sm:text-sm text-slate-600">Want our domain experts to rewrite your bullets & LinkedIn profile like this?</p>
+          <button onclick="openOrderModal('Career Pro: Resume + Cover Letter + LinkedIn', '₹1,999')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm transition-all">
+            Transform My Resume Now →
+          </button>
+        </div>
+      `;
+    }
+
+    // Initialize Case Study #1 on Load
+    switchCaseStudy(0);
+
+    // 5. Interactive Free ATS Resume Score Analyzer + 1-Click Weak Sample Loader
+    function loadWeakSample() {
+      document.getElementById('ats-exp').value = 'mid';
+      document.getElementById('ats-role').value = 'Senior Backend Developer';
+      document.getElementById('ats-text').value = 'Responsible for working on Java APIs, fixing production bugs, handling database tasks, and coordinating with frontend team members to deliver project work on time.';
+      runAtsAudit();
+    }
+
+    function runAtsAudit() {
+      const roleInput = document.getElementById('ats-role').value.trim() || 'Target Role';
+      const expInput = document.getElementById('ats-exp').value;
+      const textInput = document.getElementById('ats-text').value.trim();
+
+      document.getElementById('audit-role-title').textContent = `Role: ${roleInput}`;
+
+      // Analyze input for metrics, weak passive verbs, and word count
+      let score = 44;
+      if (textInput.length > 35) score += 8;
+      if (textInput.length > 110) score += 7;
+      const hasNumbers = /\d+%|\d+\+|₹|\$|crore|lakh|million|rpm|ms/i.test(textInput);
+      const hasWeakVerbs = /responsible for|worked on|helped with|handling|assisted in/i.test(textInput);
+
+      if (hasNumbers) score += 16;
+      if (!hasWeakVerbs && textInput.length > 25) score += 7;
+      if (expInput === 'fresher') score += 3;
+
+      score = Math.min(score, 82);
+
+      const scoreVal = document.getElementById('audit-score-val');
+      const scoreCircle = document.getElementById('audit-score-circle');
+      const findings = document.getElementById('audit-findings');
+
+      scoreVal.textContent = score;
+
+      if (score < 60) {
+        scoreCircle.className = 'w-16 h-16 rounded-2xl bg-rose-100 border-2 border-rose-500 flex flex-col items-center justify-center text-rose-800';
+      } else {
+        scoreCircle.className = 'w-16 h-16 rounded-2xl bg-amber-100 border-2 border-amber-500 flex flex-col items-center justify-center text-amber-800';
+      }
+
+      findings.innerHTML = `
+        <div class="flex items-start gap-2.5 ${hasNumbers ? 'text-emerald-800 bg-emerald-50 border-emerald-100' : 'text-rose-700 bg-rose-50 border-rose-100'} p-3 rounded-xl border">
+          <span class="font-bold">${hasNumbers ? '✓' : '✕'}</span>
+          <p><strong>Quantified Impact Check:</strong> ${hasNumbers ? 'Good start! You included numerical KPIs, though top-shortlisted resumes average 6+ metrics.' : 'Missing quantified ₹ revenue, % efficiency, or latency/throughput KPIs.'}</p>
+        </div>
+        <div class="flex items-start gap-2.5 ${hasWeakVerbs ? 'text-rose-700 bg-rose-50 border-rose-100' : 'text-amber-800 bg-amber-50 border-amber-100'} p-3 rounded-xl border">
+          <span class="font-bold">!</span>
+          <p><strong>Action Verb & Keyword Audit (${roleInput}):</strong> ${hasWeakVerbs ? 'Detected passive phrases ("responsible for" / "worked on") that lower recruiter impact by 31%.' : 'Missing 9 high-frequency recruiter search keywords used on Naukri & Workday.'}</p>
+        </div>
+        <div class="flex items-start gap-2.5 text-indigo-900 bg-indigo-50 p-3 rounded-xl border border-indigo-100">
+          <span class="font-bold">★</span>
+          <p><strong>Prevoxa360 Projection:</strong> A 1-on-1 Prevoxa360 Domain Writer can boost this resume to <strong>96/100</strong> in 48 hours.</p>
+        </div>
+      `;
+    }
+
+    // 6. FAQ Accordion Toggle
+
+    function showModal(on){const m=document.getElementById('order-modal');m.classList.toggle('hidden',!on);m.classList.toggle('flex',on);}
+    function openOrderModal(plan,price){document.getElementById('modal-plan-title').textContent=plan;document.getElementById('modal-plan-price').textContent=price;document.getElementById('modal-form-view').classList.remove('hidden');document.getElementById('modal-success-view').classList.add('hidden');showModal(true);}
+    function closeOrderModal(){showModal(false);}
+    function openAtsModal(){document.getElementById('ats-checker').scrollIntoView();}
+    function submitOrderForm(e){e.preventDefault();const v=document.getElementById('modal-success-view');v.querySelectorAll('h3,h4,p').forEach((el,i)=>el.textContent=i?'No payment was taken and your details were not sent. Connect a payment gateway to go live.':'Demo only');document.getElementById('modal-form-view').classList.add('hidden');v.classList.remove('hidden');}
+  </script>
+</body>
+</html>
