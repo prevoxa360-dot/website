@@ -208,7 +208,7 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
 
 /* Review gate modal is a div, not a form: enhance and advance it. */
 (function(){function init(){
- document.querySelectorAll('input').forEach(function(inp){
+ if(/checkout/.test(location.pathname))return;document.querySelectorAll('input').forEach(function(inp){
   var s=((inp.id||'')+' '+(inp.name||'')+' '+(inp.placeholder||'')).toLowerCase();
   if(!/designation/.test(s))return;
   var box=inp;for(var i=0;i<6&&box;i++){if(box.querySelector&&box.querySelector('button'))break;box=box.parentElement;}
@@ -238,3 +238,10 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
  });
 }
 if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);setTimeout(init,700);})();
+
+/* Cleanup: gate enhancer must not duplicate checkout fields or hijack Razorpay Pay Now; Management brand visible left. */
+(function(){function init(){
+if(/\/checkout\//.test(location.pathname)){document.querySelectorAll('.p360-gate-err').forEach(function(e){var w=e.parentNode;if(w&&w.querySelector('[name=coupon]'))w.remove();});var pay=document.querySelector('#pv-pay');if(pay){var n=pay.nextElementSibling;if(n&&/Order Summary/.test(n.textContent||''))n.remove();}}
+var brand=document.querySelector('a[data-p360-logo],a.p360-brand');var header=document.querySelector('header,nav');if(brand&&header&&!/linkedin-profile-makeover/.test(location.pathname)){brand.style.visibility='visible';brand.style.opacity='1';brand.style.transform='none';brand.style.position='relative';brand.style.zIndex='10';if(/linkedin-management/.test(location.pathname)){header.style.display='flex';header.style.alignItems='center';header.style.justifyContent='flex-start';header.insertBefore(brand,header.firstChild);brand.style.marginRight='auto';}}
+}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);setTimeout(init,900);setTimeout(init,1800);})();
