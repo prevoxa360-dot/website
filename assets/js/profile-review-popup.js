@@ -45,7 +45,7 @@ function closePopup(){if(overlay)overlay.classList.remove('open');document.body.
 window.Prevoxa360OpenCheckout=openPopup;
 function applyCoupon(){var code=overlay.querySelector('#p360Coupon').value.trim().toUpperCase();
  if(!code){errBox.textContent='Enter a coupon code first.';return;}errBox.textContent='Checking coupon...';
- fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'validate_coupon',coupon:code,service:current,productId:current,amount:total(SERVICES[current])})})
+ fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'validateCoupon',coupon:code,service:current,productId:current,amount:total(SERVICES[current])})})
  .then(function(r){return r.json();}).then(function(d){var amt=Number(d&&(d.discount||d.discountAmount||d.amount))||0;
   if(d&&(d.valid||d.ok||d.success)&&amt>0){discount=amt;errBox.style.color='#4ade80';errBox.textContent='Coupon applied.';}
   else{discount=0;errBox.style.color='';errBox.textContent=(d&&(d.message||d.error))||'Coupon will be verified again at checkout.';}
@@ -122,7 +122,45 @@ function enhanceCheckout(){if(!/\/checkout/.test(location.pathname))return;
  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el&&map[id]){el.value=map[id];el.dispatchEvent(new Event('input',{bubbles:true}));}});
  document.querySelectorAll('label').forEach(function(l){if(/full name/i.test(l.textContent))l.textContent='Name';if(/mobile number/i.test(l.textContent))l.textContent='Contact Number';if(/coupon code/i.test(l.textContent))l.textContent='Coupon Code';});
  var pay=document.getElementById('pv-pay');
- if(pay){var fix=function(){if(/pay securely/i.test(pay.textContent))pay.textContent=pay.textContent.replace(/pay securely/i,'Pay Now');};fix();new MutationObserver(fix).observe(pay,{childList:true,characterData:true,subtree:true});}
+ if(pay){var fix=function(){if(/securely/i.test(pay.textContent))pay.textContent=pay.textContent.replace(/^Pay/i,'Pay Now').replace(/\s*Securely/i,'');};fix();new MutationObserver(fix).observe(pay,{childList:true,characterData:true,subtree:true});}
  if(q.get('coupon'))setTimeout(function(){var b=document.getElementById('pv-apply-coupon');if(b)b.click();},900);}
 ready(function(){fixHeader();enhanceReviewForm();enhanceCheckout();setTimeout(fixHeader,600);setTimeout(enhanceReviewForm,600);});
+})();
+
+/* Mobile header: logo + Prevoxa360 left, hamburger right; menu with Services submenu. */
+(function(){
+'use strict';
+function init(){
+ var header=document.querySelector('header,nav,.glass-nav,.site-header,.navbar,.topbar');
+ if(!header||header.dataset.p360Mobile)return;header.dataset.p360Mobile='1';header.classList.add('p360-header');
+ var brand=header.querySelector('a[data-p360-logo]');
+ if(!brand){var links=header.querySelectorAll('a');for(var i=0;i<links.length;i++){if(/prevoxa\s*360/i.test(links[i].textContent||'')||links[i].querySelector('img')){brand=links[i];break;}}}
+ if(brand)brand.classList.add('p360-brand');
+ var burger=header.querySelector('button[aria-label*=menu i],[class*=hamburger],[class*=menu-toggle],[class*=nav-toggle],button[id*=menu i]');
+ if(!burger){var btns=header.querySelectorAll('button');for(var j=0;j<btns.length;j++){if(/^[\u2630\u2261\s]*$/.test(btns[j].textContent||'')){burger=btns[j];break;}}}
+ var created=false;
+ if(!burger){burger=document.createElement('button');burger.type='button';burger.textContent='\u2630';created=true;}
+ burger.classList.add('p360-burger');if(created)burger.classList.add('p360-burger-created');
+ burger.setAttribute('aria-label','Open menu');burger.setAttribute('aria-expanded','false');
+ header.appendChild(burger);
+ var st=document.createElement('style');
+ st.textContent='@media(min-width:821px){.p360-burger-created{display:none!important}#p360MobileMenu{display:none!important}}'
+ +'@media(max-width:820px){.p360-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}.p360-header a:not(.p360-brand),.p360-header button:not(.p360-burger),.p360-header nav,.p360-header ul{display:none!important}.p360-brand{display:inline-flex!important;align-items:center!important;gap:10px!important;margin-right:auto!important}.p360-brand img{width:42px!important;height:42px!important}.p360-brand span{font-size:1.15rem!important}.p360-burger{display:inline-flex!important;align-items:center;justify-content:center;width:46px;height:46px;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:10px;color:#fff;font-size:26px;line-height:1;cursor:pointer;flex-shrink:0}}'
+ +'#p360MobileMenu{position:fixed;top:76px;left:14px;right:14px;z-index:99998;display:none;background:#0b1f3a;color:#eaf1fb;border:1px solid #294a73;border-radius:16px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.45);font-family:Arial,sans-serif}#p360MobileMenu.open{display:block}#p360MobileMenu a,#p360MobileMenu>button{display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;padding:14px 16px;color:#eaf1fb;text-decoration:none;font-size:17px;font-weight:700;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer;text-align:left}#p360MobileMenu .p360-sub{display:none;padding-left:16px}#p360MobileMenu .p360-sub.open{display:block}#p360MobileMenu .p360-sub a{font-size:16px;font-weight:600;color:#cbd8ea}';
+ document.head.appendChild(st);
+ var menu=document.createElement('div');menu.id='p360MobileMenu';menu.setAttribute('aria-label','Mobile menu');
+ menu.innerHTML='<a href="/about/">About Us</a><button type="button" id="p360ServicesBtn" aria-expanded="false">Services <span>\u25BE</span></button><div class="p360-sub" id="p360ServicesSub"><a href="/linkedin-profile-review/">Profile Review</a><a href="/linkedin-profile-makeover/">LinkedIn Makeover</a><a href="/resume-writing/">Resume Writing</a><a href="/job-ready/">Career Accelerator</a><a href="/linkedin-management/">360 Executive Authority</a></div><a href="/blog/">Blog</a><a href="/contact/">Contact</a><a href="/client-login/">Client Login</a>';
+ document.body.appendChild(menu);
+ burger.addEventListener('click',function(e){
+  if(window.innerWidth>820)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  var open=menu.classList.toggle('open');burger.setAttribute('aria-expanded',open?'true':'false');
+ },true);
+ menu.querySelector('#p360ServicesBtn').addEventListener('click',function(){
+  var sub=menu.querySelector('#p360ServicesSub');var open=sub.classList.toggle('open');
+  this.setAttribute('aria-expanded',open?'true':'false');});
+ document.addEventListener('click',function(e){if(menu.classList.contains('open')&&!menu.contains(e.target)&&e.target!==burger)menu.classList.remove('open');});
+}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
+setTimeout(init,700);
 })();
