@@ -4,7 +4,7 @@ Responsive multi-page static website built with HTML, CSS and vanilla JavaScript
 
 ## Pages
 - `/` Home
-- `/linkedin-management/` LinkedIn Management Program
+- `/linkedin-management/` 360 Executive Authority
 - `/job-ready/` Job Ready Program
 - `/about/` About Prevoxa360
 - `/process/` Our Process
