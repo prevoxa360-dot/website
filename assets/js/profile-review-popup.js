@@ -1,0 +1,28 @@
+/* Prevoxa360 Profile Review popup: Name, Contact Number, Designation (no coupon). */
+(function () {
+'use strict';
+if (window.__p360ProfileReviewPopup) return;
+window.__p360ProfileReviewPopup = true;
+var REVIEW_URL = 'https://www.prevoxa360.com/linkedin-profile-review/';
+var LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwYjFRXPYZ64jfLBR2D-pDuJYYMSC0d_YhKHvBSy13KC7Yi02xoP9Go4_ib3ZXBU511/exec';
+if (/\/linkedin-profile-review\/?$/.test(window.location.pathname)) return;
+var style = document.createElement('style');
+style.textContent = '.p360-review-overlay{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(4,18,36,.72)}.p360-review-overlay.open{display:flex}.p360-review-card{width:min(440px,100%);background:#fffdf7;color:#10233f;border-radius:22px;padding:30px 28px;box-shadow:0 24px 70px rgba(0,0,0,.35);font-family:Inter,system-ui,sans-serif;position:relative}.p360-review-card h2{margin:0 34px 8px 0;font-size:26px;line-height:1.15;color:#0b2340}.p360-review-card p{margin:0 0 18px;color:#52627a;font-size:14px;line-height:1.5}.p360-review-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border:0;border-radius:50%;background:#eef2f7;color:#0b2340;font-size:20px;cursor:pointer}.p360-review-card label{display:block;margin:14px 0 6px;font-size:13px;font-weight:700;color:#0b2340}.p360-review-card input{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #cfd9e6;border-radius:12px;font-size:15px;background:#fff;color:#10233f}.p360-review-card input:focus{outline:2px solid #c9a24b;border-color:#c9a24b}.p360-review-error{display:none;margin-top:14px;color:#b42318;font-size:13px;font-weight:600}.p360-review-submit{width:100%;margin-top:20px;padding:15px;border:0;border-radius:999px;background:#0b2340;color:#fff;font-size:15px;font-weight:800;cursor:pointer}.p360-review-submit:disabled{opacity:.65;cursor:wait}';
+document.head.appendChild(style);
+var overlay = document.createElement('div');
+overlay.className = 'p360-review-overlay';
+overlay.id = 'p360ProfileReviewPopup';
+overlay.innerHTML = '<div class="p360-review-card" role="dialog" aria-modal="true" aria-labelledby="p360ReviewTitle"><button type="button" class="p360-review-close" aria-label="Close">&times;</button><h2 id="p360ReviewTitle">LinkedIn Profile Review</h2><p>Share your details to continue to your free profile review.</p><form id="p360ProfileReviewForm" novalidate><label for="p360ReviewName">Name</label><input id="p360ReviewName" name="name" type="text" autocomplete="name" placeholder="Your full name" required><label for="p360ReviewNumber">Contact Number</label><input id="p360ReviewNumber" name="contactNumber" type="tel" autocomplete="tel" inputmode="numeric" maxlength="13" placeholder="10-digit mobile number" required><label for="p360ReviewDesignation">Designation</label><input id="p360ReviewDesignation" name="designation" type="text" autocomplete="organization-title" placeholder="Your current designation" required><div class="p360-review-error" role="alert"></div><button type="submit" class="p360-review-submit">Continue to Profile Review</button></form></div>';
+document.body.appendChild(overlay);
+var form = overlay.querySelector('form');
+var errorBox = overlay.querySelector('.p360-review-error');
+var submitBtn = overlay.querySelector('.p360-review-submit');
+function openPopup(){overlay.classList.add('open');document.body.style.overflow='hidden';var f=overlay.querySelector('#p360ReviewName');if(f)f.focus();}
+function closePopup(){overlay.classList.remove('open');document.body.style.overflow='';}
+overlay.querySelector('.p360-review-close').addEventListener('click',closePopup);
+overlay.addEventListener('click',function(e){if(e.target===overlay)closePopup();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closePopup();});
+function isReviewTrigger(el){if(!el||!el.getAttribute)return false;var s=el.getAttribute('data-review-service');if(s&&/profile review/i.test(s))return true;var h=el.getAttribute('href');return !!(h&&h.indexOf('linkedin-profile-review')!==-1);}
+document.addEventListener('click',function(e){var el=e.target;while(el&&el!==document.body){if(isReviewTrigger(el)){e.preventDefault();e.stopPropagation();openPopup();return;}el=el.parentElement;}},true);
+form.addEventListener('submit',function(e){e.preventDefault();var name=overlay.querySelector('#p360ReviewName').value.trim();var raw=overlay.querySelector('#p360ReviewNumber').value.replace(/[\s-]/g,'');var number=raw.replace(/^\+91/,'').replace(/^91(?=[6-9]\d{9}$)/,'');var designation=overlay.querySelector('#p360ReviewDesignation').value.trim();var error='';if(!name)error='Please enter your name.';else if(!/^[6-9]\d{9}$/.test(number))error='Please enter a valid 10-digit mobile number starting with 6-9.';else if(!designation)error='Please enter your designation.';if(error){errorBox.textContent=error;errorBox.style.display='block';return;}errorBox.style.display='none';submitBtn.disabled=true;submitBtn.textContent='Please wait...';var payload={action:'lead',fullName:name,name:name,mobile:number,contactNumber:number,email:'',linkedin:'',program:'LinkedIn Profile Review',service:'LinkedIn Profile Review',designation:designation,goal:'Designation: '+designation,currentUrl:window.location.href,pageTitle:document.title,referrer:document.referrer||'',timestamp:new Date().toISOString()};var save=fetch(LEAD_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),keepalive:true}).catch(function(){});var timeout=new Promise(function(r){setTimeout(r,3000);});Promise.race([save,timeout]).then(function(){window.location.href=REVIEW_URL;});});
+})();
