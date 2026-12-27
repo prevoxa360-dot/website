@@ -205,3 +205,36 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
 if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);setTimeout(init,700);})();
 
 (function(){function init(){if(!/linkedin-management/.test(location.pathname))return;var header=document.querySelector('header,nav');var brand=header&&header.querySelector('a[data-p360-logo],a.p360-brand');if(!header||!brand)return;header.style.cssText+=';display:flex;align-items:center;gap:16px;padding-left:24px;padding-right:24px;';header.prepend(brand);brand.style.cssText+=';margin-right:auto;flex-shrink:0;';}if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);setTimeout(init,800);})();
+
+/* Review gate modal is a div, not a form: enhance and advance it. */
+(function(){function init(){
+ document.querySelectorAll('input').forEach(function(inp){
+  var s=((inp.id||'')+' '+(inp.name||'')+' '+(inp.placeholder||'')).toLowerCase();
+  if(!/designation/.test(s))return;
+  var box=inp;for(var i=0;i<6&&box;i++){if(box.querySelector&&box.querySelector('button'))break;box=box.parentElement;}
+  if(!box||box.dataset.p360GateDiv)return;box.dataset.p360GateDiv='1';
+  var btn=null;box.querySelectorAll('button').forEach(function(b){if(/submit|pay/i.test(b.textContent||''))btn=b;});
+  if(!btn)return;
+  var wrap=document.createElement('div');
+  wrap.innerHTML='<label style="display:block;font-weight:700;margin:14px 0 6px;">Email</label><input name="email" type="email" placeholder="Your email address" style="width:100%;box-sizing:border-box;padding:12px;border:1px solid #cbd5e1;border-radius:10px;"><label style="display:block;font-weight:700;margin:14px 0 6px;">Coupon Code</label><div style="display:flex;gap:10px;"><input name="coupon" placeholder="Enter coupon code" style="flex:1;padding:12px;border:1px solid #cbd5e1;border-radius:10px;"><button type="button" class="p360-gate-apply" style="padding:0 18px;border-radius:10px;font-weight:800;cursor:pointer;">Apply</button></div><div class="p360-gate-err" style="color:#dc2626;min-height:20px;margin-top:8px;font-size:14px;"></div>';
+  btn.parentNode.insertBefore(wrap,btn);
+  wrap.querySelector('.p360-gate-apply').addEventListener('click',function(){var c=wrap.querySelector('[name=coupon]').value.trim();box.querySelector('.p360-gate-err').textContent=c?'Coupon will be verified at checkout.':'Enter a coupon code first.';});
+  btn.textContent='Pay Now';btn.removeAttribute('onclick');
+  var sum=document.createElement('div');sum.style.cssText='margin-top:16px;text-align:left;line-height:1.7;color:#0f172a;';
+  sum.innerHTML='<div style="font-weight:800;">Order Summary</div><div style="display:flex;justify-content:space-between;"><span>LinkedIn Profile Review</span><strong>\u20B979</strong></div><div style="display:flex;justify-content:space-between;border-top:1px solid #e2e8f0;margin-top:6px;padding-top:6px;"><span>Total payable</span><strong>\u20B979</strong></div>';
+  btn.parentNode.insertBefore(sum,btn.nextSibling);
+  btn.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   function val(re){var v='';box.querySelectorAll('input').forEach(function(i){var t=((i.id||'')+' '+(i.name||'')+' '+(i.placeholder||'')+' '+i.type).toLowerCase();if(re.test(t))v=i.value;});return v.trim();}
+   var name=val(/name/),contact=val(/contact|mobile|phone|number|tel/).replace(/\D/g,'').replace(/^91(?=\d{10}$)/,''),email=val(/email/),des=val(/designation/),coupon=val(/coupon/).toUpperCase();
+   var err=box.querySelector('.p360-gate-err');
+   if(name.length<2){err.textContent='Please enter your name.';return;}
+   if(!/^[6-9]\d{9}$/.test(contact)){err.textContent='Please enter a valid 10-digit contact number.';return;}
+   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='Please enter a valid email address.';return;}
+   btn.disabled=true;btn.textContent='Please wait...';
+   try{fetch('https://script.google.com/macros/s/AKfycbwYjFRXPYZ64jfLBR2D-pDuJYYMSC0d_YhKHvBSy13KC7Y102xoP9Go4_ib3ZXBU511/exec',{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'profile_review_lead',service:'LinkedIn Profile Review',name:name,contact:contact,number:contact,email:email,designation:des,coupon:coupon,source:location.href})}).catch(function(){});}catch(x){}
+   var q=new URLSearchParams({service:'profile-review',name:name,mobile:contact,contact:contact,email:email,designation:des});if(coupon)q.set('coupon',coupon);
+   setTimeout(function(){location.href='/checkout/?'+q.toString();},350);
+  },true);
+ });
+}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);setTimeout(init,700);})();
