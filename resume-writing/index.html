@@ -658,23 +658,23 @@
 
         <form onsubmit="submitOrderForm(event)" class="space-y-4">
           <div>
-            <label class="block text-xs font-bold uppercase text-navy-900 mb-1">Full Name</label>
+            <label class="block text-xs font-bold uppercase text-navy-900 mb-1">Name</label>
             <input type="text" required placeholder="e.g., Ananya Krishnan" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-navy-900 mb-1">Email Address (For Draft Delivery)</label>
-            <input type="email" required placeholder="ananya.krishnan@email.com" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold uppercase text-navy-900 mb-1">WhatsApp Number (+91)</label>
+            <label class="block text-xs font-bold uppercase text-navy-900 mb-1">Contact Number</label>
             <input type="tel" required placeholder="+91 98201 45678" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700" />
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase text-navy-900 mb-1">Preferred Payment Method</label>
-            <div class="grid grid-cols-3 gap-2 text-xs font-bold">
-              <div class="p-2.5 rounded-xl border-2 border-forest-700 bg-forest-50 text-forest-900 text-center">UPI / GPay</div>
-              <div class="p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center">Cards</div>
-              <div class="p-2.5 rounded-xl border border-slate-200 text-slate-600 text-center">NetBanking</div>
+            <label class="block text-xs font-bold uppercase text-navy-900 mb-1">Email</label>
+            <input type="email" required placeholder="ananya.krishnan@email.com" class="w-full rounded-xl border border-slate-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-700" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-navy-900 mb-1">Coupon Code</label>
+            <div class="flex gap-2"><input id="coupon-code" type="text" placeholder="Enter coupon code" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-ochre-500"><button type="button" onclick="applyCoupon()" class="px-5 py-3 rounded-xl bg-navy-900 text-ochre-400 text-sm font-bold">Apply</button></div><p id="coupon-msg" class="text-xs mt-1.5"></p><div class="hidden">
+              
+              
+              
             </div>
           </div>
           <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-ochre-500 hover:bg-ochre-400 text-navy-950 font-extrabold text-sm shadow-md transition-all">
@@ -1342,7 +1342,7 @@
       document.getElementById('ats-checker').scrollIntoView();
     }
 
-    function submitOrderForm(e) {
+    function applyCoupon(){var c=document.getElementById('coupon-code').value.trim().toUpperCase();var m=document.getElementById('coupon-msg');m.textContent=c?('Coupon '+c+' noted. Our advisor will validate your code.'):'Please enter a valid coupon code.';m.className='text-xs mt-1.5 font-semibold '+(c?'text-forest-800':'text-rose-600');} function submitOrderForm(e) {
       e.preventDefault();
       document.getElementById('modal-form-view').classList.add('hidden');
       document.getElementById('modal-success-view').classList.remove('hidden');
