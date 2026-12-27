@@ -16,7 +16,7 @@ function fixHeader(){
    if(a.dataset.p360Logo)return;a.dataset.p360Logo='1';
    a.setAttribute('href','/');a.setAttribute('aria-label','Prevoxa360 home');a.removeAttribute('onclick');
    a.style.cssText+=';display:inline-flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;margin-right:auto;';
-   a.innerHTML='<img src="/logo-offwhite.png" alt="Prevoxa360" style="width:52px;height:52px;object-fit:contain;mix-blend-mode:screen;flex-shrink:0;"><span style="font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap;">Prevoxa<span style="color:#f5c542;">360</span></span>';
+   a.innerHTML='<img src="/logo-offwhite.png" alt="Prevoxa360" style="width:44px;height:44px;object-fit:contain;mix-blend-mode:screen;flex-shrink:0;"><span style="font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:#fff;white-space:nowrap;">Prevoxa<span style="color:#f5c542;">360</span></span>';
    return;}}}
 var overlay,form,errBox,current='profile-review',discount=0;
 function summaryHTML(key){var s=SERVICES[key],gst=Math.round((total(s)-s.price)*100)/100;
@@ -82,7 +82,7 @@ function detect(el){var own=[el.getAttribute('data-service'),el.getAttribute('da
  for(var i=0;i<6&&node&&node!==document.body;i++){var txt=(node.textContent||'').replace(/\s+/g,' ');
   if(txt.length<1400){k=fromText(txt);if(k)return k;}node=node.parentElement;}
  return pageService();}
-function isServiceCTA(el){if(!el||!el.getAttribute||el.closest('#p360ServicePopup'))return false;
+function isServiceCTA(el){if(!el||!el.getAttribute||el.closest('#p360ServicePopup'))return false;if(/\/checkout/.test(location.pathname)||el.id==='pv-pay')return false;
  var href=el.getAttribute('href')||'',oc=el.getAttribute('onclick')||'',txt=(el.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
  if(el.closest('header,nav,footer')&&!/book|get|enrol|start|claim/.test(txt))return false;
  if(el.hasAttribute('data-service')||el.hasAttribute('data-checkout')||el.hasAttribute('data-review-service'))return true;
@@ -124,7 +124,7 @@ function enhanceCheckout(){if(!/\/checkout/.test(location.pathname))return;
  var pay=document.getElementById('pv-pay');
  if(pay){var fix=function(){if(/securely/i.test(pay.textContent))pay.textContent=pay.textContent.replace(/^Pay/i,'Pay Now').replace(/\s*Securely/i,'');};fix();new MutationObserver(fix).observe(pay,{childList:true,characterData:true,subtree:true});}
  if(q.get('coupon'))setTimeout(function(){var b=document.getElementById('pv-apply-coupon');if(b)b.click();},900);}
-ready(function(){fixHeader();enhanceReviewForm();enhanceCheckout();setTimeout(fixHeader,600);setTimeout(enhanceReviewForm,600);});
+ready(function(){[['icon','/favicon.svg','image/svg+xml'],['icon','/logo-offwhite.png','image/png'],['apple-touch-icon','/logo-offwhite.png',''],['manifest','/site.webmanifest','']].forEach(function(x){if(!document.querySelector('link[rel="'+x[0]+'"][href="'+x[1]+'"]')){var l=document.createElement('link');l.rel=x[0];l.href=x[1];if(x[2])l.type=x[2];document.head.appendChild(l);}});fixHeader();enhanceReviewForm();enhanceCheckout();setTimeout(fixHeader,600);setTimeout(enhanceReviewForm,600);});
 })();
 
 /* Mobile header: logo + Prevoxa360 left, hamburger right; menu with Services submenu. */
