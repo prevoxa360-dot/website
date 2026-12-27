@@ -50,7 +50,7 @@
     }
   </script>
   <style>
-    .glass-nav {
+    html,body{overflow-x:hidden;max-width:100%}img,video{max-width:100%;height:auto}.glass-nav {
       background: rgba(6, 13, 26, 0.92);
       backdrop-filter: blur(14px);
     }
@@ -161,7 +161,7 @@
 
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
         <a href="#goal-finder" class="hover:text-ochre-400 transition">Find Your Plan</a>
-        <a href="#services" class="hover:text-ochre-400 transition">Services</a>
+        <div class="relative group"><button type="button" aria-haspopup="true" class="hover:text-ochre-400 transition">Services ▾</button><div class="hidden group-hover:block group-focus-within:block absolute left-0 top-full mt-3 w-72 bg-white text-navy-950 rounded-xl shadow-xl p-2 z-50"><a href="/linkedin-profile-review/" class="block px-3 py-2 rounded-lg hover:bg-slate-100">LinkedIn Profile Review</a><a href="/linkedin-profile-makeover/" class="block px-3 py-2 rounded-lg hover:bg-slate-100">LinkedIn Profile Makeover</a><a href="/job-ready/" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Career Accelerator / Job Ready</a><a href="/resume-writing/" class="block px-3 py-2 rounded-lg hover:bg-slate-100">Resume Writing</a><a href="/linkedin-management/" class="block px-3 py-2 rounded-lg hover:bg-slate-100">360 Executive Authority</a></div></div>
         <a href="#transformation" class="hover:text-ochre-400 transition">Before &amp; After</a>
         <a href="#process" class="hover:text-ochre-400 transition">Process</a>
         <a href="#reviews" class="hover:text-ochre-400 transition">Reviews</a>
@@ -180,7 +180,7 @@
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <div class="lg:hidden bg-navy-950 border-t border-navy-800"><details><summary class="list-none cursor-pointer px-4 py-3 text-sm font-medium text-slate-200">Services ▾</summary><div class="px-4 pb-4 grid gap-1 text-sm"><a href="/linkedin-profile-review/" class="block px-3 py-2 rounded-lg bg-white/5 text-slate-100">LinkedIn Profile Review</a><a href="/linkedin-profile-makeover/" class="block px-3 py-2 rounded-lg bg-white/5 text-slate-100">LinkedIn Profile Makeover</a><a href="/job-ready/" class="block px-3 py-2 rounded-lg bg-white/5 text-slate-100">Career Accelerator / Job Ready</a><a href="/resume-writing/" class="block px-3 py-2 rounded-lg bg-white/5 text-slate-100">Resume Writing</a><a href="/linkedin-management/" class="block px-3 py-2 rounded-lg bg-white/5 text-slate-100">360 Executive Authority</a></div></details></div> <!-- Hero Section -->
   <section class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-forest-950 text-white pt-14 pb-20 lg:pt-20 lg:pb-24">
     <!-- Animated Ambient Orbs & Subtle Grid -->
     <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(#18335c_1px,transparent_1px)] [background-size:28px_28px] opacity-25"></div>
@@ -347,28 +347,12 @@
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- 01 Profile Review -->
-        <div class="reveal bg-white rounded-2xl p-7 border border-slate-200 hover:border-forest-700 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
-          <div>
-            <span class="font-display font-extrabold text-xs text-forest-800 tracking-widest">01</span>
-            <h3 class="font-display font-extrabold text-xl text-navy-950 mt-2">Profile Review</h3>
-            <p class="text-sm text-slate-600 mt-3 leading-relaxed">
-              Complete section-by-section audit with scoring, actionable fixes, and a custom SEO-optimised headline.
-            </p>
-          </div>
-          <div class="pt-6 mt-6 border-t border-slate-100">
-            <button onclick="openAuditModal('01 · Profile Review')" class="text-sm font-bold text-forest-800 hover:text-ochre-700 transition">
-              Start Profile Review →
-            </button>
-          </div>
-        </div>
-
-        <!-- 02 LinkedIn Makeover -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- 01 LinkedIn Makeover -->
         <div class="reveal delay-100 bg-navy-900 text-white rounded-2xl p-7 border-2 border-ochre-500 shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between relative">
           <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-ochre-500 text-navy-950 text-[10px] font-extrabold uppercase tracking-wider">Flagship</span>
           <div>
-            <span class="font-display font-extrabold text-xs text-ochre-400 tracking-widest">02</span>
+            <span class="font-display font-extrabold text-xs text-ochre-400 tracking-widest">01</span>
             <h3 class="font-display font-extrabold text-xl text-white mt-2">LinkedIn Makeover</h3>
             <p class="text-sm text-slate-300 mt-3 leading-relaxed">
               Whole profile revamp: Headline, About, Experience, Skills, professional headshot, 4 custom banners &amp; 1-month content guidance.
@@ -385,7 +369,7 @@
         <!-- 03 Job-Ready Program -->
         <div class="reveal delay-200 bg-white rounded-2xl p-7 border border-slate-200 hover:border-forest-700 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
           <div>
-            <span class="font-display font-extrabold text-xs text-forest-800 tracking-widest">03</span>
+            <span class="font-display font-extrabold text-xs text-forest-800 tracking-widest">02</span>
             <h3 class="font-display font-extrabold text-xl text-navy-950 mt-2">Job-Ready Program</h3>
             <p class="text-sm text-slate-600 mt-3 leading-relaxed">
               Complete LinkedIn makeover, two role-customised ATS resumes, executive cover letter, and Naukri profile optimisation.
@@ -401,8 +385,8 @@
         <!-- 04 LinkedIn Management -->
         <div class="reveal delay-300 bg-white rounded-2xl p-7 border border-slate-200 hover:border-forest-700 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
           <div>
-            <span class="font-display font-extrabold text-xs text-forest-800 tracking-widest">04</span>
-            <h3 class="font-display font-extrabold text-xl text-navy-950 mt-2">LinkedIn Management</h3>
+            <span class="font-display font-extrabold text-xs text-forest-800 tracking-widest">03</span>
+            <h3 class="font-display font-extrabold text-xl text-navy-950 mt-2">360 Executive Authority</h3>
             <p class="text-sm text-slate-600 mt-3 leading-relaxed">
               A dedicated manager handles daily posts, strategic commenting, targeted connections, and weekly performance reviews.
             </p>
@@ -693,7 +677,7 @@
         <ul class="space-y-2 text-xs">
           <li><a href="#" class="hover:text-ochre-400 transition">About Prevoxa360</a></li>
           <li><a href="#process" class="hover:text-ochre-400 transition">Our Process</a></li>
-          <li><a href="/linkedin-profile-makeover/#pricing-form" class="hover:text-ochre-400 transition">Pricing</a></li>
+          <li><a href="/pricing/" class="hover:text-ochre-400 transition">Pricing</a></li>
           <li><a href="#" class="hover:text-ochre-400 transition">Blog</a></li>
           <li><a href="#contact-footer" class="hover:text-ochre-400 transition">Contact</a></li>
         </ul>
@@ -702,8 +686,8 @@
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-wider mb-3">Legal</h4>
         <ul class="space-y-2 text-xs">
-          <li><a href="#" class="hover:text-ochre-400 transition">Privacy Policy</a></li>
-          <li><a href="#" class="hover:text-ochre-400 transition">Terms</a></li>
+          <li><a href="/privacy/" class="hover:text-ochre-400 transition">Privacy Policy</a></li><li><a href="/refund-policy/" class="hover:text-ochre-400 transition">Refund Policy</a></li><li><a href="/cancellation-policy/" class="hover:text-ochre-400 transition">Cancellation Policy</a></li>
+          <li><a href="/terms/" class="hover:text-ochre-400 transition">Terms</a></li>
         </ul>
       </div>
     </div>
