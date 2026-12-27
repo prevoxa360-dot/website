@@ -35,7 +35,7 @@
     resume_makeover: { name: 'Resume Makeover', baseAmount: 1999, gstRate: 0 },
     linkedin_makeover: { name: 'LinkedIn Makeover', baseAmount: 8999, gstRate: 0.18 },
     job_ready: { name: 'Job-Ready Program', baseAmount: 24999, gstRate: 0 },
-    linkedin_management: { name: 'LinkedIn Management Program', baseAmount: 49999, gstRate: 0 }
+    linkedin_management: { name: '360 Executive Authority', baseAmount: 49999, gstRate: 0 }
   };
 
   var SERVICE_KEYS = {
