@@ -685,7 +685,7 @@
       // Start live webhook fetch in parallel if configured
       let webhookPromise = null;
       if (appState.webhookUrl) {
-        webhookPromise = fetch(appState.webhookUrl, {
+        const controller = new AbortController(); const timeoutId = setTimeout(() => controller.abort(), 180000); webhookPromise = fetch(appState.webhookUrl, { signal: controller.signal,
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
@@ -716,7 +716,7 @@
 
       let auditData = null;
       if (webhookPromise) {
-        auditData = await webhookPromise;
+        try { auditData = await webhookPromise; } catch (e) { auditData = null; }
       }
 
       if (!auditData || auditData.status !== 'ok' || !auditData.sections) {
@@ -789,7 +789,7 @@
       }
 
       // Top 3 Urgent Fixes
-      document.getElementById('urgentFixesList').innerHTML = data.top_3_urgent_fixes.map((fix, idx) => `
+      document.getElementById('urgentFixesList').innerHTML = (data.top_3_urgent_fixes || []).map((fix, idx) => `
         <li class="flex items-start gap-2.5">
           <span class="w-5 h-5 rounded-full bg-gold-500/20 text-gold-400 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
           <span>${fix}</span>
