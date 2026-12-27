@@ -152,7 +152,7 @@
   <!-- Sticky Navigation -->
   <header class="sticky top-0 z-40 glass-nav border-b border-navy-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      <a href="#" class="flex items-center gap-2.5 group">
+      <a href="/" class="flex items-center gap-2.5 group">
         <img src="/logo-offwhite.png" alt="Prevoxa360 logo" style="height:38px;width:auto;object-fit:contain">
         <span class="font-display font-extrabold text-xl tracking-tight text-white">
           Prevoxa<span class="text-ochre-400">360</span>
@@ -161,7 +161,7 @@
 
       <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
         <a href="#goal-finder" class="hover:text-ochre-400 transition">Find Your Plan</a>
-        <a href="#services" class="hover:text-ochre-400 transition">Services</a>
+        <div class="relative group"><button type="button" class="hover:text-ochre-400 transition">Services ▾</button><div class="absolute left-0 top-full pt-3 hidden group-hover:block group-focus-within:block z-50"><div class="bg-navy-900 border border-navy-800 rounded-xl shadow-xl py-2 w-64 flex flex-col"><a href="/linkedin-profile-review/" class="px-4 py-2 hover:text-ochre-400 transition">LinkedIn Profile Review</a><a href="/linkedin-profile-makeover/" class="px-4 py-2 hover:text-ochre-400 transition">LinkedIn Profile Makeover</a><a href="/resume-writing/" class="px-4 py-2 hover:text-ochre-400 transition">Resume Writing</a><a href="/job-ready/" class="px-4 py-2 hover:text-ochre-400 transition">Career Accelerator</a><a href="/linkedin-management/" class="px-4 py-2 hover:text-ochre-400 transition">360 Executive Authority</a></div></div></div>
         <a href="#transformation" class="hover:text-ochre-400 transition">Before &amp; After</a>
         <a href="#process" class="hover:text-ochre-400 transition">Process</a>
         <a href="#reviews" class="hover:text-ochre-400 transition">Reviews</a>
@@ -347,9 +347,9 @@
         </p>
       </div>
 
-      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- 01 Profile Review -->
-        <div class="reveal bg-white rounded-2xl p-7 border border-slate-200 hover:border-forest-700 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+        <div class="hidden reveal bg-white rounded-2xl p-7 border border-slate-200 hover:border-forest-700 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
           <div>
             <span class="font-display font-extrabold text-xs text-forest-800 tracking-widest">01</span>
             <h3 class="font-display font-extrabold text-xl text-navy-950 mt-2">Profile Review</h3>
@@ -365,7 +365,7 @@
         </div>
 
         <!-- 02 LinkedIn Makeover -->
-        <div class="reveal delay-100 bg-navy-900 text-white rounded-2xl p-7 border-2 border-ochre-500 shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between relative">
+        <div onclick="location.href='/linkedin-profile-makeover/'" class="cursor-pointer reveal delay-100 bg-navy-900 text-white rounded-2xl p-7 border-2 border-ochre-500 shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between relative">
           <span class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-ochre-500 text-navy-950 text-[10px] font-extrabold uppercase tracking-wider">Flagship</span>
           <div>
             <span class="font-display font-extrabold text-xs text-ochre-400 tracking-widest">02</span>
@@ -383,7 +383,7 @@
         </div>
 
         <!-- 03 Job-Ready Program -->
-        <div class="reveal delay-200 bg-white rounded-2xl p-7 border border-slate-200 hover:border-forest-700 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+        <div onclick="location.href='/job-ready/'" class="cursor-pointer reveal delay-200 bg-white rounded-2xl p-7 border border-slate-200 hover:border-forest-700 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
           <div>
             <span class="font-display font-extrabold text-xs text-forest-800 tracking-widest">03</span>
             <h3 class="font-display font-extrabold text-xl text-navy-950 mt-2">Job-Ready Program</h3>
@@ -398,25 +398,25 @@
           </div>
         </div>
 
-        <!-- 04 LinkedIn Management -->
-        <div class="reveal delay-300 bg-white rounded-2xl p-7 border border-slate-200 hover:border-forest-700 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+        <!-- 04 360 Executive Authority -->
+        <div onclick="location.href='/linkedin-management/'" class="cursor-pointer reveal delay-300 bg-white rounded-2xl p-7 border border-slate-200 hover:border-forest-700 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
           <div>
             <span class="font-display font-extrabold text-xs text-forest-800 tracking-widest">04</span>
-            <h3 class="font-display font-extrabold text-xl text-navy-950 mt-2">LinkedIn Management</h3>
+            <h3 class="font-display font-extrabold text-xl text-navy-950 mt-2">360 Executive Authority</h3>
             <p class="text-sm text-slate-600 mt-3 leading-relaxed">
               A dedicated manager handles daily posts, strategic commenting, targeted connections, and weekly performance reviews.
             </p>
           </div>
           <div class="pt-6 mt-6 border-t border-slate-100">
-            <button onclick="openAuditModal('04 · LinkedIn Management')" class="text-sm font-bold text-forest-800 hover:text-ochre-700 transition">
-              Explore Management →
+            <a href="/linkedin-management/" class="text-sm font-bold text-forest-800 hover:text-ochre-700 transition">
+              Explore 360 Executive Authority →
             </button>
           </div>
         </div>
       </div>
 
       <!-- 05 Expert Resume Writing Callout -->
-      <div class="reveal mt-8 rounded-2xl bg-gradient-to-r from-forest-950 via-forest-900 to-navy-950 border border-forest-800 text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div onclick="location.href='/resume-writing/'" class="cursor-pointer reveal mt-8 rounded-2xl bg-gradient-to-r from-forest-950 via-forest-900 to-navy-950 border border-forest-800 text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-ochre-400">05 · Standalone Career Service</span>
           <h3 class="font-display font-extrabold text-xl sm:text-2xl mt-1">Expert ATS Resume Writing</h3>
@@ -424,7 +424,7 @@
             Need a recruiter-ready, ATS-compliant CV built around quantified achievements? Inspect real Indian industry samples and test your ATS score.
           </p>
         </div>
-        <a href="/expert-resume-maker/" class="btn-shimmer px-6 py-3.5 rounded-xl bg-ochre-500 hover:bg-ochre-400 text-navy-950 font-display font-extrabold text-sm shrink-0 transition">
+        <a href="/resume-writing/" class="btn-shimmer px-6 py-3.5 rounded-xl bg-ochre-500 hover:bg-ochre-400 text-navy-950 font-display font-extrabold text-sm shrink-0 transition">
           Explore Resume Writing →
         </a>
       </div>
@@ -680,21 +680,21 @@
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-wider mb-3">Our Services</h4>
         <ul class="space-y-2 text-xs">
-          <li><a href="#services" class="hover:text-ochre-400 transition">LinkedIn Profile Review</a></li>
+          <li><a href="/linkedin-profile-review/" class="hover:text-ochre-400 transition">LinkedIn Profile Review</a></li>
           <li><a href="/linkedin-profile-makeover/" class="hover:text-ochre-400 transition">LinkedIn Profile Makeover</a></li>
-          <li><a href="#services" class="hover:text-ochre-400 transition">Job-Ready Program</a></li>
-          <li><a href="#services" class="hover:text-ochre-400 transition">LinkedIn Management Program</a></li>
-          <li><a href="/expert-resume-maker/" class="hover:text-ochre-400 transition">Resume Writing</a></li>
+          <li><a href="/job-ready/" class="hover:text-ochre-400 transition">Job-Ready Program</a></li>
+          <li><a href="/linkedin-management/" class="hover:text-ochre-400 transition">360 Executive Authority</a></li>
+          <li><a href="/resume-writing/" class="hover:text-ochre-400 transition">Resume Writing</a></li>
         </ul>
       </div>
 
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-wider mb-3">Company</h4>
         <ul class="space-y-2 text-xs">
-          <li><a href="#" class="hover:text-ochre-400 transition">About Prevoxa360</a></li>
+          <li><a href="/about/" class="hover:text-ochre-400 transition">About Prevoxa360</a></li>
           <li><a href="#process" class="hover:text-ochre-400 transition">Our Process</a></li>
           <li><a href="/linkedin-profile-makeover/#pricing-form" class="hover:text-ochre-400 transition">Pricing</a></li>
-          <li><a href="#" class="hover:text-ochre-400 transition">Blog</a></li>
+          <li><a href="/blog/" class="hover:text-ochre-400 transition">Blog</a></li>
           <li><a href="#contact-footer" class="hover:text-ochre-400 transition">Contact</a></li>
         </ul>
       </div>
@@ -702,8 +702,8 @@
       <div>
         <h4 class="font-display font-bold text-white text-xs uppercase tracking-wider mb-3">Legal</h4>
         <ul class="space-y-2 text-xs">
-          <li><a href="#" class="hover:text-ochre-400 transition">Privacy Policy</a></li>
-          <li><a href="#" class="hover:text-ochre-400 transition">Terms</a></li>
+          <li><a href="/privacy/" class="hover:text-ochre-400 transition">Privacy Policy</a></li>
+          <li><a href="/terms/" class="hover:text-ochre-400 transition">Terms</a></li><li><a href="/refund-policy/" class="hover:text-ochre-400 transition">Refunds / Cancellation</a></li>
         </ul>
       </div>
     </div>
@@ -854,7 +854,7 @@
         title: "Job-Ready Program (LinkedIn Makeover + 2 Custom Resumes + Naukri)",
         desc: "Aligns your LinkedIn profile, two role-targeted ATS resumes, executive cover letter, and Naukri search profile so headhunters and hiring managers find a consistent, high-trust candidate across every platform.",
         ctaText: "Start Job-Ready Enquiry",
-        ctaService: "03 · Job-Ready Program"
+        ctaHref: "/job-ready/", ctaService: "03 · Job-Ready Program"
       },
       authority: {
         tag: "RECOMMENDED FOR EXECUTIVES & FOUNDERS",
@@ -865,10 +865,10 @@
       },
       growth: {
         tag: "RECOMMENDED FOR BUSY LEADERS & BUSINESS OWNERS",
-        title: "Done-For-You Monthly LinkedIn Management",
+        title: "Done-For-You Monthly 360 Executive Authority",
         desc: "Your dedicated account manager handles daily posts (text, carousels, infographics), strategic commenting, targeted connection growth, and weekly progress reviews, you simply show up and approve.",
         ctaText: "Request Management Plan",
-        ctaService: "04 · LinkedIn Management"
+        ctaHref: "/linkedin-management/", ctaService: "04 · 360 Executive Authority"
       }
     };
 
@@ -885,7 +885,7 @@
       setTimeout(() => {
         const actionBtn = g.ctaLink
           ? `<a href="${g.ctaLink}" class="btn-shimmer inline-flex items-center justify-center w-full py-3.5 px-6 rounded-xl bg-ochre-500 hover:bg-ochre-400 text-navy-950 font-display font-extrabold text-sm shadow-md transition">${g.ctaText} →</a>`
-          : `<button onclick="openAuditModal('${g.ctaService}')" class="btn-shimmer w-full py-3.5 px-6 rounded-xl bg-ochre-500 hover:bg-ochre-400 text-navy-950 font-display font-extrabold text-sm shadow-md transition">${g.ctaText} →</button>`;
+          : `<button onclick="location.href='${g.ctaHref}'" class="btn-shimmer w-full py-3.5 px-6 rounded-xl bg-ochre-500 hover:bg-ochre-400 text-navy-950 font-display font-extrabold text-sm shadow-md transition">${g.ctaText} →</button>`;
 
         box.innerHTML = `
           <div class="md:col-span-8 space-y-2">
