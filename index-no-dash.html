@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prevoxa360 | Bespoke LinkedIn Profile Makeover &amp; Personal Branding India</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#060d1a',
+              900: '#0a1628',
+              800: '#102340',
+              700: '#18335c',
+              600: '#21457a',
+            },
+            forest: {
+              950: '#06261d',
+              900: '#0b3b2e',
+              800: '#0f5240',
+              700: '#146b54',
+              600: '#1a8568',
+              100: '#dcf3ec',
+              50: '#effaf6',
+            },
+            ochre: {
+              700: '#8f5f09',
+              600: '#b47b12',
+              500: '#d4941a',
+              400: '#e5ad3c',
+              100: '#fbf1d8',
+              50: '#fdf9ee',
+            },
+            linkedin: {
+              600: '#0a66c2',
+              700: '#004182',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .profile-card-shadow {
+      box-shadow: 0 20px 45px -15px rgba(10, 22, 40, 0.16), 0 0 0 1px rgba(10, 22, 40, 0.08);
+    }
+    .dark-card-shadow {
+      box-shadow: 0 24px 55px -12px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(212, 148, 26, 0.25);
+    }
+    .glass-nav {
+      background: rgba(6, 13, 26, 0.94);
+      backdrop-filter: blur(12px);
+    }
+    .privacy-blur {
+      filter: blur(5.5px);
+      user-select: none;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-navy-950 antialiased selection:bg-ochre-600 selection:text-white">
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <img src="/logo.png" alt="Prevoxa360 logo" style="height:38px;width:auto;object-fit:contain">
+        <span class="font-display font-extrabold text-xl tracking-tight text-white">
+          Prevoxa<span class="text-ochre-400">360</span>
+        </span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#live-profile" class="hover:text-ochre-400 transition">Senior Manager IT Sample</a>
+        <a href="#before-after" class="hover:text-ochre-400 transition">Before vs After</a>
+        <a href="#deliverables" class="hover:text-ochre-400 transition">Deliverables</a>
+        <a href="#pricing" class="hover:text-ochre-400 transition">Pricing</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/919211487714" target="_blank" class="hidden sm:inline-flex px-4 py-2 text-xs font-bold text-emerald-200 bg-forest-900 hover:bg-forest-800 border border-forest-700 rounded-lg transition">
+          WhatsApp Us
+        </a>
+        <button onclick="openBookingModal('Bespoke LinkedIn Profile Makeover', 8999)" class="px-4 py-2 text-sm font-bold text-navy-950 bg-ochre-500 hover:bg-ochre-400 rounded-lg shadow-sm transition">
+          Book Makeover. ₹8,999
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-navy-950 via-navy-900 to-forest-950 text-white pt-12 pb-20 lg:pt-20 lg:pb-28">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-forest-800/25 blur-3xl"></div>
+    <div class="pointer-events-none absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-ochre-600/15 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-900/90 border border-ochre-500/40 text-ochre-400 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-ochre-400 animate-pulse"></span>
+            1-on-1 Bespoke LinkedIn Personal Branding for IT Leaders, Managers &amp; Founders
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] text-white tracking-tight">
+            Turn Your LinkedIn Profile Into an <span class="text-transparent bg-clip-text bg-gradient-to-r from-ochre-400 via-amber-300 to-emerald-400">Inbound Opportunity Magnet.</span>
+          </h1>
+
+          <p class="text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Technical recruiters and enterprise hiring managers judge your credibility on LinkedIn in under 6 seconds. We craft a bespoke, SEO-engineered LinkedIn profile complete with custom banner, studio headshot polish, headline, story-driven About, and quantified IT delivery timeline for <strong class="text-ochre-400">₹8,999 + GST</strong>.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4 pt-2">
+            <button onclick="openBookingModal('Bespoke LinkedIn Profile Makeover', 8999)" class="px-7 py-4 rounded-xl bg-ochre-500 hover:bg-ochre-400 text-navy-950 font-display font-extrabold text-base shadow-lg shadow-ochre-600/25 transition flex items-center justify-center gap-2">
+              Get My LinkedIn Makeover (₹8,999 + GST)
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </button>
+            <a href="#live-profile" class="px-7 py-4 rounded-xl bg-forest-900/80 hover:bg-forest-800 text-white border border-forest-700 font-display font-bold text-base transition flex items-center justify-center gap-2">
+              Inspect Senior Manager IT Profile
+            </a>
+          </div>
+
+          <!-- Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-navy-800 max-w-xl">
+            <div>
+              <p class="font-display font-extrabold text-2xl text-ochre-400">~4.2x</p>
+              <p class="text-xs text-slate-300 font-medium">More Recruiter Searches</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl text-emerald-400">1-on-1</p>
+              <p class="text-xs text-slate-300 font-medium">Dedicated Brand Strategist</p>
+            </div>
+            <div>
+              <p class="font-display font-extrabold text-2xl text-ochre-400">5 Days</p>
+              <p class="text-xs text-slate-300 font-medium">End-to-End Turnaround</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Visual: Live Senior Manager IT Score Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl overflow-hidden dark-card-shadow border border-ochre-500/30">
+            <div class="h-28 bg-gradient-to-r from-navy-950 via-forest-950 to-navy-900 p-4 flex flex-col justify-between text-white border-b border-ochre-500/30 relative overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=80"
+                alt="Enterprise IT Cloud & DevOps Banner"
+                class="absolute inset-0 w-full h-full object-cover opacity-20"
+              />
+              <div class="relative z-10 flex justify-between items-center">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-ochre-400">Prevoxa360 Custom Banner</span>
+                <span class="px-2 py-0.5 rounded bg-forest-800/90 border border-forest-600 text-emerald-300 text-[10px] font-bold">All-Star SEO: 96/100</span>
+              </div>
+              <div class="relative z-10 text-right">
+                <p class="font-display font-bold text-xs sm:text-sm text-white">Cloud Engineering | DevOps | Enterprise Delivery</p>
+                <p class="text-[10px] text-ochre-400">99.98% Uptime • Agile Transformation &amp; Global GCC Delivery</p>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 relative text-navy-950">
+              <div class="flex justify-between items-end -mt-9 mb-3">
+                <div class="w-16 h-16 rounded-full border-4 border-white overflow-hidden shadow-md bg-navy-950">
+                  <img
+                    src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+                    alt="Senior Manager IT Headshot"
+                    class="w-full h-full object-cover object-top"
+                  />
+                </div>
+                <span class="px-3 py-1 rounded-full bg-forest-50 text-forest-800 border border-forest-700/30 text-xs font-bold">
+                  +310% Recruiter Views in 14 Days
+                </span>
+              </div>
+
+              <h3 class="font-display font-extrabold text-lg text-navy-950 flex items-center gap-1.5">
+                <span class="privacy-blur">Siddharth Menon</span>
+                <span class="text-linkedin-600 text-xs font-bold">• 1st</span>
+              </h3>
+              <p class="text-xs font-semibold text-slate-800 leading-snug mt-1">
+                Senior Manager. IT &amp; Cloud Platform Delivery | Scaling Distributed Engineering Pods (85+ Engineers), Azure/AWS Modernization &amp; Enterprise SaaS Releases
+              </p>
+              <p class="text-[11px] text-slate-500 mt-1.5">Bengaluru, Karnataka, India • <span class="text-linkedin-600 font-semibold">4,120+ followers • 500+ connections</span></p>
+
+              <div class="mt-4 p-3.5 rounded-xl bg-forest-50/70 border border-forest-800/20 space-y-2">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="font-bold text-navy-900">IT Recruiter &amp; GCC Search Visibility</span>
+                  <span class="font-bold text-forest-800">Top 2% Industry Rank</span>
+                </div>
+                <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+                  <div class="bg-gradient-to-r from-forest-700 to-ochre-500 h-2 rounded-full w-[96%]"></div>
+                </div>
+                <p class="text-[11px] text-slate-600 pt-1">
+                  Includes custom IT cover banner, studio headshot polish, SEO headline, story-driven About, full experience rewrite &amp; Featured section setup.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REFERENCE PROFILE: SENIOR MANAGER - IT (WITH CUSTOM BANNER, HEADSHOT, ABOUT, FEATURED, EXPERIENCE & SKILLS) -->
+  <section id="live-profile" class="py-20 bg-white border-y border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-forest-800">Reference Client Makeover (Name Blurred for Privacy)</span>
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950 mt-2">
+            Real LinkedIn Optimized Profile. Senior Manager, IT
+          </h2>
+          <p class="text-slate-600 mt-2 max-w-2xl">Inspect every section crafted by Prevoxa360: custom enterprise IT cover banner, studio-lit headshot, keyword-engineered headline, executive About narrative, and multi-role career progression.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-navy-900 text-ochre-400 border border-ochre-500/40 text-xs font-bold shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Client Identity Blurred
+        </span>
+      </div>
+
+      <!-- Full LinkedIn Profile Stack -->
+      <div class="space-y-5">
+
+        <!-- CARD 1: CUSTOM BANNER + STUDIO HEADSHOT + BIO + AFFILIATIONS -->
+        <div class="bg-white rounded-2xl overflow-hidden profile-card-shadow border border-slate-200">
+          <!-- Custom IT Cover Banner -->
+          <div class="relative h-44 sm:h-56 bg-navy-950 overflow-hidden border-b border-ochre-500/30">
+            <img
+              src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1400&q=80"
+              alt="Custom IT Cloud & Enterprise Engineering Cover Banner"
+              class="w-full h-full object-cover opacity-35"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-navy-950/95 via-forest-950/85 to-navy-900/90"></div>
+
+            <!-- Banner Typography & Tag -->
+            <div class="relative z-10 h-full px-6 sm:px-10 py-6 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded bg-forest-900/90 border border-ochre-500/45 text-ochre-400 text-[10px] font-bold tracking-widest uppercase">
+                  CUSTOM BANNER • CLOUD &amp; ENTERPRISE IT DELIVERY
+                </span>
+                <span class="text-[11px] font-semibold text-ochre-400 hidden sm:inline">Designed by Prevoxa360</span>
+              </div>
+
+              <div class="text-right max-w-xl ml-auto space-y-1.5">
+                <p class="font-display font-semibold text-xs sm:text-sm text-slate-300 privacy-blur">Siddharth Menon</p>
+                <h3 class="font-display font-extrabold text-xl sm:text-3xl leading-tight text-white">
+                  Cloud Engineering | DevOps<br class="hidden sm:inline" /> | Enterprise Delivery
+                </h3>
+                <p class="text-xs sm:text-sm text-ochre-400 font-medium">
+                  Scaling High-Availability SaaS Platforms &amp; Global Engineering Pods (99.98% Uptime)
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Profile Info Body -->
+          <div class="px-6 sm:px-8 pb-7 relative">
+            <div class="flex flex-wrap justify-between items-end -mt-14 sm:-mt-16 mb-4 gap-3">
+              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full border-4 border-white shadow-lg overflow-hidden bg-navy-950 relative z-20">
+                <img
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80"
+                  alt="Senior Manager IT Studio Portrait"
+                  class="w-full h-full object-cover object-top"
+                />
+              </div>
+
+              <div class="flex items-center gap-2.5 pt-2">
+                <span class="px-5 py-1.5 rounded-full bg-linkedin-600 text-white text-xs sm:text-sm font-semibold">+ Follow</span>
+                <span class="px-5 py-1.5 rounded-full border border-linkedin-600 text-linkedin-600 text-xs sm:text-sm font-semibold">Message</span>
+                <span class="px-3.5 py-1.5 rounded-full border border-slate-400 text-slate-700 text-xs sm:text-sm font-semibold">More</span>
+              </div>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+              <div class="lg:col-span-8 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-extrabold text-2xl text-navy-950 privacy-blur">Siddharth Menon</h3>
+                  <svg class="w-5 h-5 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                  </svg>
+                  <span class="px-2.5 py-0.5 rounded bg-forest-50 text-forest-800 border border-forest-700/30 text-[11px] font-bold">All-Star Profile</span>
+                </div>
+
+                <p class="text-sm sm:text-base font-medium text-slate-800 leading-snug">
+                  Senior Manager. IT &amp; Cloud Platform Delivery | Leading 85+ Engineers across AWS/Azure Modernization, DevSecOps Automation &amp; Enterprise SaaS Releases | Ex-Infosys &amp; Mindtree
+                </p>
+
+                <p class="text-xs text-slate-500 pt-1">
+                  Bengaluru, Karnataka, India • <span class="text-linkedin-600 font-semibold">Contact info</span>
+                </p>
+                <p class="text-xs text-linkedin-600 font-semibold">
+                  4,120 followers <span class="text-slate-500 font-normal">• 500+ connections</span>
+                </p>
+              </div>
+
+              <!-- Right Affiliation Badges -->
+              <div class="lg:col-span-4 space-y-2.5 pt-1">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded bg-navy-900 text-ochre-400 font-display font-extrabold text-xs flex items-center justify-center shrink-0">NX</div>
+                  <span class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">NexaCloud Enterprise Systems</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded bg-forest-50 border border-forest-700/30 text-forest-900 font-display font-extrabold text-xs flex items-center justify-center shrink-0">NIT</div>
+                  <span class="text-xs sm:text-sm font-semibold text-slate-800 leading-snug">National Institute of Technology, Surathkal</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 2: ABOUT SECTION -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 profile-card-shadow border border-slate-200 space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-display font-extrabold text-lg text-navy-950">About</h4>
+            <span class="text-[11px] font-bold text-forest-800 uppercase">Conversion-Engineered Copy</span>
+          </div>
+          <div class="text-xs sm:text-sm text-slate-700 leading-relaxed space-y-3.5">
+            <p class="font-semibold text-navy-950">
+              “Enterprise software doesn’t fail from a lack of code it fails when cloud architecture, release velocity, and business SLAs fall out of sync.”
+            </p>
+            <p>
+              Over the past 13+ years in IT delivery and cloud platform engineering, I have partnered with global product organizations and Indian GCCs to modernize legacy monoliths, scale cross-functional Agile pods, and ship resilient cloud-native platforms on time and under budget.
+            </p>
+            <p>
+              <strong class="text-navy-950">Key Delivery &amp; Leadership Milestones:</strong><br />
+              → Directed 6 distributed engineering squads (85+ developers, QA, and SREs) delivering a ₹140 Cr enterprise BFSI cloud migration with zero critical production rollbacks.<br />
+              → Slashed AWS/Azure infrastructure spend by 26% (₹2.4 Cr annual savings) through Kubernetes autoscaling, FinOps governance, and reserved-instance optimization.<br />
+              → Cut mean time to recovery (MTTR) by 58% and improved release cadence from monthly to bi-weekly CI/CD deployments across 14 microservices.
+            </p>
+            <p>
+              <strong class="text-navy-950">Core Technology &amp; Management Competencies:</strong><br />
+              IT Program &amp; Delivery Management • AWS &amp; Azure Cloud Modernization • DevSecOps &amp; CI/CD Pipelines • Agile / SAFe Pod Leadership • Microservices &amp; API Governance • Cloud FinOps &amp; SLA Management • Stakeholder &amp; Vendor Management
+            </p>
+            <p>
+              Open to Director of Engineering, Associate Vice President. IT Delivery, and Head of Cloud Operations roles.<br />
+              📩 Direct Contact: <span class="privacy-blur font-semibold">siddharth.menon.it@email.com</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- CARD 3: FEATURED SECTION -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 profile-card-shadow border border-slate-200">
+          <div class="flex items-center justify-between mb-4">
+            <h4 class="font-display font-extrabold text-lg text-navy-950">Featured</h4>
+            <span class="text-[11px] font-bold text-ochre-700 uppercase">Visual Proof &amp; Authority</span>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 hover:border-forest-700 transition">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-forest-800">ARCHITECTURE CASE STUDY</span>
+              <p class="font-display font-bold text-sm text-navy-950 mt-1">Zero-Downtime Monolith-to-Microservices Migration for BFSI Core</p>
+              <p class="text-xs text-slate-500 mt-1.5">Technical Blueprint • 520+ Reactions</p>
+            </div>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 hover:border-forest-700 transition">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-ochre-700">FINOPS PLAYBOOK</span>
+              <p class="font-display font-bold text-sm text-navy-950 mt-1">How We Cut Multi-Cloud AWS/Azure Spend by 26% Without Throttling SLAs</p>
+              <p class="text-xs text-slate-500 mt-1.5">Executive Deck • 8-Slide Carousel</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 4: EXPERIENCE TIMELINE -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 profile-card-shadow border border-slate-200">
+          <div class="flex items-center justify-between mb-5">
+            <h4 class="font-display font-extrabold text-lg text-navy-950">Experience</h4>
+            <span class="text-[11px] font-bold text-forest-800 uppercase">Quantified IT Delivery Bullets</span>
+          </div>
+
+          <div class="flex items-start gap-3.5 mb-4">
+            <div class="w-12 h-12 rounded bg-navy-900 text-ochre-400 font-display font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5">NX</div>
+            <div>
+              <h5 class="font-display font-bold text-base text-navy-950">NexaCloud Enterprise Systems</h5>
+              <p class="text-xs sm:text-sm text-slate-600">8 yrs 4 mos • Bengaluru, Karnataka, India</p>
+            </div>
+          </div>
+
+          <div class="ml-5 sm:ml-6 border-l-2 border-slate-200 pl-6 sm:pl-8 space-y-7">
+            <!-- Role 1 -->
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-forest-700 border-2 border-white ring-2 ring-forest-200 absolute -left-[31px] sm:-left-[39px] top-1.5"></span>
+              <h6 class="font-display font-bold text-base text-navy-950">Senior Manager. IT &amp; Cloud Platform Delivery</h6>
+              <p class="text-xs text-slate-500 mt-0.5">Apr 2022 - Present • 4 yrs 9 mos • Full-time</p>
+              <ul class="list-disc pl-5 mt-2.5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li>Own end-to-end delivery P&amp;L, sprint velocity, and 99.98% uptime SLAs across 6 Agile engineering pods (85+ engineers) serving enterprise FinTech and retail clients.</li>
+                <li>Spearheaded AWS &amp; Azure cloud modernization, cutting annual cloud infrastructure costs by 26% (₹2.4 Cr saved) via FinOps rightsizing and Kubernetes autoscaling.</li>
+                <li>Reduced mean time to recovery (MTTR) by 58% by standardizing automated observability, chaos testing, and DevSecOps release gates.</li>
+              </ul>
+              <p class="text-xs font-semibold text-navy-900 mt-2.5">◆ Cloud Delivery Management, AWS/Azure Architecture and +8 skills</p>
+            </div>
+
+            <!-- Role 2 -->
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-slate-400 border-2 border-white ring-2 ring-slate-200 absolute -left-[31px] sm:-left-[39px] top-1.5"></span>
+              <h6 class="font-display font-bold text-base text-navy-950">Technical Project Manager. Enterprise SaaS</h6>
+              <p class="text-xs text-slate-500 mt-0.5">Sep 2018 - Mar 2022 • 3 yrs 7 mos • Full-time</p>
+              <ul class="list-disc pl-5 mt-2.5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li>Managed 4 cross-functional product teams delivering multi-tenant API integrations and core billing modules with a 96% on-time sprint commitment score.</li>
+                <li>Transitioned legacy waterfall release cycles into automated CI/CD pipelines, accelerating production deployments from once a month to bi-weekly releases.</li>
+              </ul>
+              <p class="text-xs font-semibold text-navy-900 mt-2.5">◆ Agile/SAFe Delivery, DevOps CI/CD and +6 skills</p>
+            </div>
+
+            <!-- Role 3 -->
+            <div class="relative">
+              <span class="w-3 h-3 rounded-full bg-slate-400 border-2 border-white ring-2 ring-slate-200 absolute -left-[31px] sm:-left-[39px] top-1.5"></span>
+              <h6 class="font-display font-bold text-base text-navy-950">Lead Systems &amp; Backend Engineer</h6>
+              <p class="text-xs text-slate-500 mt-0.5">Jul 2013 - Aug 2018 • 5 yrs 2 mos • Infosys / Mindtree Ecosystems</p>
+              <ul class="list-disc pl-5 mt-2.5 space-y-1.5 text-xs sm:text-sm text-slate-700">
+                <li>Architected high-throughput Java/Spring Boot microservices and SQL data pipelines processing 1.8M+ daily enterprise transactions.</li>
+              </ul>
+              <p class="text-xs font-semibold text-navy-900 mt-2.5">◆ Distributed Systems, Microservices and +5 skills</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD 5: TOP SKILLS -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 profile-card-shadow border border-slate-200">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-display font-extrabold text-lg text-navy-950">Top Recruiter-Indexed Skills</h4>
+            <span class="text-[11px] font-bold text-ochre-700 uppercase">IT SEO Keyword Mapping</span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3.5 py-1.5 rounded-full bg-forest-50 text-forest-900 border border-forest-700/25 text-xs font-semibold">IT Program &amp; Delivery Management</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-forest-50 text-forest-900 border border-forest-700/25 text-xs font-semibold">AWS &amp; Azure Cloud Modernization</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-forest-50 text-forest-900 border border-forest-700/25 text-xs font-semibold">DevSecOps &amp; CI/CD Automation</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-forest-50 text-forest-900 border border-forest-700/25 text-xs font-semibold">Agile / SAFe Pod Leadership</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-forest-50 text-forest-900 border border-forest-700/25 text-xs font-semibold">Cloud FinOps &amp; SLA Governance</span>
+            <span class="px-3.5 py-1.5 rounded-full bg-forest-50 text-forest-900 border border-forest-700/25 text-xs font-semibold">Enterprise SaaS Architecture</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Before vs After Comparison -->
+  <section id="before-after" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-ochre-700">Side-By-Side Impact</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950 mt-2">
+          Why Generic Profiles Lose to Prevoxa360
+        </h2>
+        <p class="text-slate-600 mt-2">See the exact difference between a passive IT resume copy-paste and an authority-engineered LinkedIn presence.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <!-- Before -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border border-rose-200 shadow-sm space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">BEFORE PREVOXA360 (Score: 39/100)</span>
+          <div class="p-4 rounded-xl bg-rose-50/60 border border-rose-100 space-y-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-700">Weak Default Headline</span>
+              <p class="text-sm font-semibold text-slate-800 mt-0.5">"Senior Manager at NexaCloud Enterprise Systems | Looking for New Opportunities"</p>
+            </div>
+            <div class="border-t border-rose-200/60 pt-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-700">Passive About Section</span>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">"IT professional with 13+ years of experience in project management, cloud technologies, and team handling. Looking for a senior leadership opportunity in a reputed IT organization."</p>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs text-rose-800 font-medium">
+            <li>✕ Blank default grey LinkedIn cover banner</li>
+            <li>✕ "Looking for New Opportunities" weakens compensation leverage</li>
+            <li>✕ Zero cloud cost savings, pod size (85+ engineers), or SLA metrics</li>
+          </ul>
+        </div>
+
+        <!-- After -->
+        <div class="bg-white rounded-2xl p-6 sm:p-8 border-2 border-forest-700 shadow-md space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-forest-50 text-forest-800 border border-forest-700/30 text-xs font-bold">AFTER PREVOXA360 (Score: 96/100)</span>
+          <div class="p-4 rounded-xl bg-forest-50/60 border border-forest-700/20 space-y-3">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-forest-800">SEO-Engineered Headline</span>
+              <p class="text-sm font-bold text-navy-950 mt-0.5">"Senior Manager. IT &amp; Cloud Platform Delivery | Leading 85+ Engineers across AWS/Azure Modernization, DevSecOps Automation &amp; Enterprise SaaS Releases"</p>
+            </div>
+            <div class="border-t border-forest-700/15 pt-3">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-forest-800">Authority-Led About Hook</span>
+              <p class="text-xs text-slate-700 mt-1 leading-relaxed">"Enterprise software doesn’t fail from a lack of code it fails when cloud architecture, release velocity, and business SLAs fall out of sync. Over the past 13+ years..."</p>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs text-forest-900 font-semibold">
+            <li>✓ Custom enterprise IT banner + studio-retouched executive headshot</li>
+            <li>✓ Ranks in Top 2% of LinkedIn Recruiter searches for Director/AVP IT</li>
+            <li>✓ Quantified ₹2.4 Cr FinOps savings &amp; 99.98% uptime proof points</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8-Point Makeover Deliverables -->
+  <section id="deliverables" class="py-20 bg-white border-y border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-bold uppercase tracking-wider text-forest-800">Bespoke 360° Execution</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950 mt-2">
+          What You Get in Your ₹8,999 + GST Makeover
+        </h2>
+        <p class="text-slate-600 mt-2">Zero templates or robotic AI copy crafted 1-on-1 by a dedicated Prevoxa360 Personal Brand Strategist.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-forest-700 transition">
+          <span class="text-xs font-bold text-ochre-700">01 • DISCOVERY</span>
+          <h3 class="font-display font-bold text-base text-navy-950 mt-1.5">45-Min 1-on-1 Brand Interview</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Deep-dive session to extract your delivery metrics, architecture wins, target roles, and ideal audience.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-forest-700 transition">
+          <span class="text-xs font-bold text-forest-800">02 • VISUAL IDENTITY</span>
+          <h3 class="font-display font-bold text-base text-navy-950 mt-1.5">4 Custom LinkedIn Cover Banners</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Four bespoke 1584×396 px high-resolution banner options designed around your domain and positioning.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-forest-700 transition">
+          <span class="text-xs font-bold text-ochre-700">03 • HEADSHOT POLISH</span>
+          <h3 class="font-display font-bold text-base text-navy-950 mt-1.5">Studio-Grade Photo Styling</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Natural DSLR lighting, clean background removal, and framing adjustments while keeping your authentic look.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-forest-700 transition">
+          <span class="text-xs font-bold text-forest-800">04 • SEARCH SEO</span>
+          <h3 class="font-display font-bold text-base text-navy-950 mt-1.5">220-Char Keyword Headline</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">High-converting headline combining recruiter search terms with your strongest delivery proof point.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-forest-700 transition">
+          <span class="text-xs font-bold text-forest-800">05 • STORYTELLING</span>
+          <h3 class="font-display font-bold text-base text-navy-950 mt-1.5">Conversion-Led "About" Story</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Persuasive first-person narrative structured to hook visitors in 3 lines and drive DMs or interview invites.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-forest-700 transition">
+          <span class="text-xs font-bold text-ochre-700">06 • EXPERIENCE ROI</span>
+          <h3 class="font-display font-bold text-base text-navy-950 mt-1.5">Full Career History Rewrite</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Every role rewritten with quantified KPIs, team scale, and role-specific skills mapped for LinkedIn SEO.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-forest-700 transition">
+          <span class="text-xs font-bold text-forest-800">07 • CONTENT SUPPORT</span>
+          <h3 class="font-display font-bold text-base text-navy-950 mt-1.5">Featured Section + 1-Mo Guidance</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Featured case-study setup plus 1 month of posting guidance so your refreshed profile gains immediate reach.</p>
+        </div>
+
+        <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/60 hover:border-forest-700 transition">
+          <span class="text-xs font-bold text-ochre-700">08 • HANDOVER</span>
+          <h3 class="font-display font-bold text-base text-navy-950 mt-1.5">Live Implementation &amp; Settings</h3>
+          <p class="text-xs text-slate-600 mt-2 leading-relaxed">Vanity URL, Top 50 Skills ordering, creator mode, and private recruiter visibility configured end-to-end.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section (₹8,999 + GST) -->
+  <section id="pricing" class="py-20 bg-slate-50">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs font-bold uppercase tracking-wider text-forest-800">Transparent Investment</span>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-navy-950 mt-2">
+          Bespoke LinkedIn Profile Makeover
+        </h2>
+        <p class="text-slate-600 mt-2">One-time investment. Dedicated senior brand strategist. Delivered in 5 working days.</p>
+      </div>
+
+      <div class="rounded-3xl border-2 border-ochre-500 bg-white shadow-2xl overflow-hidden grid lg:grid-cols-12">
+        <!-- Left Features -->
+        <div class="lg:col-span-7 p-8 sm:p-10 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-forest-50 text-forest-800 border border-forest-700/20 text-xs font-bold">
+            ALL-INCLUSIVE 1-ON-1 MAKEOVER PROGRAM
+          </div>
+          <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-950">
+            Complete LinkedIn Authority &amp; Recruiter SEO Transformation
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Built for IT managers, senior engineers, sales leaders, founders, and consultants who want their LinkedIn profile to attract high-ticket roles and opportunities on autopilot.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-3.5 text-sm text-slate-700 pt-2">
+            <div class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span>45-Min 1-on-1 Brand Discovery Call</span></div>
+            <div class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span>4 Custom LinkedIn Cover Banners</span></div>
+            <div class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span>Studio Headshot Lighting &amp; Polish</span></div>
+            <div class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span>220-Char SEO Headline Rewrite</span></div>
+            <div class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span>Story-Driven "About" Narrative</span></div>
+            <div class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span>Full Experience &amp; KPI Overhaul</span></div>
+            <div class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span>Top 50 Recruiter Skills Mapping</span></div>
+            <div class="flex items-start gap-2"><span class="text-forest-700 font-bold">✓</span><span>Featured Section + 1-Mo Content Support</span></div>
+          </div>
+        </div>
+
+        <!-- Right Price Box -->
+        <div class="lg:col-span-5 bg-gradient-to-br from-navy-950 via-navy-900 to-forest-950 text-white p-8 sm:p-10 flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-ochre-400">One-Time Fee</span>
+            <div class="mt-3 flex items-baseline gap-2">
+              <span class="font-display font-extrabold text-4xl sm:text-5xl text-white">₹8,999</span>
+              <span class="text-sm font-bold text-ochre-400">+ 18% GST</span>
+            </div>
+            <p class="text-xs text-slate-400 mt-1">Total Payable: ₹10,619 (GST Invoice Provided)</p>
+
+            <div class="mt-6 p-4 rounded-xl bg-navy-950/80 border border-forest-800 space-y-2 text-xs text-slate-300">
+              <p>• <strong>Turnaround:</strong> 5 Working Days</p>
+              <p>• <strong>Revisions:</strong> Unlimited for 14 Days</p>
+              <p>• <strong>Support:</strong> Dedicated WhatsApp &amp; Call</p>
+            </div>
+          </div>
+
+          <div class="mt-8 space-y-3">
+            <button onclick="openBookingModal('Bespoke LinkedIn Profile Makeover', 8999)" class="w-full py-4 rounded-xl bg-ochre-500 hover:bg-ochre-400 text-navy-950 font-display font-extrabold text-base shadow-lg transition">
+              Book My Makeover. ₹8,999 + GST
+            </button>
+            <p class="text-[11px] text-center text-slate-400">100% bespoke human writing • No job or lead guarantees</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 py-12 text-sm border-t border-navy-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-forest-800 border border-ochre-500/50 text-ochre-400 font-display font-extrabold flex items-center justify-center text-sm">P</div>
+        <span class="font-display font-bold text-white text-lg">Prevoxa<span class="text-ochre-400">360</span></span>
+      </div>
+      <p class="text-xs text-slate-500">© 2026 Prevoxa360 LinkedIn Personal Branding &amp; Career Services · Gurugram, India · WhatsApp +91 92114 87714</p>
+    </div>
+  </footer>
+
+  <!-- Checkout / WhatsApp Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden bg-navy-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-ochre-500/40 relative">
+      <button onclick="closeBookingModal()" class="absolute top-4 right-4 text-slate-400 hover:text-navy-950 font-bold">✕</button>
+      <span class="text-xs font-bold uppercase tracking-wider text-forest-800">Prevoxa360 Order Summary</span>
+      <h3 id="modal-pkg-name" class="font-display font-extrabold text-xl text-navy-950 mt-1">Bespoke LinkedIn Profile Makeover</h3>
+      <div class="mt-2 p-3 rounded-xl bg-forest-50/70 border border-forest-700/20 text-xs space-y-1">
+        <div class="flex justify-between text-slate-600"><span>Base Fee:</span><span>₹8,999</span></div>
+        <div class="flex justify-between text-slate-600"><span>GST (18%):</span><span>₹1,620</span></div>
+        <div class="flex justify-between font-bold text-navy-950 text-sm border-t border-slate-200 pt-1"><span>Total Payable:</span><span class="text-forest-800">₹10,619</span></div>
+      </div>
+
+      <form onsubmit="submitBooking(event)" class="mt-4 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-navy-900 mb-1">Full Name</label>
+          <input id="b-name" required type="text" placeholder="Your full name" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-forest-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy-900 mb-1">Mobile Number</label>
+          <input id="b-mobile" required type="tel" placeholder="+91 98XXXXXXXX" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-forest-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-navy-900 mb-1">Current LinkedIn Profile URL</label>
+          <input id="b-url" required type="text" placeholder="linkedin.com/in/your-name" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm outline-none focus:ring-2 focus:ring-forest-700" />
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-ochre-500 hover:bg-ochre-400 text-navy-950 font-display font-extrabold text-sm shadow-md transition">
+          Submit &amp; Start on WhatsApp (₹8,999 + GST) →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function openBookingModal(pkg) {
+      document.getElementById('modal-pkg-name').textContent = pkg;
+      document.getElementById('booking-modal').classList.remove('hidden');
+    }
+
+    function closeBookingModal() {
+      document.getElementById('booking-modal').classList.add('hidden');
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const name = document.getElementById('b-name').value.trim();
+      const mobile = document.getElementById('b-mobile').value.trim();
+      const url = document.getElementById('b-url').value.trim();
+
+      const msg = encodeURIComponent(
+        `Hi Prevoxa360! I want to book the Bespoke LinkedIn Profile Makeover (₹8,999 + GST).\n\n` +
+        `Name: ${name}\n` +
+        `Mobile: ${mobile}\n` +
+        `LinkedIn URL: ${url}`
+      );
+      window.open(`https://wa.me/919211487714?text=${msg}`, '_blank');
+      closeBookingModal();
+    }
+  </script>
+</body>
+</html>
