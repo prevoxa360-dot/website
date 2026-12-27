@@ -182,3 +182,24 @@ setTimeout(init,700);
  btn.parentNode.insertBefore(sum,btn.nextSibling);
 });}
 if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);setTimeout(init,700);})();
+
+/* Brand always left; existing coupon enrol forms become Pay Now with summary below. */
+(function(){function init(){
+ var st=document.createElement('style');st.textContent='.p360-brand{order:-1!important;margin-right:auto!important}';document.head.appendChild(st);
+ var info=/linkedin-management/.test(location.pathname)?['360 Executive Authority','\u20B949,999']:/job-ready/.test(location.pathname)?['Career Accelerator','\u20B924,999']:/linkedin-profile-makeover/.test(location.pathname)?['LinkedIn Makeover','\u20B910,618.82']:/resume/.test(location.pathname)?['Starter Resume','\u20B91,178.82']:null;
+ if(!info)return;
+ document.querySelectorAll('form').forEach(function(f){
+  if(f.dataset.p360CouponForm||f.id==='p360Form')return;
+  var hasCoupon=false;f.querySelectorAll('input').forEach(function(i){if(/coupon/i.test((i.id||'')+' '+(i.name||'')+' '+(i.placeholder||'')))hasCoupon=true;});
+  if(!hasCoupon)return;f.dataset.p360CouponForm='1';
+  var btns=f.querySelectorAll('button');var btn=null;
+  btns.forEach(function(b){if(/whatsapp|enroll|enrol|book|order|get/i.test(b.textContent||''))btn=b;});
+  if(!btn)btn=f.querySelector('button[type=submit]');if(!btn)return;
+  if(!f.querySelector('.p360-form-err')){var err=document.createElement('div');err.className='p360-form-err';err.style.cssText='color:#fca5a5;min-height:20px;margin-top:8px;font-size:14px;';f.insertBefore(err,btn);}
+  btn.textContent='Pay Now';
+  var sum=document.createElement('div');sum.style.cssText='margin-top:16px;text-align:left;line-height:1.7;';
+  sum.innerHTML='<div style="font-weight:800;">Order Summary</div><div style="display:flex;justify-content:space-between;"><span>'+info[0]+'</span><strong>'+info[1]+'</strong></div><div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.18);margin-top:6px;padding-top:6px;"><span>Total payable</span><strong>'+info[1]+'</strong></div>';
+  btn.parentNode.insertBefore(sum,btn.nextSibling);
+ });
+}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);setTimeout(init,700);})();
