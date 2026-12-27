@@ -32,15 +32,15 @@
 
   var PRODUCTS = {
     profile_review: { name: 'LinkedIn Profile Review', baseAmount: 79, gstRate: 0 },
-    resume_makeover: { name: 'Resume Makeover', baseAmount: 1999, gstRate: 0 },
+    resume_makeover: { name: 'Resume Makeover', baseAmount: 1999, gstRate: 0 },    resume_starter: { name: 'Starter Resume', baseAmount: 999, gstRate: 0.18 },    resume_executive: { name: 'Executive Resume', baseAmount: 2499, gstRate: 0 },
     linkedin_makeover: { name: 'LinkedIn Makeover', baseAmount: 8999, gstRate: 0.18 },
-    job_ready: { name: 'Job-Ready Program', baseAmount: 24999, gstRate: 0 },
+    job_ready: { name: 'Career Accelerator', baseAmount: 24999, gstRate: 0 },
     linkedin_management: { name: '360 Executive Authority', baseAmount: 49999, gstRate: 0 }
   };
 
   var SERVICE_KEYS = {
     'profile-review': 'profile_review',
-    'resume-makeover': 'resume_makeover',
+    'resume-makeover': 'resume_makeover', 'resume-starter': 'resume_starter', 'resume-executive': 'resume_executive', 'career-accelerator': 'job_ready', 'executive-authority': 'linkedin_management', resume_starter: 'resume_starter', resume_executive: 'resume_executive',
     'linkedin-makeover': 'linkedin_makeover',
     'job-ready': 'job_ready',
     'linkedin-management': 'linkedin_management',
