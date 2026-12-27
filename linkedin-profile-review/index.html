@@ -444,3 +444,8 @@ document.addEventListener('submit',function(e){var f=e.target;if(f.id==='p360For
 })();</script>
 
 <style>#p360Logo{display:none!important}</style><script>setInterval(function(){var f=document.querySelector('#q-name');f=f&&f.closest('form');if(!f)return;var seen={},s=f.querySelectorAll('div,label');s.forEach(function(e){var t=(e.textContent||'').trim();if(t.indexOf('Order Summary')===0){if(seen.sum)e.remove();seen.sum=1}if(t==='Coupon Code'){if(seen.c)e.remove();seen.c=1}})},400);</script>
+
+<style>#gateClose{display:none!important}#p360ServicePopup{display:none!important}</style><script>(function(){sessionStorage.removeItem('p360GateClosed');function lead(){try{return JSON.parse(localStorage.getItem('prevoxaLead')||'null')}catch(e){return null}}function clean(){document.querySelectorAll('label,div,button,input').forEach(function(e){var t=(e.textContent||e.placeholder||'').trim();if(/^coupon/i.test(t)||/enter coupon/i.test(t)){var row=e.closest('.p360-coupon')||e;row.style.display='none'}});var c=document.getElementById('gateClose');if(c)c.remove();var g=document.getElementById('gatePopup');if(g&&sessionStorage.getItem('p360GateDone')!=='1')g.style.display='flex'}clean();setInterval(clean,300);
+window.p360OpenCheckout=function(){var l=lead();if(!l||!/^[6-9]\d{9}$/.test(l.contact||'')){sessionStorage.removeItem('p360GateDone');clean();return}var q=new URLSearchParams({service:'profile-review',name:l.name,contact:l.contact,designation:l.designation||'',email:''});window.__p360DirectPay(q)};
+document.addEventListener('click',function(e){var b=e.target.closest('button');if(b&&/^pay now/i.test((b.textContent||'').trim())&&!b.closest('#p360ServicePopup')){e.preventDefault();e.stopPropagation();window.p360OpenCheckout()}},true);
+})();</script>
