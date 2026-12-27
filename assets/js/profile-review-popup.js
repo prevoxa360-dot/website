@@ -77,7 +77,7 @@ function pageService(){var p=location.pathname;
  if(/job-ready/.test(p))return 'career-accelerator';
  if(/linkedin-management/.test(p))return 'executive-authority';return null;}
 function detect(el){var own=[el.getAttribute('data-service'),el.getAttribute('data-checkout'),el.getAttribute('data-review-service'),el.getAttribute('onclick'),el.getAttribute('href')].join(' ');
- var m=own.match(/service=([a-z-]+)/i);if(m&&SERVICES[m[1]])return m[1];
+ var m=own.match(/service=([a-z-]+)/i);if(m&&SERVICES[m[1]])return m[1];var ps=pageService();if(ps&&!/resume/.test(location.pathname))return ps;
  var k=fromText(own);if(k)return k;var node=el;
  for(var i=0;i<6&&node&&node!==document.body;i++){var txt=(node.textContent||'').replace(/\s+/g,' ');
   if(txt.length<1400){k=fromText(txt);if(k)return k;}node=node.parentElement;}
@@ -203,3 +203,5 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
  });
 }
 if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);setTimeout(init,700);})();
+
+(function(){function init(){if(!/linkedin-management/.test(location.pathname))return;var header=document.querySelector('header,nav');var brand=header&&header.querySelector('a[data-p360-logo],a.p360-brand');if(!header||!brand)return;header.style.cssText+=';display:flex;align-items:center;gap:16px;padding-left:24px;padding-right:24px;';header.prepend(brand);brand.style.cssText+=';margin-right:auto;flex-shrink:0;';}if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);setTimeout(init,800);})();
