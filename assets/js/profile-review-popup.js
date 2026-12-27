@@ -164,3 +164,21 @@ function init(){
 if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
 setTimeout(init,700);
 })();
+
+/* Review gate modal: add Email, Coupon Code with Apply, Pay Now and order summary below it. */
+(function(){function init(){document.querySelectorAll('form').forEach(function(f){
+ if(f.dataset.p360Gate||f.id==='p360Form')return;
+ var hasDesignation=false,hasEmail=false;
+ f.querySelectorAll('input').forEach(function(i){var s=((i.id||'')+' '+(i.name||'')+' '+(i.placeholder||'')).toLowerCase();if(/designation/.test(s))hasDesignation=true;if(/email/.test(s)||i.type==='email')hasEmail=true;});
+ if(!hasDesignation)return;f.dataset.p360Gate='1';
+ var btn=f.querySelector('button[type=submit],button');if(!btn)return;
+ var wrap=document.createElement('div');
+ wrap.innerHTML=(hasEmail?'':'<label style="display:block;font-weight:700;margin:14px 0 6px;">Email</label><input name="email" type="email" placeholder="Your email address" style="width:100%;box-sizing:border-box;padding:12px;border-radius:10px;">')+'<label style="display:block;font-weight:700;margin:14px 0 6px;">Coupon Code</label><div style="display:flex;gap:10px;"><input name="coupon" placeholder="Enter coupon code" style="flex:1;padding:12px;border-radius:10px;"><button type="button" class="p360-gate-apply" style="padding:0 18px;border-radius:10px;font-weight:800;cursor:pointer;">Apply</button></div><div class="p360-form-err" style="color:#fca5a5;min-height:20px;margin-top:8px;font-size:14px;"></div>';
+ f.insertBefore(wrap,btn);
+ wrap.querySelector('.p360-gate-apply').addEventListener('click',function(){var c=wrap.querySelector('[name=coupon]').value.trim();f.querySelector('.p360-form-err').textContent=c?'Coupon will be verified at checkout.':'Enter a coupon code first.';});
+ btn.textContent='Pay Now';
+ var sum=document.createElement('div');sum.style.cssText='margin-top:16px;text-align:left;line-height:1.7;';
+ sum.innerHTML='<div style="font-weight:800;">Order Summary</div><div style="display:flex;justify-content:space-between;"><span>LinkedIn Profile Review</span><strong>\u20B979</strong></div><div style="display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.18);margin-top:6px;padding-top:6px;"><span>Total payable</span><strong>\u20B979</strong></div>';
+ btn.parentNode.insertBefore(sum,btn.nextSibling);
+});}
+if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);setTimeout(init,700);})();
