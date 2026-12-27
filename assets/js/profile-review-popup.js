@@ -87,7 +87,7 @@ function isServiceCTA(el){if(!el||!el.getAttribute||el.closest('#p360ServicePopu
  if(el.closest('header,nav,footer')&&!/book|get|enrol|start|claim/.test(txt))return false;
  if(el.hasAttribute('data-service')||el.hasAttribute('data-checkout')||el.hasAttribute('data-review-service'))return true;
  if(/checkout\/?\?service=/.test(href))return true;
- if(/openModal|openOrderModal|openBooking|openEnroll|openCheckout|showModal|profile_review/i.test(oc))return true;
+ if(/openModal|openAuditModal|openOrderModal|openBooking|openEnroll|openCheckout|showModal|profile_review/i.test(oc))return true;
  if(/linkedin-profile-review/.test(href)&&!/linkedin-profile-review/.test(location.pathname))return true;
  if(/wa\.me|api\.whatsapp/.test(href)){try{if(fromText(decodeURIComponent(href)+' '+txt))return true;}catch(e){}}
  if(/^(book|get|start|enrol|enroll|apply|claim|order|join|secure|buy|pay|yes)\b/.test(txt)||/book now|get started|get my|start now|enrol now|apply now|order now|i want|secure my|claim my|get the|book my|book a|book your/.test(txt)){
@@ -142,10 +142,10 @@ function init(){
  if(!burger){burger=document.createElement('button');burger.type='button';burger.textContent='\u2630';created=true;}
  burger.classList.add('p360-burger');if(created)burger.classList.add('p360-burger-created');
  burger.setAttribute('aria-label','Open menu');burger.setAttribute('aria-expanded','false');
- header.appendChild(burger);
+ header.appendChild(burger);var sib=header.nextElementSibling;if(sib&&sib.querySelector&&sib.querySelector('details'))sib.classList.add('p360-old-mobile-bar');
  var st=document.createElement('style');
  st.textContent='@media(min-width:821px){.p360-burger-created{display:none!important}#p360MobileMenu{display:none!important}}'
- +'@media(max-width:820px){.p360-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}.p360-header a:not(.p360-brand),.p360-header button:not(.p360-burger),.p360-header nav,.p360-header ul{display:none!important}.p360-brand{display:inline-flex!important;align-items:center!important;gap:10px!important;margin-right:auto!important}.p360-brand img{width:42px!important;height:42px!important}.p360-brand span{font-size:1.15rem!important}.p360-burger{display:inline-flex!important;align-items:center;justify-content:center;width:46px;height:46px;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:10px;color:#fff;font-size:26px;line-height:1;cursor:pointer;flex-shrink:0}}'
+ +'@media(max-width:820px){.p360-old-mobile-bar{display:none!important}.p360-header>div{flex:1!important;min-width:0}.p360-header{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}.p360-header a:not(.p360-brand),.p360-header button:not(.p360-burger),.p360-header nav,.p360-header ul{display:none!important}.p360-brand{display:inline-flex!important;align-items:center!important;gap:10px!important;margin-right:auto!important}.p360-brand img{width:42px!important;height:42px!important}.p360-brand span{font-size:1.15rem!important}.p360-burger{display:inline-flex!important;align-items:center;justify-content:center;width:46px;height:46px;margin-left:auto;background:transparent;border:1px solid rgba(255,255,255,.35);border-radius:10px;color:#fff;font-size:26px;line-height:1;cursor:pointer;flex-shrink:0}}'
  +'#p360MobileMenu{position:fixed;top:76px;left:14px;right:14px;z-index:99998;display:none;background:#0b1f3a;color:#eaf1fb;border:1px solid #294a73;border-radius:16px;padding:10px;box-shadow:0 20px 50px rgba(0,0,0,.45);font-family:Arial,sans-serif}#p360MobileMenu.open{display:block}#p360MobileMenu a,#p360MobileMenu>button{display:flex;justify-content:space-between;align-items:center;width:100%;box-sizing:border-box;padding:14px 16px;color:#eaf1fb;text-decoration:none;font-size:17px;font-weight:700;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.1);cursor:pointer;text-align:left}#p360MobileMenu .p360-sub{display:none;padding-left:16px}#p360MobileMenu .p360-sub.open{display:block}#p360MobileMenu .p360-sub a{font-size:16px;font-weight:600;color:#cbd8ea}';
  document.head.appendChild(st);
  var menu=document.createElement('div');menu.id='p360MobileMenu';menu.setAttribute('aria-label','Mobile menu');
