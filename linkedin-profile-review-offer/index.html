@@ -305,7 +305,7 @@
         </div>
 
         <div class="field">
-          <label for="linkedin">Your LinkedIn profile link</label>
+          <!-- LinkedIn link field removed -->
           <input id="linkedin" name="linkedin" type="url" inputmode="url" placeholder="linkedin.com/in/your-profile" />
           <p class="error" id="err-linkedin">Paste your LinkedIn profile link, like linkedin.com/in/your-profile.</p>
         </div>
@@ -433,12 +433,12 @@ clearErr=function(id){var e=el('err-'+id);var f=el(id);if(e){e.textContent='';e.
 var mob=el('mobile');if(mob){mob.addEventListener('input',function(){mob.value=mob.value.replace(/\D/g,'').slice(0,10);clearErr('mobile');});}
 form.addEventListener('submit',function(ev){ev.preventDefault();ev.stopImmediatePropagation();ev.stopPropagation();
 var mobile=(el('mobile').value||'').replace(/\D/g,'');if(mobile.length===12&&mobile.indexOf('91')===0)mobile=mobile.slice(2);
-var name=(el('name').value||'').trim();var email=(el('email').value||'').trim();var linkedin=(el('linkedin').value||'').trim();
+var name=(el('name').value||'').trim();var email=(el('email').value||'').trim();var linkedin='';
 ['mobile','name','email','linkedin'].forEach(clearErr);var ok=true;
 if(fakeMobile(mobile)){showErr('mobile','Please enter a valid 10 digit WhatsApp number starting with 6, 7, 8 or 9. Repeated or sequential numbers are not accepted.');ok=false;}
 if(name.length<2){showErr('name','Please enter your full name.');ok=false;}
 if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr('email','Please enter a valid email address.');ok=false;}
-if(linkedin.toLowerCase().indexOf('linkedin.com/in/')<0){showErr('linkedin','Please enter your LinkedIn profile link, for example linkedin.com/in/your-profile.');ok=false;}
+;
 if(!ok){var fb=form.querySelector('.invalid');if(fb)fb.focus();return;}
 if(linkedin.indexOf('http')!==0)linkedin='https://'+linkedin.replace(/^\/+/, '');
 var btn=form.querySelector('button[type="submit"],button');var oldBtn=btn?btn.innerHTML:'';if(btn){btn.disabled=true;btn.innerHTML='Saving your details...';}
@@ -460,8 +460,8 @@ fetch(LEAD,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;cha
 <style>.preview-note{display:none!important}</style>
 <scriptsrc="offer.js?v=1"></script>
 <script
-src="offer.js?v=6"></script>
+src="offer.js?v=7"></script>
 <style>.preview-note{display:none!important}</style>
 <script
-src="offer.js?v=6"></script>
+src="offer.js?v=7"></script>
 </style>
