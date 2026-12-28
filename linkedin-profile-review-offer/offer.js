@@ -1,5 +1,5 @@
 (function(){
-var LEAD='https://script.google.com/macros/s/AKfycbxClpZM_ITJs_5eSPaulYTcr_U_qa_4hDno5vWWnJ-E3juDm3LZysKtw_pfN7LHe20e/exec';
+var LEAD='https://script.google.com/macros/s/AKfycbxC1pZM_ITJs_5eSPaulYTcr_U_qa_4hDno5vWWnJ-E3juDm3LZysKtw_pfN7LHe2Oe/exec';
 var PAY='https://script.google.com/macros/s/AKfycbzsC1xhC5lMAhKcTNyvD0AHe1l-CbRQMLtZogQrFJcvXBD1_5LYbS2WqtNfsCJTXKYG/exec';
 var pn=document.querySelector('.preview-note');if(pn){pn.style.display='none';}var rf=document.getElementById('review-form');if(rf){rf.setAttribute('novalidate','novalidate');}
 function el(id){return document.getElementById(id);}
