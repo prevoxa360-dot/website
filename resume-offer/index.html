@@ -250,3 +250,26 @@ if(!d){d=document.createElement('input');d.type='hidden';d.name='designation';fo
 d.value=tpl.value;
 },true);})();
 </script>
+
+<script>
+/* The site-wide CTA handler would open an empty popup for this button
+   instead of submitting the form. Intercept valid clicks at window capture
+   and dispatch the form submit so the lead handler saves name/mobile/
+   email/template to Website Leads first, then opens Razorpay ₹999. */
+(function(){var done=false;
+window.addEventListener('click',function(e){
+var t=e.target&&e.target.closest?e.target.closest('#lead-form button'):null;if(!t)return;
+var name=document.getElementById('f-name').value.trim();
+var mob=document.getElementById('f-mobile').value.replace(/\D/g,'');
+var email=document.getElementById('f-email').value.trim();
+if(name.length<3||!/^[6-9]\d{9}$/.test(mob)||!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return; /* guard scripts show the error */
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+if(done)return;done=true;setTimeout(function(){done=false;},10000);
+var form=document.getElementById('lead-form');
+var tpl=document.getElementById('f-template');
+var d=form.querySelector('input[name="designation"]');
+if(!d){d=document.createElement('input');d.type='hidden';d.name='designation';form.appendChild(d);}
+d.value=tpl.value;
+form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
+},true);})();
+</script>
