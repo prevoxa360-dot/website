@@ -11,14 +11,14 @@ function loadRazorpay(){return new Promise(function(resolve,reject){if(window.Ra
 function postPay(data){return fetch(PAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)}).then(function(r){return r.text();}).then(function(t){try{return JSON.parse(t);}catch(e){throw new Error('Unexpected payment response');}});}
 document.addEventListener('submit',function(ev){var form=ev.target;if(!form||form.id!=='review-form'){return;}ev.preventDefault();ev.stopPropagation();ev.stopImmediatePropagation();
 var mobile=(el('mobile').value||'').replace(/[^0-9]/g,'');if(mobile.length===12&&mobile.indexOf('91')===0){mobile=mobile.slice(2);}
-var name=(el('name').value||'').trim();var email=(el('email').value||'').trim();var linkedin=(el('linkedin').value||'').trim();
+var name=(el('name').value||'').trim();var email=(el('email').value||'').trim();var linkedin='';
 clearErr('mobile');clearErr('name');clearErr('email');clearErr('linkedin');var ok=true;
 if(fakeMobile(mobile)){showErr('mobile','Please enter a valid 10 digit WhatsApp number starting with 6, 7, 8 or 9. Repeated or sequential numbers are not accepted.');ok=false;}
 if(name.length<2){showErr('name','Please enter your full name.');ok=false;}
 if(email.indexOf('@')<1||email.indexOf('.')<0){showErr('email','Please enter a valid email address.');ok=false;}
-if(linkedin.toLowerCase().indexOf('linkedin.com/in/')<0){showErr('linkedin','Please enter your LinkedIn profile link, for example linkedin.com/in/your-profile.');ok=false;}
+;
 if(!ok){return;}
-if(linkedin.indexOf('http')!==0){linkedin='https://'+linkedin;}
+;
 var btn=form.querySelector('button');var oldBtn=btn?btn.innerHTML:'';if(btn){btn.disabled=true;btn.innerHTML='Saving your details...';}
 function resetBtn(){if(btn){btn.disabled=false;btn.innerHTML=oldBtn;}}
 var now=new Date().toISOString();
