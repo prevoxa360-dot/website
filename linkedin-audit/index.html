@@ -536,7 +536,7 @@
     }
 
     // Step 1: Handle URL Submission
-    function handleUrlSubmit(e) {
+    function goAuditStep2() { var name=document.getElementById('heroName').value.trim(); var whatsapp=document.getElementById('heroWhatsapp').value.replace(/[^0-9]/g,''); var email=document.getElementById('heroEmail').value.trim(); if(!name){alert('Please enter your full name.');return;} if(!/^[6-9][0-9]{9}$/.test(whatsapp)){alert('Please enter a valid 10-digit WhatsApp number starting with 6, 7, 8 or 9.');return;} if(!(email.includes('@')&&email.includes('.'))){alert('Please enter a valid email address.');return;} document.getElementById('heroWhatsapp').value=whatsapp; document.getElementById('auditStep1').style.display='none'; document.getElementById('auditStep2').style.display='flex'; document.getElementById('linkedinUrlInput').focus(); } function goAuditStep1() { document.getElementById('auditStep2').style.display='none'; document.getElementById('auditStep1').style.display='flex'; } function handleUrlSubmit(e) {
       e.preventDefault();
       let rawUrl = document.getElementById('linkedinUrlInput').value.trim();
 
