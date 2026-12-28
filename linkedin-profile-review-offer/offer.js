@@ -1,6 +1,6 @@
 (function(){
 var LEAD='https://script.google.com/macros/s/AKfycbxC1pZM_ITJs_5eSPaulYTcr_U_qa_4hDno5vWWnJ-E3juDm3LZysKtw_pfN7LHe2Oe/exec';
-var PAY='https://script.google.com/macros/s/AKfycbzsC1xhC5lMAHkCTNyyD0AHeHl-CbROMLtZogQ0FJcvXBD1_5LYbS2WqtNfsCJTKXYG/exec';
+var PAY='https://script.google.com/macros/s/AKfycbzsC1xhC5lMAhKcTNyvD0AHe1l-CbRQMLtZogQrFJcvXBD1_5LYbS2WqtNfsCJTXKYG/exec';
 var pn=document.querySelector('.preview-note');if(pn){pn.style.display='none';}var rf=document.getElementById('review-form');if(rf){rf.setAttribute('novalidate','novalidate');}
 var s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';document.head.appendChild(s);
 function el(id){return document.getElementById(id);}
