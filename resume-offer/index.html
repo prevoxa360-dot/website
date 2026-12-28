@@ -340,3 +340,12 @@ if(typeof u==='string'&&u.indexOf('AKfycbwYjFRXPYZ64')>-1&&o&&o.body){var p=JSON
 if(typeof u==='string'&&u.indexOf('AKfycbwYjFRXPYZ64')>-1&&o&&o.body){var p=JSON.parse(o.body);p.action='profile_review_lead';p.service='LinkedIn Profile Review';p.serviceKey='profile-review';p.number=p.contact||p.mobile;p.source='https://www.prevoxa360.com/linkedin-profile-review/';p.designation='Starter Resume 999 - '+(p.designation||'Template: Not selected');var body=JSON.stringify(p);if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([body],{type:'text/plain;charset=utf-8'}))){return Promise.resolve(new Response('{}',{status:200}));}o=Object.assign({},o,{body:body});}
 }catch(e){}return of(u,o);};})();
 </script>
+
+<script>
+/* Correct Website Leads deployment (Prevoxa360 Lead Capture). Earlier
+   endpoint belonged to another project and never wrote to this sheet. */
+(function(){var of=window.fetch;var URL='https://script.google.com/macros/s/AKfycbxC1pZM_ITJs_5eSPaulYTcr_U_qa_4hDno5vWWnJ-E3juDm3LZysKtw_pfN7LHe2Oe/exec';
+window.fetch=function(u,o){try{
+if(typeof u==='string'&&u.indexOf('AKfycbwYjFRXPYZ64')>-1&&o&&o.body){var p=JSON.parse(o.body);var tpl=String(p.designation||'Template: Not selected');var body=JSON.stringify({action:'resume_lead',service:'resume-starter',name:p.name||'',mobile:p.mobile||p.contact||p.number||'',email:p.email||'',designation:(tpl.indexOf('Starter Resume')===0?tpl:'Starter Resume 999 - '+tpl),source:'resume-offer',page:'https://www.prevoxa360.com/resume-offer/'});if(navigator.sendBeacon&&navigator.sendBeacon(URL,new Blob([body],{type:'text/plain;charset=utf-8'}))){return Promise.resolve(new Response('{}',{status:200}));}return of(URL,Object.assign({},o,{body:body}));}
+}catch(e){}return of(u,o);};})();
+</script>
