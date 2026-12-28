@@ -273,3 +273,36 @@ d.value=tpl.value;
 form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));
 },true);})();
 </script>
+
+<script>
+/* Final routing: save to Website Leads first (name/mobile/email/template),
+   then open Razorpay ₹999 via the site gateway. Form id is renamed so
+   earlier generic handlers do not double-handle this button. */
+(function(){var form=document.getElementById('lead-form');if(!form)return;form.id='resume-offer-form';
+var LEAD='https://script.google.com/macros/s/AKfycbwYjFRXPYZ64jfLBR2D-pDuJYYMSC0d_YhKHvBSy13KC7Y102xoP9Go4_ib3ZXBU511/exec';
+var busy=false;
+function clean(v){var d=(v||'').replace(/\D/g,'');if(d.length===12&&d.indexOf('91')===0)d=d.slice(2);if(d.length===11&&d.charAt(0)==='0')d=d.slice(1);return d;}
+function fake(d){if(!/^[6-9]\d{9}$/.test(d))return true;if(/^(\d)\1{9}$/.test(d))return true;if(/^(\d{2})\1{4}$/.test(d)||/^(\d{3})\1{2}\d$/.test(d))return true;var s='01234567890123456789',r='98765432109876543210';if(s.indexOf(d)>-1||r.indexOf(d)>-1)return true;var u={};for(var i=0;i<d.length;i++)u[d[i]]=1;return Object.keys(u).length<=2;}
+window.addEventListener('click',function(e){
+var t=e.target&&e.target.closest?e.target.closest('#resume-offer-form button'):null;if(!t)return;
+e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+var name=document.getElementById('f-name').value.trim();
+var mobEl=document.getElementById('f-mobile');var mob=clean(mobEl.value);mobEl.value=mob;
+var email=document.getElementById('f-email').value.trim();
+var tpl=document.getElementById('f-template').value;
+var err=document.getElementById('form-err');var bad='';
+if(name.length<3)bad='Please enter your full name.';
+else if(fake(mob))bad='Please enter a valid 10-digit mobile number (fake or repeated numbers are not accepted).';
+else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))bad='Please enter a valid email address.';
+if(bad){err.textContent=bad;err.style.display='block';err.scrollIntoView({block:'center'});return;}
+if(busy)return;busy=true;err.style.display='none';t.disabled=true;t.textContent='Saving your details…';
+var payload={service:'resume-starter',name:name,contact:mob,mobile:mob,email:email,designation:tpl,coupon:'',source:'resume-offer',page:location.href,submittedAt:new Date().toISOString()};
+try{fetch(LEAD,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).catch(function(){});}catch(ex){}
+setTimeout(function(){
+var q=new URLSearchParams({service:'resume-starter',name:name,mobile:mob,contact:mob,email:email,designation:tpl});
+if(window.__p360DirectPay){window.__p360DirectPay(q);}
+else if(window.Prevoxa360OpenCheckout){window.Prevoxa360OpenCheckout('resume-starter');}
+t.disabled=false;t.textContent='Pay ₹999 & Start →';busy=false;
+},800);
+},true);})();
+</script>
