@@ -315,3 +315,10 @@ if(typeof u==='string'&&u.indexOf('script.google.com/macros')>-1&&o&&o.body){var
 if(p&&p.service==='resume-starter'){p.service='linkedin-profile-review';p.source='linkedin-profile-review';p.designation='Starter Resume ₹999 | '+(p.designation||'Template: Not selected');o=Object.assign({},o,{body:JSON.stringify(p)});}}
 }catch(e){}return of(u,o);};})();
 </script>
+
+<script>
+(function(){var of=window.fetch;window.fetch=function(u,o){try{
+if(typeof u==='string'&&u.indexOf('script.google.com/macros')>-1&&o&&o.body){var p=JSON.parse(o.body);
+if(p&&(p.service==='resume-starter'||p.service==='linkedin-profile-review')){p.action='profile_review_lead';p.service='LinkedIn Profile Review';p.serviceKey='profile-review';p.number=p.contact||p.mobile;p.source=location.href;if(String(p.designation||'').indexOf('Starter Resume')!==0)p.designation='Starter Resume ₹999 | '+(p.designation||'Template: Not selected');o=Object.assign({},o,{body:JSON.stringify(p)});}}
+}catch(e){}return of(u,o);};})();
+</script>
