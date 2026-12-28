@@ -960,7 +960,7 @@ if(t==='02 / 15 PTS')el.textContent='02 / 10 PTS';
 if(t==='03 / 20 PTS')el.textContent='03 / 15 PTS';
 if(t==='04 / 20 PTS')el.textContent='04 / 15 PTS';
 if(t==='05 / 20 PTS')el.textContent='05 / 25 PTS';
-if(t==='06 / 10 PTS'){var card=el.parentElement;if(card){var h=card.querySelector('h3');var p=card.querySelector('p');if(h)h.textContent='Skills';if(p)p.textContent='Relevance & keywords';var clone=card.cloneNode(true);clone.querySelector('div').textContent='07 / 15 PTS';clone.querySelector('h3').textContent='Visibility';clone.querySelector('p').textContent='Activity & reach';card.parentElement.appendChild(clone);card.parentElement.className=card.parentElement.className.replace('lg:grid-cols-6','lg:grid-cols-7');}}
+if(t==='06 / 10 PTS'){var card=el.parentElement;if(card){if(card.children[1])card.children[1].textContent='Skills';if(card.children[2])card.children[2].textContent='Relevance & keywords';var clone=card.cloneNode(true);clone.querySelector('div').textContent='07 / 15 PTS';if(clone.children[1])clone.children[1].textContent='Visibility';if(clone.children[2])clone.children[2].textContent='Activity & reach';card.parentElement.appendChild(clone);card.parentElement.className=card.parentElement.className.replace('lg:grid-cols-6','lg:grid-cols-7');}}
 });
 document.querySelectorAll('h3').forEach(function(h){if(h.textContent.indexOf('Visual Identity (30%)')>-1)h.textContent='Visual Identity (20%)';if(h.textContent.indexOf('Profile Copy')>-1)h.textContent=h.textContent.replace('70%','80%');});
 });
@@ -968,7 +968,7 @@ document.querySelectorAll('h3').forEach(function(h){if(h.textContent.indexOf('Vi
 </script>
 
 
-</html>
+
 
 <script>
 /* Sample-only demo (?demo=1): renders hardcoded sample data, no backend call, no free audit. */
@@ -976,3 +976,4 @@ if(location.search.indexOf('demo=1')>-1){document.addEventListener('DOMContentLo
 </script>
 </body>
 
+</html>
