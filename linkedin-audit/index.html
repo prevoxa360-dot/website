@@ -609,7 +609,7 @@
           body: JSON.stringify({
             action: 'auditProfile',
             linkedinUrl: appState.linkedinUrl,
-            name: appState.lead.name,
+            name: appState.lead.name, first_name: (appState.lead.name || '').trim().split(' ')[0], First_Name: (appState.lead.name || '').trim().split(' ')[0], claim_url: 'https://www.prevoxa360.com/linkedin-audit/', audit_url: 'https://www.prevoxa360.com/linkedin-audit/',
             whatsapp: appState.lead.whatsapp,
             email: appState.lead.email
           })
