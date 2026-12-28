@@ -180,7 +180,7 @@
           </div>
           <div class="glass-card p-3.5 rounded-xl border border-white/5">
             <div class="text-gold-400 font-bold text-xs mb-1">06 / 10 PTS</div>
-            <div class="font-semibold text-sm text-white">Social Proof</div>
+            <div class="font-semibold text-sm text-white">Visibility</div>
             <div class="text-xs text-slate-400 mt-0.5">Featured & skills</div>
           </div>
         </div>
@@ -444,7 +444,7 @@
           </div>
 
           <div id="copySectionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <!-- Populated dynamically for Headline, About, Experience, Social Proof -->
+            <!-- Populated dynamically for Headline, About, Experience, Visibility -->
           </div>
         </div>
 
@@ -819,7 +819,7 @@
         { title: 'Headline & Search Keywords', data: s.headline, fix: '220-Char Recruiter SEO Formula' },
         { title: 'About / Executive Summary', data: s.about, fix: 'Hook + Authority Story + CTA' },
         { title: 'Experience & Impact Metrics', data: s.experience, fix: 'Action-Verb + Quantified ROI Bullets' },
-        { title: 'Featured, Skills & Social Proof', data: s.social_proof, fix: 'Top-3 Skill Pinning & Featured Assets' }
+        { title: 'Featured, Skills & Visibility', data: s.social_proof, fix: 'Top-3 Skill Pinning & Featured Assets' }
       ];
 
       document.getElementById('copySectionsGrid').innerHTML = copyItems.map(item => {
@@ -884,5 +884,56 @@
     }
 
   </script>
-<script src="/assets/js/profile-review-popup.js?v=20261227direct9" defer></script></body>
+<script src="/assets/js/profile-review-popup.js?v=20261227direct9" defer></script>
+
+
+<script>
+/* Audit v2 report: 7 sections, finding, lacking, feedback, role feedback, thumbnails. */
+(function(){
+var CFG=[['photo','Profile Photo',10],['banner','Cover Banner',10],['headline','Headline',15],['about','About Section',15],['experience','Experience',25],['skills','Skills',10],['visibility','Visibility',15]];
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function sec(d,k,max){var s=(d.sections&&d.sections[k])||{};return {score:Math.max(0,Math.min(max,Math.round(Number(s.score)||0))),max:max,status:s.status||'Needs Work',finding:s.finding||'',lacking:s.lacking||'',feedback:s.feedback||s.fix||'',roles:Array.isArray(s.roles)?s.roles:[]};}
+window.enforceUnder80Cap=function(data){var t=0;CFG.forEach(function(c){t+=sec(data,c[0],c[2]).score;});data.total_score=Math.min(79,t);return data;};
+window.renderScorecard=function(data){
+ data=enforceUnder80Cap(data||{});
+ var prof=data.profile||{};
+ var name=prof.name||(window.appState&&appState.lead&&appState.lead.name)||'Your Profile';
+ document.getElementById('reportProfileName').textContent=name;
+ document.getElementById('verdictHeadline').textContent=data.verdict_headline||'Your LinkedIn profile audit is ready.';
+ var score=data.total_score;
+ document.getElementById('finalScoreNumber').textContent=score;
+ var ring=document.getElementById('scoreRing');
+ if(ring){var circ=2*Math.PI*70;ring.style.strokeDasharray=circ;ring.style.strokeDashoffset=circ-(score/100)*circ;}
+ var badge=document.getElementById('scoreTierBadge');
+ badge.textContent=score>=70?'Strong, close to recruiter-ready':score>=55?'Good base, clear gaps to fix':score>=40?'Needs Work, recruiters will skip key sections':'Weak, urgent profile fixes needed';
+ var sorted=CFG.map(function(c){return {title:c[1],s:sec(data,c[0],c[2])};}).sort(function(a,b){return (a.s.score/a.s.max)-(b.s.score/b.s.max);});
+ document.getElementById('urgentFixesList').innerHTML=sorted.slice(0,3).map(function(x){return '<li class="flex gap-2"><span class="text-gold-400 font-bold">-</span><span><strong class="text-white">'+esc(x.title)+' ('+x.s.score+'/'+x.s.max+'):</strong> '+esc(x.s.lacking||x.s.feedback)+'</span></li>';}).join('');
+ var photoS=sec(data,'photo',10),bannerS=sec(data,'banner',10);
+ var pp=document.getElementById('photoPreviewContainer');
+ if(pp){pp.innerHTML=(prof.banner_url?'<img src="'+esc(prof.banner_url)+'" alt="LinkedIn cover banner" class="w-full h-32 object-cover rounded-xl border border-white/10 mb-3" onerror="this.remove()">':'')+(prof.photo_url?'<img src="'+esc(prof.photo_url)+'" alt="LinkedIn profile photo" class="w-24 h-24 object-cover rounded-full border-2 border-gold-400 mb-3" onerror="this.remove()">':'')+'<p class="text-sm text-slate-300">'+esc([prof.headline,prof.current_company,prof.location].filter(Boolean).join(' | '))+'</p>'+((prof.followers!==''&&prof.followers!=null)||(prof.connections!==''&&prof.connections!=null)?'<p class="text-xs text-slate-400 mt-1">Followers: '+esc(prof.followers===''?'not visible':prof.followers)+' | Connections: '+esc(prof.connections===''?'not visible':prof.connections)+'</p>':'');}
+ var ps=document.getElementById('photoScoreDisplay');if(ps)ps.textContent=photoS.score+'/'+photoS.max;
+ var pf=document.getElementById('photoFeedbackText');if(pf)pf.textContent=photoS.feedback;
+ var bs=document.getElementById('bannerScoreDisplay');if(bs)bs.textContent=bannerS.score+'/'+bannerS.max;
+ var bf=document.getElementById('bannerFeedbackText');if(bf)bf.textContent=bannerS.feedback;
+ var grid=document.getElementById('copySectionsGrid');
+ grid.innerHTML=CFG.map(function(c){
+  var s=sec(data,c[0],c[2]);var pct=Math.round(s.score/s.max*100);
+  var bar=pct>=75?'bg-forest-500':pct>=50?'bg-gold-500':'bg-red-500';
+  var thumb='';
+  if(c[0]==='photo'&&prof.photo_url)thumb='<img src="'+esc(prof.photo_url)+'" alt="Profile photo thumbnail" class="w-20 h-20 object-cover rounded-full border border-white/20 mb-3" onerror="this.remove()">';
+  if(c[0]==='banner'&&prof.banner_url)thumb='<img src="'+esc(prof.banner_url)+'" alt="Cover banner thumbnail" class="w-full h-28 object-cover rounded-xl border border-white/10 mb-3" onerror="this.remove()">';
+  var roles='';
+  if(c[0]==='experience'&&s.roles.length){roles='<div class="mt-4 space-y-3">'+s.roles.slice(0,3).map(function(r){return '<div class="bg-navy-900/60 border border-white/10 rounded-xl p-4"><p class="font-semibold text-white text-sm">'+esc(r.title||'Role')+(r.company?' at '+esc(r.company):'')+'</p>'+(r.score_note?'<p class="text-xs text-gold-400 mt-1">'+esc(r.score_note)+'</p>':'')+(r.lacking?'<p class="text-sm text-slate-300 mt-2"><strong class="text-white">What is lacking:</strong> '+esc(r.lacking)+'</p>':'')+(r.feedback?'<p class="text-sm text-slate-300 mt-1"><strong class="text-white">Direction to fix:</strong> '+esc(r.feedback)+'</p>':'')+'</div>';}).join('')+'</div>';}
+  return '<div class="glass-card rounded-2xl p-5 sm:p-6 border border-white/10">'+thumb+'<div class="flex items-start justify-between gap-3 mb-3"><div><h4 class="font-display font-bold text-lg text-white">'+esc(c[1])+'</h4><span class="inline-block mt-1 text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400">'+esc(s.status)+'</span></div><div class="text-right shrink-0"><span class="font-display font-extrabold text-2xl text-white">'+s.score+'</span><span class="text-xs text-slate-400">/'+s.max+'</span></div></div><div class="w-full h-2 bg-navy-900 rounded-full overflow-hidden mb-4"><div class="h-full '+bar+' rounded-full" style="width:'+pct+'%"></div></div>'+(s.finding?'<p class="text-sm text-slate-300 leading-relaxed mb-2"><strong class="text-white">Current finding:</strong> '+esc(s.finding)+'</p>':'')+(s.lacking?'<p class="text-sm text-slate-300 leading-relaxed mb-2"><strong class="text-white">What is lacking:</strong> '+esc(s.lacking)+'</p>':'')+(s.feedback?'<p class="text-sm text-slate-300 leading-relaxed"><strong class="text-white">Direction to fix:</strong> '+esc(s.feedback)+'</p>':'')+roles+'</div>';
+ }).join('');
+ var cov=data.data_coverage||{};
+ if(cov.missing&&cov.missing.length){grid.innerHTML+='<div class="glass-card rounded-2xl p-5 border border-white/10 text-sm text-slate-400">Data note: these fields were not visible in the scraped public profile data, so they were scored conservatively and not guessed: '+esc(cov.missing.join(', '))+'.</div>';}
+ var cta=document.getElementById('ctaCurrentScore');if(cta)cta.textContent=score;
+ var wa='https://wa.me/'+((window.appState&&appState.salesWhatsapp)||'')+'?text='+encodeURIComponent('Hi Prevoxa360! I just ran my LinkedIn Profile Audit.\nName: '+name+'\nScore: '+score+'/100\nProfile: '+((window.appState&&appState.linkedinUrl)||'')+'\nI would like to discuss the Complete LinkedIn Makeover.');
+ var w1=document.getElementById('whatsappShareBtn');if(w1)w1.href=wa;
+ var w2=document.getElementById('modalWhatsappCheckout');if(w2)w2.href=wa;
+};
+})();
+</script>
+</body>
 </html>
