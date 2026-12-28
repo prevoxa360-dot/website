@@ -823,7 +823,7 @@ window.renderScorecard=function(data){
  var ring=document.getElementById('scoreRing');
  if(ring){var circ=2*Math.PI*70;ring.style.strokeDasharray=circ;ring.style.strokeDashoffset=circ-(score/100)*circ;}
  var badge=document.getElementById('scoreTierBadge');
- badge.textContent=score>=70?'Strong, close to recruiter-ready':score>=55?'Good base, clear gaps to fix':score>=40?'Needs Work, recruiters will skip key sections':'Weak, urgent profile fixes needed';
+ var band=score>=80?'Good':(score>=65?'Average':'Poor');badge.textContent=band+' — '+(score>=80?'Strong profile':score>=65?'Average profile, expert fixes needed':'Poor profile, urgent expert fixes needed');badge.className='inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold '+(score>=80?'bg-green-500/20 text-green-300 border border-green-500/30':score>=65?'bg-yellow-500/20 text-yellow-300 border border-yellow-500/30':'bg-red-500/20 text-red-300 border border-red-500/30');var ringEl=document.getElementById('scoreRing');if(ringEl)ringEl.style.stroke=score>=80?'#22c55e':score>=65?'#eab308':'#ef4444';
  var sorted=CFG.map(function(c){return {title:c[1],s:sec(data,c[0],c[2])};}).sort(function(a,b){return (a.s.score/a.s.max)-(b.s.score/b.s.max);});
  document.getElementById('urgentFixesList').innerHTML=sorted.slice(0,3).map(function(x){return '<li class="flex gap-2"><span class="text-gold-400 font-bold">-</span><span><strong class="text-white">'+esc(x.title)+' ('+x.s.score+'/'+x.s.max+'):</strong> '+esc(x.s.lacking||x.s.feedback)+'</span></li>';}).join('');
  var photoS=sec(data,'photo',10),bannerS=sec(data,'banner',10);
