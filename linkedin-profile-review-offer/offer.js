@@ -1,7 +1,7 @@
 (function(){
 var LEAD='https://script.google.com/macros/s/AKfycbxC1pZM_ITJs_5eSPaulYTcr_U_qa_4hDno5vWWnJ-E3juDm3LZysKtw_pfN7LHe2Oe/exec';
 var PAY='https://script.google.com/macros/s/AKfycbzsC1xhC5lMAHkCTNyyD0AHeHl-CbROMLtZogQ0FJcvXBD1_5LYbS2WqtNfsCJTKXYG/exec';
-var pn=document.querySelector('.preview-note');if(pn){pn.style.display='none';}
+var pn=document.querySelector('.preview-note');if(pn){pn.style.display='none';}var rf=document.getElementById('review-form');if(rf){rf.setAttribute('novalidate','novalidate');}
 var s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';document.head.appendChild(s);
 function el(id){return document.getElementById(id);}
 function showErr(id,msg){var e=el('err-'+id);var f=el(id);if(e){e.textContent=msg;e.classList.add('show');e.style.display='block';}if(f){f.classList.add('invalid');}}
@@ -23,7 +23,7 @@ function resetBtn(){if(btn){btn.disabled=false;btn.innerHTML=oldBtn;}}
 var now=new Date().toISOString();
 var payload={name:name,mobile:mobile,contact:mobile,phone:mobile,whatsapp:mobile,email:email,linkedin:linkedin,linkedinUrl:linkedin,linkedin_url:linkedin,url:linkedin,designation:linkedin,source:'linkedin-profile-review-offer',page:location.href,pageUrl:location.href,page_url:location.href,timestamp:now,time:now,service:'LinkedIn Profile Review',amount:79};
 function openPay(){
-fetch(PAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'createPaymentOrder',service:'profile-review',productId:'profile_review',customer:{name:name,email:email,contact:mobile},name:name,mobile:mobile,email:email,linkedin:linkedin,source:'linkedin-profile-review-offer',page:location.href})}).then(function(r){return r.json();}).then(function(d){
+fetch(PAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'createPaymentOrder',service:'profile-review',productId:'profile_review',customer:{name:name,email:'',contact:mobile}})}).then(function(r){return r.json();}).then(function(d){
 if(!d||d.status!=='ok'||!d.orderId||!d.keyId){resetBtn();alert('Payment could not be started. Your details are saved. Please try again.');return;}
 if(typeof Razorpay==='undefined'){resetBtn();alert('Payment could not load. Please try again.');return;}
 var opts={key:d.keyId,amount:d.amountPaise||7900,currency:d.currency||'INR',name:'Prevoxa360',description:'LinkedIn Profile Review',order_id:d.orderId,prefill:{name:name,email:email,contact:mobile},notes:{source:'linkedin-profile-review-offer',linkedin:linkedin},theme:{color:'#5b3df5'},modal:{ondismiss:function(){resetBtn();}},handler:function(resp){
