@@ -966,6 +966,13 @@ document.querySelectorAll('h3').forEach(function(h){if(h.textContent.indexOf('Vi
 });
 })();
 </script>
-</body>
+
 
 </html>
+
+<script>
+/* Sample-only demo (?demo=1): renders hardcoded sample data, no backend call, no free audit. */
+if(location.search.indexOf('demo=1')>-1){document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){try{showStage(4);}catch(e){}renderScorecard({verdict_headline:'Sample report only. This shows the new 7-section layout.',profile:{name:'Sample Profile',headline:'Sample headline',current_company:'Sample Company',location:'India',followers:839,connections:500,photo_url:'',banner_url:''},data_coverage:{missing:['about','experience','skills']},sections:{photo:{score:9,max:10,status:'Strong',finding:'Sample finding for the profile photo.',lacking:'Sample lacking point.',feedback:'Sample direction to fix.'},banner:{score:10,max:10,status:'Strong',finding:'Sample finding for the cover banner.',lacking:'Sample lacking point.',feedback:'Sample direction to fix.'},headline:{score:13,max:15,status:'Strong',finding:'Sample finding quoting the headline.',lacking:'Sample lacking point.',feedback:'Sample direction to fix.'},about:{score:2,max:15,status:'Weak',finding:'About data is not visible in the scraped public profile data.',lacking:'No visible About story or proof.',feedback:'Add a clear About section with proof and a call to action.'},experience:{score:8,max:25,status:'Weak',finding:'Experience details are not visible in the scraped data.',lacking:'Role descriptions and impact are not visible.',feedback:'Add scope, outcomes and keywords to recent roles.',roles:[{title:'Sample Role',company:'Sample Company',score_note:'Sample role note',lacking:'Description is empty.',feedback:'Add outcomes and keywords.'}]},skills:{score:3,max:10,status:'Weak',finding:'Skills are not visible in the scraped data.',lacking:'Relevant skills cannot be verified.',feedback:'Pin the most relevant skills for the target role.'},visibility:{score:9,max:15,status:'Good',finding:'Sample visibility finding with followers and activity.',lacking:'Sample lacking point.',feedback:'Sample direction to fix.'}}});},300);});}
+</script>
+</body>
+
