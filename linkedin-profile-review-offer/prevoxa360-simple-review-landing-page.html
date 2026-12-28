@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Prevoxa360 LinkedIn Profile Review</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: #f3f2fa;
+        color: #1c1a2e;
+        font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap {
+        max-width: 600px;
+        margin: 18px auto 28px;
+        padding: 18px 20px 44px;
+        background: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 10px 34px rgba(46, 38, 110, .10);
+      }
+      .brand {
+        text-align: center;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        color: #5b3df5;
+        margin: 0 0 10px;
+      }
+      .brand span { color: #16181d; }
+      h1 {
+        text-align: center;
+        font-size: clamp(24px, 6vw, 32px);
+        line-height: 1.25;
+        font-weight: 700;
+        margin: 0 0 8px;
+      }
+      .price-line {
+        text-align: center;
+        font-size: clamp(17px, 4.6vw, 21px);
+        margin: 0 0 16px;
+      }
+      .price-line .was {
+        color: #d92d20;
+        font-weight: 700;
+        text-decoration: line-through;
+        text-decoration-thickness: 2px;
+      }
+      .price-line .now { color: #0f766e; font-weight: 700; }
+
+      .price-card {
+        background: #e9e6fb;
+        border-radius: 14px;
+        padding: 14px 18px;
+        font-size: 15.5px;
+      }
+      .price-card .row {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 3px 0;
+      }
+      .price-card .row .amt { white-space: nowrap; }
+      .price-card .strike { color: #d92d20; text-decoration: line-through; }
+      .price-card .total {
+        border-top: 1.5px dashed #c4bcf0;
+        margin-top: 8px;
+        padding-top: 10px;
+        font-weight: 700;
+        font-size: 17px;
+      }
+
+      .get-heading {
+        text-align: center;
+        color: #5b3df5;
+        font-size: clamp(18px, 5vw, 22px);
+        font-weight: 600;
+        margin: 34px 0 18px;
+      }
+      .get-row {
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        gap: 6px;
+      }
+      .get-item { flex: 1 1 0; text-align: center; min-width: 0; }
+      .get-card {
+        border-radius: 10px;
+        min-height: 132px;
+        padding: 16px 10px 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        color: #ffffff;
+      }
+      .get-card svg { width: 30px; height: 30px; flex: none; }
+      .get-card .t { font-size: 14.5px; font-weight: 700; line-height: 1.3; }
+      .get-card.c1 { background: #221d4e; }
+      .get-card.c2 { background: #5b3df5; }
+      .get-card.c3 { background: #0f766e; }
+      .get-item .sub {
+        font-size: 12.5px;
+        line-height: 1.45;
+        color: #475467;
+        margin: 10px 2px 0;
+      }
+      .plus {
+        align-self: center;
+        flex: none;
+        width: 26px; height: 26px;
+        border-radius: 50%;
+        background: #ffffff;
+        box-shadow: 0 1px 5px rgba(16,24,40,.25);
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+        font-size: 16px;
+        margin-top: -44px;
+      }
+
+      form { margin-top: 20px; }
+      .field { margin-bottom: 16px; }
+      label {
+        display: block;
+        font-size: 15px;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      .input-row { position: relative; }
+      .prefix {
+        position: absolute;
+        left: 14px; top: 50%;
+        transform: translateY(-50%);
+        color: #667085;
+        font-size: 15px;
+        pointer-events: none;
+      }
+      input {
+        width: 100%;
+        min-height: 52px;
+        border: 1.5px solid #d0d5dd;
+        border-radius: 9px;
+        padding: 13px 14px;
+        font: inherit;
+        font-size: 15.5px;
+        color: #16181d;
+        background: #ffffff;
+        outline: none;
+      }
+      input.has-prefix { padding-left: 52px; }
+      input::placeholder { color: #98a2b3; }
+      input:focus { border-color: #5b3df5; box-shadow: 0 0 0 3px rgba(91,61,245,.16); }
+      input.invalid { border-color: #d92d20; }
+      .error {
+        display: none;
+        color: #d92d20;
+        font-size: 13px;
+        margin-top: 6px;
+      }
+      .error.show { display: block; }
+
+      .pay-btn {
+        width: 100%;
+        min-height: 60px;
+        border: 0;
+        border-radius: 10px;
+        background: #5b3df5;
+        color: #ffffff;
+        font: inherit;
+        font-size: 18px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 6px;
+      }
+      .pay-btn:active { background: #4a2fd6; }
+      .preview-note {
+        text-align: center;
+        color: #667085;
+        font-size: 13px;
+        margin: 12px 0 0;
+      }
+      .notice {
+        display: none;
+        background: #ecfdf3;
+        border: 1.5px solid #a6f4c5;
+        color: #05603a;
+        border-radius: 10px;
+        padding: 14px 16px;
+        font-size: 14.5px;
+        line-height: 1.55;
+        margin-top: 16px;
+        text-align: center;
+      }
+      .notice.show { display: block; }
+
+      .trust-heading {
+        text-align: center;
+        font-size: 19px;
+        font-weight: 700;
+        margin: 36px 0 16px;
+      }
+      .trust-row {
+        display: flex;
+        gap: 8px;
+      }
+      .trust-item {
+        flex: 1 1 0;
+        background: #e9e6fb;
+        color: #2e2a5e;
+        border-radius: 6px;
+        padding: 12px 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 11.5px;
+        font-weight: 600;
+        line-height: 1.35;
+        text-transform: uppercase;
+        text-align: left;
+      }
+      .trust-item svg { width: 22px; height: 22px; flex: none; }
+      .consent {
+        margin-top: 22px;
+        display: grid;
+        gap: 10px;
+      }
+      .consent p {
+        margin: 0;
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        color: #667085;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .consent .tick {
+        flex: none;
+        width: 18px; height: 18px;
+        border-radius: 4px;
+        background: #5b3df5;
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 1px;
+      }
+      .consent a { color: #475467; }
+      @media (max-width: 640px) {
+        .wrap { margin: 0 auto; border-radius: 0; box-shadow: none; }
+      }
+      @media (max-width: 420px) {
+        .get-card { min-height: 118px; padding: 12px 6px 10px; }
+        .get-card .t { font-size: 13px; }
+        .get-item .sub { font-size: 11.5px; }
+        .trust-item { font-size: 10.5px; padding: 10px 6px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="brand">Prevoxa<span>360</span></p>
+
+      <h1>Know exactly what is holding your LinkedIn profile back</h1>
+      <p class="price-line">Get your profile review today for <span class="was">₹299</span> <span class="now">₹79 only!</span></p>
+
+      <section class="price-card" aria-label="Price details">
+        <div class="row"><span>LinkedIn Profile Review</span><span class="amt strike">₹299</span></div>
+        <div class="row"><span>Today's offer price</span><span class="amt">₹79</span></div>
+        <div class="row total"><span>Total Payable</span><span class="amt">₹79</span></div>
+      </section>
+
+      <form id="review-form" novalidate>
+        <div class="field">
+          <label for="mobile">Mobile number* (Report will be sent on WhatsApp)</label>
+          <div class="input-row">
+            <span class="prefix">+91</span>
+            <input class="has-prefix" id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="Enter WhatsApp number" />
+          </div>
+          <p class="error" id="err-mobile">Enter a valid 10 digit WhatsApp number.</p>
+        </div>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Enter your name" />
+          <p class="error" id="err-name">Enter your name.</p>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email address" />
+          <p class="error" id="err-email">Enter a valid email address.</p>
+        </div>
+
+        <div class="field">
+          <label for="linkedin">Your LinkedIn profile link</label>
+          <input id="linkedin" name="linkedin" type="url" inputmode="url" placeholder="linkedin.com/in/your-profile" />
+          <p class="error" id="err-linkedin">Paste your LinkedIn profile link, like linkedin.com/in/your-profile.</p>
+        </div>
+
+        <button class="pay-btn" type="submit">Pay ₹79 &amp; Start Review &nbsp;&gt;&gt;</button>
+        <p class="preview-note">Preview page. Payment is not connected yet.</p>
+        <div class="notice" id="notice" role="status"></div>
+      </form>
+
+      <h2 class="get-heading">What you get in your review</h2>
+      <div class="get-row">
+        <div class="get-item">
+          <div class="get-card c1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></svg>
+            <div class="t">Profile Score</div>
+          </div>
+          <p class="sub">Section wise score for headline, About, experience, skills and visibility</p>
+        </div>
+        <div class="plus" aria-hidden="true">+</div>
+        <div class="get-item">
+          <div class="get-card c2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <div class="t">Gap Report</div>
+          </div>
+          <p class="sub">What is missing in your profile and which keywords recruiters are not finding</p>
+        </div>
+        <div class="plus" aria-hidden="true">+</div>
+        <div class="get-item">
+          <div class="get-card c3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="m3 6 1 1 2-2"/><path d="m3 12 1 1 2-2"/><path d="m3 18 1 1 2-2"/></svg>
+            <div class="t">Fix List</div>
+          </div>
+          <p class="sub">What to fix first, in the right order, so your profile starts getting noticed</p>
+        </div>
+      </div>
+
+      <h2 class="trust-heading">Simple, clear and honest review</h2>
+      <div class="trust-row">
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <span>Secure checkout</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 11.5 2 2 4-4"/></svg>
+          <span>Report on WhatsApp</span>
+        </div>
+        <div class="trust-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>
+          <span>Clear step by step fix plan</span>
+        </div>
+      </div>
+
+      <div class="consent">
+        <p><span class="tick">✓</span><span>By continuing, you agree to the terms and refund policy on <a href="https://prevoxa360.com" target="_blank" rel="noopener">prevoxa360.com</a>.</span></p>
+        <p><span class="tick">✓</span><span>You allow us to contact you on WhatsApp about your review.</span></p>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        var form = document.getElementById('review-form');
+        var notice = document.getElementById('notice');
+
+        function setError(id, bad) {
+          var input = document.getElementById(id);
+          var err = document.getElementById('err-' + id);
+          input.classList.toggle('invalid', bad);
+          err.classList.toggle('show', bad);
+          return !bad;
+        }
+
+        ['mobile', 'name', 'email', 'linkedin'].forEach(function (id) {
+          document.getElementById(id).addEventListener('input', function () {
+            setError(id, false);
+            notice.classList.remove('show');
+          });
+        });
+
+        document.getElementById('mobile').addEventListener('input', function (e) {
+          e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+        });
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var mobile = document.getElementById('mobile').value.trim();
+          var name = document.getElementById('name').value.trim();
+          var email = document.getElementById('email').value.trim();
+          var linkedin = document.getElementById('linkedin').value.trim().toLowerCase();
+
+          var ok = true;
+          ok = setError('mobile', !/^[6-9]\d{9}$/.test(mobile)) && ok;
+          ok = setError('name', name.length < 2) && ok;
+          ok = setError('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) && ok;
+          ok = setError('linkedin', linkedin.indexOf('linkedin.com/in/') === -1) && ok;
+
+          if (!ok) {
+            var firstBad = form.querySelector('input.invalid');
+            if (firstBad) firstBad.focus();
+            return;
+          }
+
+          notice.textContent = 'Details look good, ' + name.split(' ')[0] + '. This is a preview, so no payment was taken. Once this page is approved, this button will open the ₹79 payment.';
+          notice.classList.add('show');
+          notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+      })();
+    </script>
+  </body>
+</html>
