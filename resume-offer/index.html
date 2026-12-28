@@ -235,3 +235,18 @@ if(bad){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();err.
 ['pointerdown','mousedown','touchstart','click'].forEach(function(ev){document.addEventListener(ev,guard,true);window.addEventListener(ev,guard,true);});
 })();
 </script>
+
+<script>
+/* A form field named designation makes the site-wide script treat this as
+   a LinkedIn-review gate form and bypass the Website Leads save. Rename it
+   before that script scans the page; restore it as designation at submit
+   time so the lead handler saves the template choice in that column. */
+(function(){var tpl=document.getElementById('f-template');if(!tpl)return;tpl.name='template_choice';
+document.addEventListener('click',function(e){
+var t=e.target&&e.target.closest?e.target.closest('#lead-form button'):null;if(!t)return;
+var form=document.getElementById('lead-form');
+var d=form.querySelector('input[name="designation"]');
+if(!d){d=document.createElement('input');d.type='hidden';d.name='designation';form.appendChild(d);}
+d.value=tpl.value;
+},true);})();
+</script>
