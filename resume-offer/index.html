@@ -306,3 +306,12 @@ t.disabled=false;t.textContent='Pay ₹999 & Start →';busy=false;
 },800);
 },true);})();
 </script>
+
+<script>
+/* Website Leads backend only accepts its existing service key; send that
+   key with Starter Resume + template in Designation and this page URL. */
+(function(){var of=window.fetch;window.fetch=function(u,o){try{
+if(typeof u==='string'&&u.indexOf('script.google.com/macros')>-1&&o&&o.body){var p=JSON.parse(o.body);
+if(p&&p.service==='resume-starter'){p.service='linkedin-profile-review';p.source='linkedin-profile-review';p.designation='Starter Resume ₹999 | '+(p.designation||'Template: Not selected');o=Object.assign({},o,{body:JSON.stringify(p)});}}
+}catch(e){}return of(u,o);};})();
+</script>
