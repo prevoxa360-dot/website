@@ -1,8 +1,7 @@
 (function(){
 var LEAD='https://script.google.com/macros/s/AKfycbxC1pZM_ITJs_5eSPaulYTcr_U_qa_4hDno5vWWnJ-E3juDm3LZysKtw_pfN7LHe2Oe/exec';
-var PAY='https://script.google.com/macros/s/AKfycbzsC1xhC5lMAhKcTNyvD0AHe1l-CbRQMLtZogQrFJcvXBD1_5LYbS2WqtNfsCJTXKYG/exec';
 var pn=document.querySelector('.preview-note');if(pn){pn.style.display='none';}var rf=document.getElementById('review-form');if(rf){rf.setAttribute('novalidate','novalidate');}
-var s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';document.head.appendChild(s);
+var s=document.createElement('script');s.src='/assets/js/prevoxa-checkout.js';document.head.appendChild(s);
 function el(id){return document.getElementById(id);}
 function showErr(id,msg){var e=el('err-'+id);var f=el(id);if(e){e.textContent=msg;e.classList.add('show');e.style.display='block';}if(f){f.classList.add('invalid');}}
 function clearErr(id){var e=el('err-'+id);var f=el(id);if(e){e.textContent='';e.classList.remove('show');e.style.display='none';}if(f){f.classList.remove('invalid');}}
@@ -23,14 +22,8 @@ function resetBtn(){if(btn){btn.disabled=false;btn.innerHTML=oldBtn;}}
 var now=new Date().toISOString();
 var payload={name:name,mobile:mobile,contact:mobile,phone:mobile,whatsapp:mobile,email:email,linkedin:linkedin,linkedinUrl:linkedin,linkedin_url:linkedin,url:linkedin,designation:linkedin,source:'linkedin-profile-review-offer',page:location.href,pageUrl:location.href,page_url:location.href,timestamp:now,time:now,service:'LinkedIn Profile Review',amount:79};
 function openPay(){
-fetch(PAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'createPaymentOrder',productId:'profile_review',couponCode:'',name:name,mobile:mobile,email:email,designation:''})}).then(function(r){return r.json();}).then(function(d){
-if(d&&d.data){d=d.data;}if(!d||!(d.orderId||d.order_id)||!(d.keyId||d.key_id||d.key)){resetBtn();alert('Payment could not be started: '+JSON.stringify(d));return;}d.orderId=d.orderId||d.order_id;d.keyId=d.keyId||d.key_id||d.key;
-if(typeof Razorpay==='undefined'){resetBtn();alert('Payment could not load. Please try again.');return;}
-var opts={key:d.keyId,amount:d.amountPaise||7900,currency:d.currency||'INR',name:'Prevoxa360',description:'LinkedIn Profile Review',order_id:d.orderId,prefill:{name:name,email:email,contact:mobile},notes:{source:'linkedin-profile-review-offer',linkedin:linkedin},theme:{color:'#5b3df5'},modal:{ondismiss:function(){resetBtn();}},handler:function(resp){
-fetch(PAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verifyPayment',service:'profile-review',productId:'profile_review',razorpay_order_id:resp.razorpay_order_id,razorpay_payment_id:resp.razorpay_payment_id,razorpay_signature:resp.razorpay_signature,customer:{name:name,email:email,contact:mobile},name:name,mobile:mobile,email:email,linkedin:linkedin,source:'linkedin-profile-review-offer'})}).then(function(r){return r.json();}).then(function(){location.href='/thank-you/?payment=success&service=profile-review';}).catch(function(){location.href='/thank-you/?payment=success&service=profile-review';});
-}};
-new Razorpay(opts).open();
-}).catch(function(){resetBtn();alert('Payment could not be started. Your details are saved. Please try again.');});
+if(!window.PrevoxaCheckout||!window.PrevoxaCheckout.startPayment){resetBtn();alert('Payment could not load. Your details are saved. Please try again.');return;}
+window.PrevoxaCheckout.startPayment({productId:'profile_review',name:name,mobile:mobile,email:email,designation:'',onError:function(msg){resetBtn();alert(msg||'Payment could not be started. Your details are saved. Please try again.');}});
 }
 fetch(LEAD,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(function(){if(btn){btn.innerHTML='Opening secure payment...';}openPay();}).catch(function(){openPay();});
 },true);
