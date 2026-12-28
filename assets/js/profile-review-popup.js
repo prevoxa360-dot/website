@@ -40,12 +40,12 @@ function buildPopup(){if(overlay)return;
 function openPopup(key){buildPopup();current=SERVICES[key]?key:'profile-review';discount=0;errBox.textContent='';errBox.style.color='';
  overlay.querySelector('#p360Title').textContent='Book '+SERVICES[current].name;
  overlay.querySelector('#p360Summary').innerHTML=summaryHTML(current);
- overlay.classList.add('open');document.body.style.overflow='hidden';var f=overlay.querySelector('#p360Name');if(f)f.focus();}
+ overlay.classList.add('open');document.body.style.overflow='hidden';if(new URLSearchParams(location.search).get('offer')==='audit5999'&&current==='linkedin-makeover'){overlay.querySelector('#p360Coupon').value='AUDIT5999';errBox.style.color='#4ade80';errBox.textContent='Coupon AUDIT5999 auto-applied: Get it at ₹5,999 including GST.';applyCoupon();}var f=overlay.querySelector('#p360Name');if(f)f.focus();}
 function closePopup(){if(overlay)overlay.classList.remove('open');document.body.style.overflow='';}
 window.Prevoxa360OpenCheckout=openPopup;
 function applyCoupon(){var code=overlay.querySelector('#p360Coupon').value.trim().toUpperCase();
  if(!code){errBox.textContent='Enter a coupon code first.';return;}errBox.textContent='Checking coupon...';
- fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'validateCoupon',coupon:code,service:current,productId:current,amount:total(SERVICES[current])})})
+ fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'validateCoupon',coupon:code,service:current,productId:({'linkedin-makeover':'linkedin_makeover','profile-review':'profile_review','resume-starter':'resume_starter','resume-executive':'resume_executive','career-accelerator':'job_ready','executive-authority':'linkedin_management'}[current]||current),amount:total(SERVICES[current])})})
  .then(function(r){return r.json();}).then(function(d){var amt=Number(d&&(d.discount||d.discountAmount||d.amount))||0;
   if(d&&(d.valid||d.ok||d.success)&&amt>0){discount=amt;errBox.style.color='#4ade80';errBox.textContent='Coupon applied.';}
   else{discount=0;errBox.style.color='';errBox.textContent=(d&&(d.message||d.error))||'Coupon will be verified again at checkout.';}
