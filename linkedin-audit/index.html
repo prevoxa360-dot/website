@@ -377,7 +377,7 @@
                   </div>
                   <div class="text-right">
                     <span id="photoScoreText" class="font-display font-extrabold text-2xl text-white">9</span>
-                    <span class="text-xs text-slate-400">/ 15</span>
+                    <span class="text-xs text-slate-400">/ 10</span>
                   </div>
                 </div>
 
@@ -405,7 +405,7 @@
                   </div>
                   <div class="text-right">
                     <span id="bannerScoreText" class="font-display font-extrabold text-2xl text-white">4</span>
-                    <span class="text-xs text-slate-400">/ 15</span>
+                    <span class="text-xs text-slate-400">/ 10</span>
                   </div>
                 </div>
 
@@ -935,5 +935,37 @@ window.renderScorecard=function(data){
 };
 })();
 </script>
+
+
+
+<script>
+(function(){
+var prev=window.renderScorecard;
+window.renderScorecard=function(data){prev(data);var prof=(data&&data.profile)||{};var s=(data&&data.sections)||{};
+function set(id,v){var e=document.getElementById(id);if(e)e.textContent=v;}
+function bar(id,score,max){var e=document.getElementById(id);if(e)e.style.width=Math.round((Number(score)||0)/max*100)+'%';}
+var pp=document.getElementById('photoPreviewContainer');
+if(pp)pp.innerHTML=prof.photo_url?'<img src="'+prof.photo_url.replace(/"/g,'')+'" alt="LinkedIn profile photo" class="w-full h-full object-cover">':'<span class="text-2xl">?</span>';
+var bb=document.getElementById('bannerPreviewBox');
+if(bb&&prof.banner_url){bb.style.backgroundImage='url("'+prof.banner_url.replace(/"/g,'')+'")';bb.style.backgroundSize='cover';bb.style.backgroundPosition='center';}
+set('photoScoreText',(s.photo?s.photo.score:0));set('photoStatusTag',s.photo?s.photo.status:'');set('photoFeedback',s.photo?s.photo.feedback:'');bar('photoBar',s.photo?s.photo.score:0,10);
+set('bannerScoreText',(s.banner?s.banner.score:0));set('bannerStatusTag',s.banner?s.banner.status:'');set('bannerFeedback',s.banner?s.banner.feedback:'');bar('bannerBar',s.banner?s.banner.score:0,10);
+try{var wa='https://wa.me/'+appState.salesWhatsapp+'?text='+encodeURIComponent('Hi Prevoxa360! I just ran my LinkedIn Profile Audit. Score: '+data.total_score+'/100. Profile: '+appState.linkedinUrl+'. I would like to discuss the Complete LinkedIn Makeover.');var w1=document.getElementById('whatsappShareBtn');if(w1)w1.href=wa;var w2=document.getElementById('modalWhatsappCheckout');if(w2)w2.href=wa;}catch(e){}
+};
+document.addEventListener('DOMContentLoaded',function(){
+var labels=document.querySelectorAll('span');
+labels.forEach(function(el){var t=el.textContent.trim();
+if(t==='01 / 15 PTS')el.textContent='01 / 10 PTS';
+if(t==='02 / 15 PTS')el.textContent='02 / 10 PTS';
+if(t==='03 / 20 PTS')el.textContent='03 / 15 PTS';
+if(t==='04 / 20 PTS')el.textContent='04 / 15 PTS';
+if(t==='05 / 20 PTS')el.textContent='05 / 25 PTS';
+if(t==='06 / 10 PTS'){var card=el.parentElement;if(card){var h=card.querySelector('h3');var p=card.querySelector('p');if(h)h.textContent='Skills';if(p)p.textContent='Relevance & keywords';var clone=card.cloneNode(true);clone.querySelector('span').textContent='07 / 15 PTS';clone.querySelector('h3').textContent='Visibility';clone.querySelector('p').textContent='Activity & reach';card.parentElement.appendChild(clone);card.parentElement.className=card.parentElement.className.replace('lg:grid-cols-6','lg:grid-cols-7');}}
+});
+document.querySelectorAll('h3').forEach(function(h){if(h.textContent.indexOf('Visual Identity (30%)')>-1)h.textContent='Visual Identity (20%)';if(h.textContent.indexOf('Profile Copy')>-1)h.textContent=h.textContent.replace('70%','80%');});
+});
+})();
+</script>
 </body>
+
 </html>
