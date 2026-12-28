@@ -95,8 +95,8 @@
           <span class="w-2 h-2 rounded-full bg-gold-400"></span>
           Live Audit
         </span>
-        <button onclick="openMakeoverModal()" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 transition shadow-md">
-          Book Makeover
+        <button onclick="window.location.href='https://www.prevoxa360.com/linkedin-profile-makeover/?offer=audit5999'" class="text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 transition shadow-md">
+          Fix My LinkedIn
         </button>
       </div>
     </div>
@@ -124,12 +124,12 @@
         </h1>
 
         <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-9 leading-relaxed">
-          Enter your name, WhatsApp number and email first, then your LinkedIn URL. We will review your profile and tell you plainly if it is not good enough, not optimised for recruiter search, and not visible enough to recruiters.
+          Step 1: enter your name, WhatsApp number and email. Step 2: paste your LinkedIn URL and submit. We will review your profile and tell you plainly if it is not good enough, not optimised for recruiter search, and not visible enough to recruiters.
         </p>
 
         <!-- URL Input Box -->
         <div class="max-w-2xl mx-auto glass-card p-2.5 sm:p-3 rounded-2xl gold-glow border border-gold-500/30">
-          <form id="urlForm" onsubmit="handleUrlSubmit(event)" class="flex flex-col gap-3 text-left"><label class="text-xs font-semibold uppercase tracking-wider text-slate-300">1. Full Name<input type="text" id="heroName" required placeholder="e.g. Aarav Sharma" class="mt-1.5 w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/15 text-white placeholder-slate-500 normal-case tracking-normal text-sm" /></label><label class="text-xs font-semibold uppercase tracking-wider text-slate-300">2. WhatsApp Number<input type="tel" id="heroWhatsapp" required pattern="[0-9]{10}" maxlength="10" placeholder="9876543210" class="mt-1.5 w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/15 text-white placeholder-slate-500 normal-case tracking-normal text-sm" /></label><label class="text-xs font-semibold uppercase tracking-wider text-slate-300">3. Email<input type="email" id="heroEmail" required placeholder="aarav@company.com" class="mt-1.5 w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/15 text-white placeholder-slate-500 normal-case tracking-normal text-sm" /></label><label class="text-xs font-semibold uppercase tracking-wider text-slate-300">4. LinkedIn Profile URL</label>
+          <!-- Email Claim Now destination: https://www.prevoxa360.com/linkedin-audit/ --><form id="urlForm" onsubmit="handleUrlSubmit(event)" class="flex flex-col gap-3 text-left"><div id="auditStep1" class="flex flex-col gap-3"><p class="text-xs font-bold uppercase tracking-widest text-gold-400">Step 1 of 2</p><label class="text-xs font-semibold uppercase tracking-wider text-slate-300">1. Full Name<input type="text" id="heroName" required placeholder="e.g. Aarav Sharma" class="mt-1.5 w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/15 text-white placeholder-slate-500 normal-case tracking-normal text-sm" /></label><label class="text-xs font-semibold uppercase tracking-wider text-slate-300">2. WhatsApp Number<input type="tel" id="heroWhatsapp" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="9876543210" class="mt-1.5 w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/15 text-white placeholder-slate-500 normal-case tracking-normal text-sm" /></label><label class="text-xs font-semibold uppercase tracking-wider text-slate-300">3. Email<input type="email" id="heroEmail" required placeholder="aarav@company.com" class="mt-1.5 w-full px-4 py-3 rounded-xl bg-navy-900 border border-white/15 text-white placeholder-slate-500 normal-case tracking-normal text-sm" /></label><button type="button" onclick="goAuditStep2()" class="w-full px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-navy-900 font-bold text-base transition">Next &rarr;</button></div><div id="auditStep2" style="display:none" class="flex flex-col gap-3"><p class="text-xs font-bold uppercase tracking-widest text-gold-400">Step 2 of 2 <button type="button" onclick="goAuditStep1()" class="float-right normal-case tracking-normal text-slate-300 underline">Back</button></p><label class="text-xs font-semibold uppercase tracking-wider text-slate-300">LinkedIn Profile URL</label>
             <div class="relative flex-1 flex items-center">
               <span class="pl-3.5 pr-2 text-slate-400">
                 <svg class="w-5 h-5 text-forest-500" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
@@ -146,9 +146,9 @@
               type="submit"
               class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-300 text-navy-950 font-display font-bold text-sm sm:text-base transition transform active:scale-[0.99] whitespace-nowrap shadow-lg"
             >
-              Review My Profile &rarr;
+              Submit — Review My Profile &rarr;
             </button>
-          </form>
+          </div></form>
         </div>
 
         <!-- 6 Audit Pillars Strip -->
@@ -226,7 +226,7 @@
                 type="tel"
                 id="leadWhatsapp"
                 required
-                pattern="[0-9]{10}"
+                pattern="[6-9][0-9]{9}"
                 maxlength="10"
                 placeholder="9876543210"
                 class="w-full px-4 py-3 rounded-r-xl bg-navy-900 border border-white/15 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-gold-400"
@@ -549,7 +549,7 @@
         rawUrl = 'https://' + rawUrl;
       }
 
-      appState.lead.name=document.getElementById('heroName').value.trim();appState.lead.whatsapp=document.getElementById('heroWhatsapp').value.trim();appState.lead.email=document.getElementById('heroEmail').value.trim();if(!appState.lead.name||!/^[0-9]{10}$/.test(appState.lead.whatsapp)||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(appState.lead.email)){showToast('Please enter your name, 10-digit WhatsApp number and valid email first.');return;}document.getElementById('leadName').value=appState.lead.name;document.getElementById('leadWhatsapp').value=appState.lead.whatsapp;document.getElementById('leadEmail').value=appState.lead.email;appState.linkedinUrl = rawUrl;
+      appState.lead.name=document.getElementById('heroName').value.trim();appState.lead.whatsapp=document.getElementById('heroWhatsapp').value.trim();appState.lead.email=document.getElementById('heroEmail').value.trim();if(!appState.lead.name||!/^[6-9][0-9]{9}$/.test(appState.lead.whatsapp)||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(appState.lead.email)){showToast('Please enter your name, 10-digit WhatsApp number and valid email first.');return;}document.getElementById('leadName').value=appState.lead.name;document.getElementById('leadWhatsapp').value=appState.lead.whatsapp;document.getElementById('leadEmail').value=appState.lead.email;appState.linkedinUrl = rawUrl;
       appState.sampleType = null;
       document.getElementById('targetUrlDisplay').textContent = rawUrl;switchStage('stageScanner');runAnimatedScanAndFetch();if(false)
       switchStage('stageLeadGate');
