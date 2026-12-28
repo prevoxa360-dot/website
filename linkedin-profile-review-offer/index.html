@@ -415,3 +415,45 @@
     </script>
   </body>
 </html>
+<!--live-wiring-->
+<script>var _t={a:"b"};</script>
+</script><script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(function(){
+var LEAD='https://script.google.com/macros/s/AKfycbxC1pZM_ITJs_5eSPaulYTcr_U_qa_4hDno5vWWnJ-E3juDm3LZysKtw_pfN7LHe2Oe/exec';
+var PAY='https://script.google.com/macros/s/AKfycbzsC1xhC5lMAHkCTNyyD0AHeHl-CbROMLtZogQ0FJcvXBD1_5LYbS2WqtNfsCJTKXYG/exec';
+var pn=document.querySelector('.preview-note');if(pn)pn.style.display='none';
+var form=document.getElementById('review-form');if(!form)return;
+function el(id){return document.getElementById(id);}
+function showErr(id,msg){var e=el(id+'-error')||document.querySelector('[data-error-for="'+id+'"]');var f=el(id);if(e){e.textContent=msg;e.classList.add('show');e.style.display='block';}if(f){f.classList.add('invalid');f.setAttribute('aria-invalid','true');}}
+function clearErr(id){var e=el(id+'-error');var f=el(id);if(e){e.textContent='';e.classList.remove('show');e.style.display='none';}if(f){f.classList.remove('invalid');f.removeAttribute('aria-invalid');}}
+function fakeMobile(m){if(!/^[6-9]\d{9}$/.test(m))return true;if(/^(\d)\1{9}$/.test(m))return true;if(/^(\d{2})\1{4}$/.test(m))return true;if(/^(\d{5})\1$/.test(m))return true;var asc=true,desc=true;for(var i=1;i<10;i++){var d=+m[i]-+m[i-1];if(d!==1&&!(m[i-1]==='9'&&m[i]==='0'))asc=false;if(d!==-1&&!(m[i-1]==='0'&&m[i]==='9'))desc=false;}if(asc||desc)return true;var counts={};for(var j=0;j<10;j++){counts[m[j]]=(counts[m[j]]||0)+1;if(counts[m[j]]>=8)return true;}if(['1234567890','0987654321','9876543210','0123456789','9999999999','8888888888','7777777777','6666666666'].indexOf(m)>-1)return true;return false;}
+showErr=function(id,msg){var e=el('err-'+id);var f=el(id);if(e){e.textContent=msg;e.classList.add('show');e.style.display='block';}if(f){f.classList.add('invalid');}};
+clearErr=function(id){var e=el('err-'+id);var f=el(id);if(e){e.textContent='';e.classList.remove('show');e.style.display='none';}if(f){f.classList.remove('invalid');}};
+var mob=el('mobile');if(mob){mob.addEventListener('input',function(){mob.value=mob.value.replace(/\D/g,'').slice(0,10);clearErr('mobile');});}
+form.addEventListener('submit',function(ev){ev.preventDefault();ev.stopImmediatePropagation();ev.stopPropagation();
+var mobile=(el('mobile').value||'').replace(/\D/g,'');if(mobile.length===12&&mobile.indexOf('91')===0)mobile=mobile.slice(2);
+var name=(el('name').value||'').trim();var email=(el('email').value||'').trim();var linkedin=(el('linkedin').value||'').trim();
+['mobile','name','email','linkedin'].forEach(clearErr);var ok=true;
+if(fakeMobile(mobile)){showErr('mobile','Please enter a valid 10 digit WhatsApp number starting with 6, 7, 8 or 9. Repeated or sequential numbers are not accepted.');ok=false;}
+if(name.length<2){showErr('name','Please enter your full name.');ok=false;}
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr('email','Please enter a valid email address.');ok=false;}
+if(linkedin.toLowerCase().indexOf('linkedin.com/in/')<0){showErr('linkedin','Please enter your LinkedIn profile link, for example linkedin.com/in/your-profile.');ok=false;}
+if(!ok){var fb=form.querySelector('.invalid');if(fb)fb.focus();return;}
+if(linkedin.indexOf('http')!==0)linkedin='https://'+linkedin.replace(/^\/+/, '');
+var btn=form.querySelector('button[type="submit"],button');var oldBtn=btn?btn.innerHTML:'';if(btn){btn.disabled=true;btn.innerHTML='Saving your details...';}
+var now=new Date().toISOString();
+var payload={name:name,mobile:mobile,contact:mobile,phone:mobile,whatsapp:mobile,email:email,linkedin:linkedin,linkedinUrl:linkedin,linkedin_url:linkedin,url:linkedin,designation:'',source:'linkedin-profile-review-offer',page:location.href,pageUrl:location.href,page_url:location.href,timestamp:now,time:now,service:'LinkedIn Profile Review',amount:79};
+function resetBtn(){if(btn){btn.disabled=false;btn.innerHTML=oldBtn;}}
+function openPay(){
+var qs='?action=createorder&amount=79&service=profile-review&name='+encodeURIComponent(name)+'&mobile='+encodeURIComponent(mobile)+'&email='+encodeURIComponent(email)+'&linkedin='+encodeURIComponent(linkedin)+'&source=linkedin-profile-review-offer';
+fetch(PAY+qs).then(function(r){return r.json();}).then(function(d){
+if(!d||!(d.orderId||d.order_id)||!(d.keyId||d.key_id||d.key)){resetBtn();alert('Payment could not be started. Your details are saved. Please try again or contact Prevoxa360 on WhatsApp.');return;}
+var opts={key:d.keyId||d.key_id||d.key,amount:d.orderAmount||d.amount||7900,currency:d.currency||'INR',name:'Prevoxa360',description:'LinkedIn Profile Review',order_id:d.orderId||d.order_id,prefill:{name:name,email:email,contact:mobile},notes:{source:'linkedin-profile-review-offer',linkedin:linkedin},theme:{color:'#5b3df5'},modal:{ondismiss:function(){resetBtn();}},handler:function(resp){if(btn)btn.innerHTML='Verifying payment...';fetch(PAY,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'verifyPayment',razorpay_order_id:resp.razorpay_order_id,razorpay_payment_id:resp.razorpay_payment_id,razorpay_signature:resp.razorpay_signature,name:name,mobile:mobile,email:email,linkedin:linkedin,source:'linkedin-profile-review-offer'})}).then(function(){document.body.innerHTML='<div style="font-family:Poppins,Arial,sans-serif;max-width:600px;margin:40px auto;padding:28px;text-align:center"><h1 style="color:#221d4e">Payment successful</h1><p>Thank you, '+name+'. Your LinkedIn Profile Review has started. Your report will be sent on WhatsApp.</p><p>Payment ID: '+resp.razorpay_payment_id+'</p></div>';}).catch(function(){resetBtn();alert('Payment received. Please share your payment ID with Prevoxa360 on WhatsApp: '+resp.razorpay_payment_id);});}};
+if(typeof Razorpay==='undefined'){resetBtn();alert('Payment could not load. Please check your connection and try again.');return;}
+new Razorpay(opts).open();
+}).catch(function(){resetBtn();alert('Payment could not be started. Your details are saved. Please try again.');});
+}
+fetch(LEAD,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)}).then(function(){if(btn)btn.innerHTML='Opening secure payment...';openPay();}).catch(function(){if(btn)btn.innerHTML='Opening secure payment...';openPay();});
+},true);
+})();
