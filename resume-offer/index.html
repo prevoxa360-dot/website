@@ -172,3 +172,26 @@ setTimeout(function(){btn.disabled=false;btn.textContent='Pay ₹999 & Start →
 },true);
 })();
 </script></body></html>
+
+<script>
+/* Site-wide checkout enhancer injects duplicate coupon/order-summary blocks
+   into this form (incl. wrong-service totals). Strip those injected blocks
+   so ad visitors see one clean name/mobile/email/template form at ₹999.
+   The lead handler itself is untouched: it saves to Website Leads, then
+   opens Razorpay. */
+(function(){var form=document.getElementById('lead-form');if(!form)return;
+function clean(){
+form.querySelectorAll('input,button,div,p,span,label').forEach(function(el){
+if(el.id==='f-name'||el.id==='f-mobile'||el.id==='f-email'||el.id==='f-template'||el.id==='pay-btn'||el.id==='selected-template'||el.id==='form-err')return;
+var t=(el.textContent||'').trim();
+var ph=el.getAttribute&&el.getAttribute('placeholder');
+if(ph==='Enter coupon code'||ph==='Your email address'){var w=el.closest('div');(w&&w!==form?w:el).remove();return;}
+if(el.tagName==='BUTTON'&&(t==='Apply'||t==='Pay Now')){el.remove();return;}
+if(/^(Coupon Code|Order Summary|LinkedIn Profile Review|Starter Resume\s*₹|Total payable)/.test(t)&&el.children.length<6){el.remove();}
+});
+var btn=document.getElementById('pay-btn');if(btn){btn.style.display='';btn.removeAttribute('hidden');}
+}
+clean();var n=0;var iv=setInterval(function(){clean();if(++n>30)clearInterval(iv);},500);
+if(window.MutationObserver){var mo=new MutationObserver(function(){clean();});mo.observe(form,{childList:true,subtree:true});setTimeout(function(){mo.disconnect();},20000);}
+})();
+</script>
