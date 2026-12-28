@@ -45,9 +45,9 @@ function closePopup(){if(overlay)overlay.classList.remove('open');document.body.
 window.Prevoxa360OpenCheckout=openPopup;
 function applyCoupon(){var code=overlay.querySelector('#p360Coupon').value.trim().toUpperCase();
  if(!code){errBox.textContent='Enter a coupon code first.';return;}errBox.textContent='Checking coupon...';
- fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'validateCoupon',coupon:code,service:current,productId:({'linkedin-makeover':'linkedin_makeover','profile-review':'profile_review','resume-starter':'resume_starter','resume-executive':'resume_executive','career-accelerator':'job_ready','executive-authority':'linkedin_management'}[current]||current),amount:total(SERVICES[current])})})
- .then(function(r){return r.json();}).then(function(d){var amt=Number(d&&(d.discount||d.discountAmount||d.amount))||0;
-  if(d&&(d.valid||d.ok||d.success)&&amt>0){discount=amt;errBox.style.color='#4ade80';errBox.textContent='Coupon applied.';}
+ fetch(BACKEND,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'validateCoupon',coupon:code,couponCode:code,service:current,productId:({'linkedin-makeover':'linkedin_makeover','profile-review':'profile_review','resume-starter':'resume_starter','resume-executive':'resume_executive','career-accelerator':'job_ready','executive-authority':'linkedin_management'}[current]||current),amount:total(SERVICES[current])})})
+ .then(function(r){return r.json();}).then(function(d){var amt=Number(d&&((d.breakup&&d.breakup.discountAmount)||d.discount||d.discountAmount||d.amount))||0;
+  if(d&&(d.status==='ok'||d.valid||d.ok||d.success)&&amt>0){discount=amt;errBox.style.color='#4ade80';errBox.textContent='Coupon applied.';}
   else{discount=0;errBox.style.color='';errBox.textContent=(d&&(d.message||d.error))||'Coupon will be verified again at checkout.';}
   overlay.querySelector('#p360Summary').innerHTML=summaryHTML(current);})
  .catch(function(){errBox.textContent='Coupon will be verified at checkout.';});}
