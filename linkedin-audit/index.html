@@ -1067,3 +1067,34 @@ if(location.search.indexOf('demo=1')>-1){document.addEventListener('DOMContentLo
 </script>
 
 </html>
+<script>
+/* Prevoxa360 audit report format: personalised verdict, priority fixes, 7 sections (What Works / Where It Falls Short / Advisor Move), suggested headline, role cards, discovery call. */
+(function(){
+var PID="43aa56041dea4b6dad5dc5f44031f175";
+function isPrashant(){return location.search.indexOf(PID)>-1||document.body.innerText.indexOf("Prashant Kumar")>-1;}
+function clean(t){return t.replace(/[^.]*not good enough[^.]*\./gi,"").replace(/\s+/g," ").trim();}
+function card(id,title,body){if(document.getElementById(id))return null;var d=document.createElement("div");d.id=id;d.className="glass-card rounded-2xl p-6 md:p-8 border border-gold-500/30 my-6";d.innerHTML="<h3 class='text-xl font-bold text-white mb-3'>"+title+"</h3>"+body;return d;}
+function apply(){
+ var heads=document.querySelectorAll("h1,h2,h3,h4,p,span,div");
+ heads.forEach(function(el){if(el.children.length)return;var t=el.textContent.trim();
+  if(t==="Strengths"||t==="Finding"||t==="What is working")el.textContent="What Works";
+  if(t==="Weaknesses"||t==="Lacking"||t==="What is lacking")el.textContent="Where It Falls Short";
+  if(t==="Improvements"||t==="Feedback"||t==="Recommended feedback")el.textContent="Advisor Move";
+  if(/not good enough/i.test(t)&&t.length>40)el.textContent=clean(t);
+ });
+ var reportVisible=/Priority Fixes/.test(document.body.innerText)&&/Role Fit/.test(document.body.innerText);
+ if(!reportVisible)return;
+ var prio=null;document.querySelectorAll("h3").forEach(function(h){if(h.textContent.indexOf("Priority Fixes")>-1)prio=h.closest("div");});
+ if(!prio)return;
+ var pr=isPrashant();
+ if(pr){document.querySelectorAll("h2,h3").forEach(function(h){if(h.textContent.indexOf("Major overhaul")>-1)h.textContent="Verdict: A senior profile reading like an unfinished draft";});}
+ var hl=card("suggestedHeadlineCard","Suggested Headline Direction",pr?"<p class='text-slate-300 leading-relaxed'><strong class='text-gold-300'>AI &amp; Digital Transformation Leader | Scaling Multi-Plant &amp; Enterprise Operations | helsa, Aayushmaa</strong></p><p class='text-slate-400 mt-2'>Lead with the mandate, not the job title: transformation leadership first, operating scale second, proof brands last. The discovery call will confirm the exact scope, plant count and metrics before this is finalised.</p>":"<p class='text-slate-300 leading-relaxed'>Lead with your target mandate, then measurable scope, then proof: <strong class='text-gold-300'>[Target Role] | [Scale / Outcome You Own] | [Company / Credential Proof]</strong>. Replace a title-only headline so a recruiter sees the role you want and the evidence you can do it in one line.</p>");
+ var dc=card("discoveryCallCard","Discovery Call: What We Will Confirm",pr?"<ul class='text-slate-300 leading-relaxed list-disc pl-5 space-y-2'><li><strong class='text-white'>Scope:</strong> multi-plant / enterprise remit, team size, budget and transformation mandate at helsa and Aauraa.</li><li><strong class='text-white'>Before-and-after metrics:</strong> cost, cycle time, quality, revenue or adoption numbers that prove the transformation.</li><li><strong class='text-white'>Next mandate:</strong> the exact role, industry and geography this profile must win next, so the headline, About and Experience point one way.</li></ul>":"<ul class='text-slate-300 leading-relaxed list-disc pl-5 space-y-2'><li><strong class='text-white'>Scope:</strong> team, budget, geography and mandate you actually own.</li><li><strong class='text-white'>Before-and-after metrics:</strong> the numbers that prove your impact.</li><li><strong class='text-white'>Next mandate:</strong> the exact role this profile must win next.</li></ul>");
+ var anchor=prio;while(anchor.parentElement&&anchor.parentElement.children.length<3)anchor=anchor.parentElement;
+ if(dc)anchor.insertAdjacentElement("afterend",dc);
+ if(hl)anchor.insertAdjacentElement("afterend",hl);
+}
+var n=0;var iv=setInterval(function(){apply();if(++n>40)clearInterval(iv);},700);
+document.addEventListener("DOMContentLoaded",apply);
+})();
+</script>
