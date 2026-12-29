@@ -672,7 +672,7 @@
       const s = data.sections;
 
       document.getElementById('reportProfileName').textContent = appState.lead.name || 'LinkedIn Member';
-      document.getElementById('verdictHeadline').textContent = data.verdict_headline;
+      document.getElementById('verdictHeadline').textContent = String(data.verdict_headline || '').replace(/Your profile is not good enough yet\. SEO is not optimised, search ranking is low and you are not visible enough to recruiters\. Fixing these gaps can help you get good job opportunities\.\s*/g, '').trim();
       document.getElementById('ctaCurrentScore').textContent = `${score}/100`;
 
       // Animate Gauge Ring
@@ -817,7 +817,7 @@ window.renderScorecard=function(data){
  var prof=data.profile||{};
  var name=prof.name||(window.appState&&appState.lead&&appState.lead.name)||'Your Profile';
  document.getElementById('reportProfileName').textContent=name;
- document.getElementById('verdictHeadline').textContent=data.verdict_headline||'Your LinkedIn profile audit is ready.';
+ document.getElementById('verdictHeadline').textContent=String(data.verdict_headline||'Your LinkedIn profile audit is ready.').replace(/Your profile is not good enough yet\. SEO is not optimised, search ranking is low and you are not visible enough to recruiters\. Fixing these gaps can help you get good job opportunities\.\s*/g,'').trim();try{var _p=data.profile||{};var _s=data.sections||{};var _who=_p.name||'This profile';var _role=[_p.current_title||_p.title||'',_p.current_company||_p.company||''].filter(Boolean).join(' at ');var _h=(_s.headline&&_s.headline.score!=null)?_s.headline.score:'-';var _k=(_s.skills&&_s.skills.score!=null)?_s.skills.score:'-';document.querySelectorAll('p').forEach(function(el){if(el.textContent.indexOf('Your SEO is not optimised')===0){el.textContent=_who+(_role?' ('+_role+')':'')+' scored '+_h+' on headline keywords and '+_k+' on skills in this audit, so recruiter searches for the roles this profile targets are unlikely to surface it near the top yet.';}if(el.textContent.indexOf('Fixing these gaps can help you rank')===0){el.textContent='Strengthening the headline and skills keyword signals for '+_who+' is one of the fastest ways to improve discoverability for this specific profile.';}});}catch(e){}
  var score=data.total_score;
  document.getElementById('finalScoreNumber').textContent=score;
  var ring=document.getElementById('scoreRing');
