@@ -892,7 +892,7 @@ if(location.search.indexOf('demo=1')>-1){document.addEventListener('DOMContentLo
 </script>
 <script> (function(){var id=new URLSearchParams(location.search).get('report');if(!id)return;document.addEventListener('DOMContentLoaded',function(){try{switchStage('stageResults');}catch(e){}var grid=document.getElementById('copySectionsGrid');if(grid)grid.innerHTML='<div class="glass-card rounded-2xl p-6 text-white">Loading your saved LinkedIn audit report...</div>';fetch(appState.webhookUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'getAuditReport',reportId:id})}).then(function(r){return r.json();}).then(function(data){if(!data||data.status!=='ok')throw new Error((data&&data.message)||'Report not found');if(data.profile&&data.profile.name)appState.name=data.profile.name;renderScorecard(data);}).catch(function(err){if(grid)grid.innerHTML='<div class="glass-card rounded-2xl p-6 text-white">This report link could not be loaded. Please check the link or run a fresh audit.</div>';});});})(); </script> </body>
 
-</html>
+
 <script>
 /* Report link fix: keep the browser URL on ?report=ID after an audit completes
    and offer a visible Copy Report Link button, so a copied link reopens the
@@ -1065,3 +1065,5 @@ if(location.search.indexOf('demo=1')>-1){document.addEventListener('DOMContentLo
   });
 })();
 </script>
+
+</html>
