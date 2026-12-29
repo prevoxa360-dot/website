@@ -893,3 +893,175 @@ if(location.search.indexOf('demo=1')>-1){document.addEventListener('DOMContentLo
 <script> (function(){var id=new URLSearchParams(location.search).get('report');if(!id)return;document.addEventListener('DOMContentLoaded',function(){try{switchStage('stageResults');}catch(e){}var grid=document.getElementById('copySectionsGrid');if(grid)grid.innerHTML='<div class="glass-card rounded-2xl p-6 text-white">Loading your saved LinkedIn audit report...</div>';fetch(appState.webhookUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'getAuditReport',reportId:id})}).then(function(r){return r.json();}).then(function(data){if(!data||data.status!=='ok')throw new Error((data&&data.message)||'Report not found');if(data.profile&&data.profile.name)appState.name=data.profile.name;renderScorecard(data);}).catch(function(err){if(grid)grid.innerHTML='<div class="glass-card rounded-2xl p-6 text-white">This report link could not be loaded. Please check the link or run a fresh audit.</div>';});});})(); </script> </body>
 
 </html>
+<script>
+/* Report link fix: keep the browser URL on ?report=ID after an audit completes
+   and offer a visible Copy Report Link button, so a copied link reopens the
+   same saved report instead of the blank audit form. */
+(function () {
+  var currentReportId = new URLSearchParams(location.search).get('report') || '';
+
+  function validId(v) {
+    return (typeof v === 'string' && /^[A-Za-z0-9_-]{8,128}$/.test(v.trim())) ? v.trim() : '';
+  }
+  function idFromString(s) {
+    if (typeof s !== 'string') return '';
+    var m = s.match(/[?&]report=([A-Za-z0-9_-]{8,128})/);
+    return m ? m[1] : '';
+  }
+  function findId(obj, depth) {
+    if (!obj || depth > 6) return '';
+    if (typeof obj === 'string') return idFromString(obj);
+    if (typeof obj !== 'object') return '';
+    var idKeys = ['report_id', 'reportId', 'reportID', 'report_token', 'reportToken', 'saved_report_id', 'savedReportId'];
+    for (var i = 0; i < idKeys.length; i++) {
+      var v = validId(obj[idKeys[i]]);
+      if (v) return v;
+    }
+    var urlKeys = ['report_url', 'reportUrl', 'report_link', 'reportLink', 'share_url', 'shareUrl', 'audit_report_url'];
+    for (var j = 0; j < urlKeys.length; j++) {
+      var u = idFromString(obj[urlKeys[j]]);
+      if (u) return u;
+    }
+    if (obj.report) {
+      var r = validId(obj.report) || findId(obj.report, depth + 1);
+      if (r) return r;
+      if (typeof obj.report === 'object') {
+        var rid = validId(obj.report.id);
+        if (rid) return rid;
+      }
+    }
+    if (depth <= 1 && typeof obj.id === 'string' && /^[a-f0-9]{32}$/i.test(obj.id)) return obj.id;
+    for (var k in obj) {
+      if (Object.prototype.hasOwnProperty.call(obj, k)) {
+        var found = findId(obj[k], depth + 1);
+        if (found) return found;
+      }
+    }
+    return '';
+  }
+  function reportUrl() {
+    return location.origin + location.pathname + '?report=' + encodeURIComponent(currentReportId);
+  }
+  function ensureCopyButton() {
+    if (!currentReportId) return;
+    var stage = document.getElementById('stageResults');
+    if (!stage || stage.classList.contains('hidden')) return;
+    if (document.getElementById('copyReportLinkBtn')) return;
+    var btn = document.createElement('button');
+    btn.id = 'copyReportLinkBtn';
+    btn.type = 'button';
+    btn.textContent = '\uD83D\uDD17 Copy Report Link';
+    btn.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-navy-950 text-sm font-bold transition shadow-lg shadow-gold-500/20';
+    btn.addEventListener('click', function () {
+      var url = reportUrl();
+      function done() {
+        btn.textContent = '\u2713 Report Link Copied';
+        setTimeout(function () { btn.textContent = '\uD83D\uDD17 Copy Report Link'; }, 2500);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          if (document.execCommand('copy')) { done(); }
+          else { window.prompt('Copy your report link:', url); }
+        } catch (e) {
+          window.prompt('Copy your report link:', url);
+        }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    });
+    var anchor = null;
+    var buttons = stage.querySelectorAll('button');
+    for (var i = 0; i < buttons.length; i++) {
+      if (buttons[i].textContent.indexOf('Audit Another') > -1) { anchor = buttons[i]; break; }
+    }
+    if (anchor && anchor.parentElement) {
+      anchor.parentElement.style.flexWrap = 'wrap';
+      anchor.parentElement.style.gap = '0.75rem';
+      anchor.parentElement.insertBefore(btn, anchor);
+    } else {
+      stage.insertBefore(btn, stage.firstChild);
+    }
+  }
+  function applyReportId(id) {
+    id = validId(id);
+    if (!id) return false;
+    currentReportId = id;
+    try { history.replaceState({ report: id }, '', reportUrl()); } catch (e) {}
+    ensureCopyButton();
+    setTimeout(ensureCopyButton, 100);
+    setTimeout(ensureCopyButton, 600);
+    return true;
+  }
+
+  /* Capture the report ID from the audit backend response, whatever field
+     name it arrives in, even if renderScorecard only receives scores. */
+  if (window.fetch && !window.__prevoxaReportFetchWrapped) {
+    window.__prevoxaReportFetchWrapped = true;
+    var origFetch = window.fetch;
+    window.fetch = function () {
+      var p = origFetch.apply(this, arguments);
+      try {
+        p.then(function (res) {
+          try {
+            res.clone().json().then(function (data) {
+              var id = findId(data, 0);
+              if (id) applyReportId(id);
+            }).catch(function () {});
+          } catch (e) {}
+        }).catch(function () {});
+      } catch (e) {}
+      return p;
+    };
+  }
+
+  var prevRender = window.renderScorecard;
+  if (typeof prevRender === 'function') {
+    window.renderScorecard = function (data) {
+      var result = prevRender.apply(this, arguments);
+      var id = findId(data, 0) || currentReportId;
+      if (id) applyReportId(id);
+      return result;
+    };
+  }
+
+  document.addEventListener('click', function (ev) {
+    var t = ev.target;
+    while (t && t !== document.body) {
+      if (t.tagName === 'BUTTON' && t.textContent.indexOf('Audit Another') > -1) {
+        currentReportId = '';
+        var old = document.getElementById('copyReportLinkBtn');
+        if (old) old.remove();
+        try { history.replaceState({}, '', location.pathname); } catch (e) {}
+        break;
+      }
+      t = t.parentElement;
+    }
+  }, true);
+
+  document.addEventListener('DOMContentLoaded', function () {
+    /* Remove the public webhook configure button from the footer. */
+    var all = document.querySelectorAll('button');
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].textContent.indexOf('Configure Live Webhook') > -1) all[i].remove();
+    }
+    if (currentReportId) {
+      ensureCopyButton();
+      var tries = 0;
+      var timer = setInterval(function () {
+        ensureCopyButton();
+        if (document.getElementById('copyReportLinkBtn') || ++tries > 20) clearInterval(timer);
+      }, 500);
+    }
+  });
+})();
+</script>
