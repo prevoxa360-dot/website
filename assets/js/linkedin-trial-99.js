@@ -1,7 +1,7 @@
 /* Prevoxa360 LinkedIn Trial 99 preview. Save at every step, then Razorpay Rs99. No LinkedIn password asked. */
 (function () {
   var BACKEND = 'https://script.google.com/macros/s/AKfycbzsC1xhC5lMAhKcTNyvD0AHe1l-CbRQMLtZogQrFJcvXBD1_5LYbS2WqtNfsCJTXKYG/exec';
-  var LEAD_URL = 'https://script.google.com/macros/s/AKfycbwYjFRXPYZ64jfLBR2D-pDuJYYMSC0d_YhKHvBSy13KC7YiO2xoP9Go4_ib3ZXBU511/exec';
+  var LEAD_URL = 'https://script.google.com/macros/s/AKfycbxC1pZM_ITJs_5eSPaulYTcr_U_qa_4hDno5vWWnJ-E3juDm3LZysKtw_pfN7LHe2Oe/exec';
   var busy = false;
   var style = document.createElement('style');
   style.textContent = 'header img[src="/logo.png"],a img[src="/logo.png"]{width:auto!important;height:44px!important;object-fit:contain!important;background:#fff;border-radius:8px;padding:2px}';
@@ -16,7 +16,7 @@
     return name.length >= 2 && /^[6-9][0-9]{9}$/.test(phone) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
   }
   function saveLead(name, phone, email, designation) {
-    var payload = { action: 'profile_review_lead', service: 'LinkedIn Profile Review', serviceKey: 'profile-review', name: name, contact: phone, email: email, designation: designation + ' Page ' + location.href, coupon: '', source: 'https://www.prevoxa360.com/linkedin-profile-review/', submittedAt: new Date().toISOString() };
+    var payload = { action: 'trial_99_lead', service: 'trial_99', name: name, mobile: phone, contact: phone, email: email, designation: designation, source: designation.split(' | ')[0], page: location.href };
     return fetch(LEAD_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).catch(function () {});
   }
   function fieldVal(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
@@ -65,7 +65,7 @@
     saveLead(name, phone, email, designation).then(function () {
       return new Promise(function (resolve) { setTimeout(resolve, 600); });
     }).then(function () {
-      var payload = { action: 'createPaymentOrder', service: 'trial_99', productId: 'trial_99', svc: 'trial_99', couponCode: '', customer: { name: name, email: email, contact: phone, mobile: phone }, source: location.href };
+      var payload = { action: 'createPaymentOrder', service: 'trial_99', productId: 'trial_99', svc: 'trial_99', couponCode: '', name: name, mobile: phone, email: email, designation: designation, customer: { name: name, email: email, contact: phone, mobile: phone }, source: location.href };
       return fetch(BACKEND, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) }).then(function (r) { return r.json(); });
     }).then(function (order) {
       if (!order || order.status !== 'ok' || !order.orderId) throw new Error((order && order.message) || 'Could not create payment order. Please try again.');
