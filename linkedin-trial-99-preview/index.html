@@ -652,7 +652,7 @@
             </div>
             <h3 class="font-display font-bold text-lg text-white">Secure Onboarding</h3>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              No LinkedIn password is asked on this website. Your account manager connects after payment for secure onboarding.
+              No LinkedIn ID or password is ever asked. You share only your LinkedIn URL, and one of our executives will connect with you to start it.
             </p>
           </div>
 
@@ -667,7 +667,7 @@
             </div>
             <h3 class="font-display font-bold text-lg text-white">Mutual NDA Protection</h3>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Signed digitally before onboarding begins. Guarantees strict confidentiality, zero inbox snooping, and instant credential deletion on request.
+              Signed digitally after payment, before you share your LinkedIn URL. Guarantees strict confidentiality and zero inbox snooping.
             </p>
           </div>
 
@@ -831,11 +831,9 @@
               </span>
               <!-- Billing Switch -->
               <div class="inline-flex bg-navy-950 p-1 rounded-xl border border-white/10 text-xs">
-                <button type="button" onclick="setPlanCycle('quarterly', this)"
                   class="plan-toggle px-2.5 py-1 rounded-lg bg-gold-400 text-navy-950 font-bold cursor-pointer">
                   90 Days
                 </button>
-                <button type="button" onclick="setPlanCycle('monthly', this)"
                   class="plan-toggle px-2.5 py-1 rounded-lg text-slate-300 font-bold cursor-pointer">
                   Monthly
                 </button>
@@ -847,12 +845,12 @@
 
             <div class="my-6 pb-6 border-b border-white/15">
               <div class="flex items-baseline gap-3">
-                <span id="fullPlanPrice" class="font-display font-extrabold text-4xl sm:text-5xl text-gold-300">₹49,999</span>
-                <span id="fullPlanStrike" class="text-lg text-slate-400 line-through">₹59,999</span>
+                <span id="fullPlanPrice" class="font-display font-extrabold text-4xl sm:text-5xl text-gold-300">₹15,000</span>
+                <span class="text-lg text-slate-300 font-semibold">per month</span>
                 <span class="text-xs text-slate-300 font-semibold">+ GST</span>
               </div>
               <div id="fullPlanSub" class="text-xs text-emerald-300 font-semibold mt-1">
-                Complete 90 Day Quarter Execution (Or ₹15,000 per month retainer option)
+                Upgrade to the full plan after your trial at just ₹15,000 per month
               </div>
             </div>
 
@@ -863,7 +861,7 @@
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-gold-400 font-extrabold">&#10003;</span>
-                <span><strong>40 to 45 Authority Posts per Quarter:</strong> Carousels, frameworks &amp; executive stories</span>
+                <span><strong>Authority Posts Every Month:</strong> Carousels, frameworks &amp; executive stories</span>
               </li>
               <li class="flex items-start gap-3">
                 <span class="text-gold-400 font-extrabold">&#10003;</span>
@@ -897,7 +895,7 @@
         <span class="text-xs font-bold uppercase tracking-widest text-emerald-800">Fast 3 Minute Activation</span>
         <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900">Simple 4 Step Onboarding Flow</h2>
         <p class="text-slate-600 text-base">
-          Complete your profile link, sign the mutual NDA, and activate your ₹99 trial in one seamless flow.
+          Share your details, pay ₹99, sign the NDA, then share only your LinkedIn URL. No ID or password is ever asked.
         </p>
       </div>
 
@@ -905,7 +903,7 @@
         <!-- Step 1 -->
         <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 relative">
           <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-gold-300 text-xs font-extrabold mb-4">Step 01</span>
-          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Basic Details</h3>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Details</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
             Enter your full name, WhatsApp number, and email address so your dedicated manager can connect with you.
           </p>
@@ -914,27 +912,27 @@
         <!-- Step 2 -->
         <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 relative">
           <span class="inline-block px-3 py-1 rounded-full bg-emerald-900 text-white text-xs font-extrabold mb-4">Step 02</span>
-          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">LinkedIn URL &amp; Goal</h3>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">₹99 Payment</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Share your LinkedIn profile link and choose Career Growth or Business Authority so we capture your Day 1 baseline.
+            Pay ₹99 securely via Razorpay. If the payment window closes or fails, you can retry or WhatsApp us for help.
           </p>
         </div>
 
         <!-- Step 3 -->
         <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 relative">
           <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-gold-300 text-xs font-extrabold mb-4">Step 03</span>
-          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Mutual NDA Signature</h3>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">NDA</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Review and digitally sign our mutual confidentiality agreement protecting your privacy and account security.
+            After payment, accept and digitally sign our mutual confidentiality agreement protecting your privacy.
           </p>
         </div>
 
         <!-- Step 4 -->
         <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 relative">
           <span class="inline-block px-3 py-1 rounded-full bg-gold-400 text-navy-950 text-xs font-extrabold mb-4">Step 04</span>
-          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">₹99 Payment and Secure Onboarding</h3>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">LinkedIn URL</h3>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Complete your one time ₹99 trial activation. Your manager then connects for secure onboarding.
+            Share only your LinkedIn profile URL. No ID or password is ever asked. One of our executives will then connect with you to start it.
           </p>
         </div>
       </div>
@@ -1051,7 +1049,7 @@
               <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full">+220 Followers in 10 Days</span>
             </div>
             <p class="text-sm text-slate-700 leading-relaxed mb-5">
-              "Every single connection added was a SaaS VP or enterprise buyer in India and Singapore. Seeing the Day 1 vs Day 10 report made upgrading to the quarterly plan an easy decision."
+              "Every single connection added was a SaaS VP or enterprise buyer in India and Singapore. Seeing the Day 1 vs Day 10 report made upgrading to the full plan at just ₹15,000 per month an easy decision."
             </p>
           </div>
           <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
@@ -1142,7 +1140,7 @@
             <span class="faq-icon text-xl text-gold-600 font-extrabold">+</span>
           </button>
           <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
-            Before you enter your login credentials in Step 4, you digitally sign our Mutual NDA in Step 3. It legally binds Prevoxa360 to strict confidentiality, prohibits unauthorized direct messages or data sharing, and guarantees immediate access removal whenever you request it.
+            After your ₹99 payment in Step 2, you digitally sign our Mutual NDA in Step 3, then share only your LinkedIn URL in Step 4. No ID or password is ever asked. It legally binds Prevoxa360 to strict confidentiality, prohibits unauthorized direct messages or data sharing, and guarantees immediate access removal whenever you request it.
           </div>
         </div>
 
@@ -1166,7 +1164,7 @@
             <span class="faq-icon text-xl text-gold-600 font-extrabold">+</span>
           </button>
           <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
-            On Day 10 we present your baseline vs Day 10 performance report. You are under zero obligation to continue. If you love the momentum, you can upgrade to our Full Scale Managed Program at ₹49,999 + GST for 90 days or choose our ₹15,000 per month retainer plan.
+            On Day 10 we present your baseline vs Day 10 performance report. You are under zero obligation to continue. If you love the momentum, you can upgrade to our Full Scale Managed Program at just ₹15,000 per month or choose our ₹15,000 per month retainer plan.
           </div>
         </div>
       </div>
@@ -1183,7 +1181,7 @@
         Ready to Turn Your LinkedIn Profile Into a Magnet for High Value Opportunities?
       </h2>
       <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
-        Complete your onboarding, sign the mutual NDA, and let our specialists execute your 10 day growth sprint.
+        Share your details, pay ₹99, sign the NDA, then share only your LinkedIn URL. No ID or password is ever asked.
       </p>
       <div class="pt-2">
         <button type="button" onclick="openOnboardingModal()"
@@ -1243,15 +1241,15 @@
           </div>
           <div>
             <div id="mBar2" class="h-1.5 rounded-full bg-navy-700 transition-all"></div>
-            <div id="mLbl2" class="text-[11px] font-medium text-slate-400 mt-1 truncate">2. LinkedIn</div>
+            <div id="mLbl2" class="text-[11px] font-medium text-slate-400 mt-1 truncate">2. Payment</div>
           </div>
           <div>
             <div id="mBar3" class="h-1.5 rounded-full bg-navy-700 transition-all"></div>
-            <div id="mLbl3" class="text-[11px] font-medium text-slate-400 mt-1 truncate">3. NDA Sign</div>
+            <div id="mLbl3" class="text-[11px] font-medium text-slate-400 mt-1 truncate">3. NDA</div>
           </div>
           <div>
             <div id="mBar4" class="h-1.5 rounded-full bg-navy-700 transition-all"></div>
-            <div id="mLbl4" class="text-[11px] font-medium text-slate-400 mt-1 truncate">4. Pay ₹99</div>
+            <div id="mLbl4" class="text-[11px] font-medium text-slate-400 mt-1 truncate">4. LinkedIn URL</div>
           </div>
         </div>
       </div>
@@ -1266,7 +1264,7 @@
       <div id="mStep1" class="step-animate p-5 sm:p-7 space-y-4">
         <div>
           <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">Start Your ₹99 10 Day Trial</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Step 1: Enter your contact details for your dedicated Account Manager</p>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Step 1: Enter your name, WhatsApp number and email</p>
         </div>
 
         <div class="space-y-3.5">
@@ -1300,16 +1298,16 @@
 
         <button type="button" onclick="validateModalStep1()"
           class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-300 hover:from-gold-300 hover:to-gold-200 text-navy-950 font-display font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
-          <span>Continue to LinkedIn Profile</span>
+          <span>Continue to ₹99 Payment</span>
           <span>&rarr;</span>
         </button>
       </div>
 
-      <!-- STEP 2: LinkedIn URL & Primary Goal -->
+      <!-- STEP 4: LinkedIn URL only (shown after NDA) -->
       <div id="mStep2" class="step-animate hidden p-5 sm:p-7 space-y-4">
         <div class="flex items-center justify-between">
-          <button type="button" onclick="goModalStep(1)" class="text-xs font-bold text-slate-500 hover:text-navy-900 cursor-pointer">
-            &larr; Back to Details
+          <button type="button" onclick="goModalStep(3)" class="text-xs font-bold text-slate-500 hover:text-navy-900 cursor-pointer">
+            &larr; Back to NDA
           </button>
           <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
             Hi, <span id="mGreetingName">Leader</span>
@@ -1317,8 +1315,8 @@
         </div>
 
         <div>
-          <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">Your LinkedIn Profile &amp; Goal</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Step 2: Share your profile URL so we can capture your Day 1 baseline</p>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">Your LinkedIn URL</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Step 4: Share only your LinkedIn profile URL. No ID or password is ever asked.</p>
         </div>
 
         <div class="space-y-4">
@@ -1328,27 +1326,12 @@
               class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-navy-900 text-sm font-medium focus:outline-none focus:bg-white focus:border-emerald-800" />
           </div>
 
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-2">Select Your Primary 10 Day Objective *</label>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button type="button" data-goal="Career Growth & Leadership Roles" onclick="selectModalGoal(this)"
-                class="m-goal-btn p-3.5 rounded-xl border-2 border-emerald-800 bg-emerald-50 text-left transition-all cursor-pointer">
-                <div class="font-bold text-sm text-emerald-950">Career Growth</div>
-                <div class="text-xs text-slate-600 mt-0.5">Attract senior roles, recruiters &amp; executive visibility</div>
-              </button>
-
-              <button type="button" data-goal="Business Authority & Inbound Leads" onclick="selectModalGoal(this)"
-                class="m-goal-btn p-3.5 rounded-xl border border-slate-300 bg-slate-50 text-left transition-all cursor-pointer">
-                <div class="font-bold text-sm text-navy-900">Business Authority</div>
-                <div class="text-xs text-slate-600 mt-0.5">Build founder credibility, CXO network &amp; client leads</div>
-              </button>
-            </div>
-          </div>
+          
         </div>
 
         <button type="button" onclick="validateModalStep2()"
           class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-300 hover:from-gold-300 hover:to-gold-200 text-navy-950 font-display font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
-          <span>Next: Review Mutual NDA</span>
+          <span>Finish and Submit LinkedIn URL</span>
           <span>&rarr;</span>
         </button>
       </div>
@@ -1357,7 +1340,7 @@
       <div id="mStep3" class="step-animate hidden p-5 sm:p-7 space-y-4">
         <div class="flex items-center justify-between">
           <button type="button" onclick="goModalStep(2)" class="text-xs font-bold text-slate-500 hover:text-navy-900 cursor-pointer">
-            &larr; Back to LinkedIn URL
+            &larr; Back to Payment
           </button>
           <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900 bg-emerald-100 px-2.5 py-0.5 rounded-full">
             Legal Protection
@@ -1366,7 +1349,7 @@
 
         <div>
           <h3 class="font-display text-xl font-extrabold text-navy-900">Mutual Non Disclosure Agreement</h3>
-          <p class="text-xs text-slate-600 mt-0.5">Step 3: Review and digitally sign before trial activation</p>
+          <p class="text-xs text-slate-600 mt-0.5">Step 3: Payment received. Please accept and digitally sign the NDA</p>
         </div>
 
         <div class="nda-scroll h-40 overflow-y-auto rounded-xl border border-slate-300 bg-slate-50 p-3.5 text-xs text-slate-700 space-y-2.5 leading-relaxed">
@@ -1401,18 +1384,15 @@
 
         <button type="button" onclick="validateModalStep3()"
           class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-300 hover:from-gold-300 hover:to-gold-200 text-navy-950 font-display font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
-          <span>Accept NDA &amp; Proceed to ₹99 Activation</span>
+          <span>Accept NDA &amp; Continue to LinkedIn URL</span>
           <span>&rarr;</span>
         </button>
       </div>
 
-      <!-- STEP 4: Encrypted LinkedIn Credentials + ₹99 Payment -->
-      <div id="mStep4" class="step-animate hidden p-5 sm:p-7 space-y-4">
-        <div class="flex items-center justify-between">
-          <button type="button" onclick="goModalStep(3)" class="text-xs font-bold text-slate-500 hover:text-navy-900 cursor-pointer">
-            &larr; Back to NDA
+      <!-- STEP 2: ₹99 Payment (shown after Details) --><div id="mStep4" class="step-animate hidden p-5 sm:p-7 space-y-4"><div class="flex items-center justify-between"><button type="button" onclick="goModalStep(1)" class="text-xs font-bold text-slate-500 hover:text-navy-900 cursor-pointer">
+            &larr; Back to Details
           </button>
-          <span class="text-xs font-extrabold text-emerald-800">Secure Payment</span>
+          <span class="text-xs font-extrabold text-emerald-800">Step 2: Secure ₹99 Payment</span>
         </div>
 
         <div class="rounded-xl bg-emerald-900 text-white p-3 flex items-center justify-between gap-2 text-xs">
@@ -1421,7 +1401,7 @@
         </div>
 
         <div class="space-y-3">
-          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900 font-semibold">No LinkedIn password is asked on this website. After payment, your account manager connects with you for secure onboarding.</div>
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900 font-semibold">No LinkedIn password is asked on this website. After payment, you will sign the NDA and then share only your LinkedIn URL. If the payment window closes or fails, tap Pay ₹99 to retry or WhatsApp us on 9211487714 for help.</div>
 
           <!-- Payment Method Selection -->
           <div>
@@ -1450,18 +1430,18 @@
         </button>
 
         <p class="text-[11px] text-center text-slate-500">
-          One time ₹99 payment via Razorpay Secure Gateway &bull; Zero auto renewal
+          One time ₹99 payment via Razorpay Secure Gateway &bull; Zero auto renewal<br>If the payment window closes or fails, tap Pay ₹99 to retry or <a href="https://wa.me/919211487714?text=Hi%2C%20I%20need%20help%20with%20my%20Rs99%20trial%20payment" target="_blank" rel="noopener" class="font-bold text-emerald-700 underline">WhatsApp us for help</a>.
         </p>
       </div>
 
-      <!-- STEP 5: INSTANT CONFIRMATION RECEIPT -->
+      <!-- FINAL THANK YOU SCREEN -->
       <div id="mStep5" class="step-animate hidden p-5 sm:p-7 space-y-4">
         <div class="rounded-2xl bg-gradient-to-br from-emerald-900 to-navy-900 text-white p-5 text-center border border-gold-400/50 space-y-1.5">
           <div class="w-11 h-11 rounded-full bg-gold-400 text-navy-950 font-extrabold text-xl mx-auto flex items-center justify-center">
             &#10003;
           </div>
-          <h3 class="font-display text-xl font-extrabold">₹99 Trial Payment &amp; Onboarding Confirmed</h3>
-          <p class="text-xs text-emerald-200">Your Day 1 audit has been queued and your manager will connect for secure onboarding.</p>
+          <h3 class="font-display text-xl font-extrabold">Thank you. One of our executives will connect with you to start it.</h3>
+          <p class="text-xs text-emerald-200">Upgrade to the full plan at just ₹15,000 per month after your trial.</p>
           <div id="mReceiptRef" class="inline-block mt-1 px-3.5 py-1 rounded-full bg-navy-950 border border-gold-400/50 text-gold-300 font-mono text-xs font-bold">
             PRV360TRIAL9901
           </div>
@@ -1473,7 +1453,7 @@
             <span id="rName" class="font-bold text-navy-900">Client</span>
           </div>
           <div class="flex justify-between gap-2 border-b border-slate-200 pb-1.5">
-            <span class="text-slate-500">Trial Objective:</span>
+            <span class="text-slate-500">LinkedIn URL:</span>
             <span id="rGoal" class="font-bold text-emerald-900">Career Growth</span>
           </div>
           <div class="flex justify-between gap-2 border-b border-slate-200 pb-1.5">
@@ -1560,24 +1540,6 @@
       }
     }
 
-    // Pricing plan cycle switcher (90 Days ₹49,999 vs Monthly ₹15,000)
-    function setPlanCycle(cycle, btn) {
-      document.querySelectorAll('.plan-toggle').forEach(b => {
-        b.className = 'plan-toggle px-2.5 py-1 rounded-lg text-slate-300 font-bold cursor-pointer';
-      });
-      btn.className = 'plan-toggle px-2.5 py-1 rounded-lg bg-gold-400 text-navy-950 font-bold cursor-pointer';
-
-      if (cycle === 'monthly') {
-        document.getElementById('fullPlanPrice').textContent = '₹15,000';
-        document.getElementById('fullPlanStrike').textContent = '₹19,999';
-        document.getElementById('fullPlanSub').textContent = 'Flexible Monthly Retainer (Or save with 90 Day Quarter at ₹49,999)';
-      } else {
-        document.getElementById('fullPlanPrice').textContent = '₹49,999';
-        document.getElementById('fullPlanStrike').textContent = '₹59,999';
-        document.getElementById('fullPlanSub').textContent = 'Complete 90 Day Quarter Execution (Or ₹15,000 per month retainer option)';
-      }
-    }
-
     // FAQ Accordion Toggle
     function toggleFaq(index) {
       const items = document.querySelectorAll('#faqContainer > div');
@@ -1621,7 +1583,7 @@
       ['mStep1', 'mStep2', 'mStep3', 'mStep4', 'mStep5'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
-      document.getElementById('mStep' + stepNum).classList.remove('hidden');
+      document.getElementById('mStep' + ({1:1, 2:4, 3:3, 4:2, 5:5}[stepNum] || stepNum)).classList.remove('hidden'); // 1 Details, 2 Payment, 3 NDA, 4 LinkedIn URL, 5 Thank you
 
       const badge = document.getElementById('modalStepBadge');
       if (stepNum <= 4) {
@@ -1692,7 +1654,7 @@
         return;
       }
       trialState.linkedinUrl = url;
-      goModalStep(3);
+      document.getElementById('rGoal').textContent = url; goModalStep(5);
     }
 
     function validateModalStep3() {
@@ -1766,5 +1728,5 @@
   <div class="fixed bottom-0 left-0 right-0 z-40 p-3 bg-navy-950/95 backdrop-blur border-t border-gold-400/40 sm:hidden">
     <button type="button" onclick="openOnboardingModal()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-300 text-navy-950 font-display font-extrabold text-sm">Start 10 Day Trial at ₹99</button>
   </div>
-<script src="/assets/js/linkedin-trial-99.js?v=12"></script></body>
+<script src="/assets/js/linkedin-trial-99.js?v=13"></script></body>
 </html>
