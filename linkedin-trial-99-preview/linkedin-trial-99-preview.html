@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prevoxa360 Authority Engine | 10 Day LinkedIn Management Trial at ₹99</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              950: '#050C18',
+              900: '#071120',
+              800: '#0B192C',
+              700: '#132846',
+            },
+            emerald: {
+              950: '#062219',
+              900: '#0B3B2C',
+              800: '#115E46',
+              700: '#157A5B',
+              500: '#20C997',
+            },
+            gold: {
+              600: '#A67812',
+              500: '#C5921E',
+              400: '#D4AF37',
+              300: '#E0AA2B',
+              200: '#F5DF99',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0B192C;
+      overflow-x: hidden;
+    }
+
+    .hero-surface {
+      background:
+        radial-gradient(circle at 12% 20%, rgba(17, 94, 70, 0.34) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, rgba(212, 175, 55, 0.18) 0%, transparent 42%),
+        linear-gradient(135deg, #071120 0%, #0B192C 60%, #08291F 100%);
+    }
+
+    .glass-dark {
+      background: rgba(11, 25, 44, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+    }
+
+    .gold-glow {
+      box-shadow: 0 18px 42px rgba(212, 175, 55, 0.24);
+    }
+
+    .card-elevated {
+      box-shadow: 0 10px 30px rgba(7, 17, 32, 0.06);
+    }
+
+    .nda-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .nda-scroll::-webkit-scrollbar-track {
+      background: #F1F5F9;
+      border-radius: 8px;
+    }
+    .nda-scroll::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 8px;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .step-animate {
+      animation: fadeSlide 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-400 selection:text-navy-950">
+
+  <!-- 1. TOP URGENCY BAR -->
+  <div class="bg-gradient-to-r from-emerald-950 via-navy-950 to-emerald-950 text-white border-b border-gold-400/35 px-4 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs sm:text-sm">
+      <div class="flex items-center gap-2.5 font-semibold">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-400/20 text-gold-300 border border-gold-400/40 text-[11px] font-bold uppercase tracking-wider">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold-300 animate-ping"></span>
+          Priority Cohort
+        </span>
+        <span>Limited Trial Intake: Only <strong class="text-gold-300">7 Priority Slots</strong> Remaining Today</span>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-1.5 text-slate-200 font-medium">
+          <span>Offer Closes in</span>
+          <span id="urgencyTimer" class="font-mono font-extrabold text-gold-300 bg-navy-800 px-2 py-0.5 rounded border border-gold-400/40">09:47</span>
+        </div>
+        <button type="button" onclick="openOnboardingModal()"
+          class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1 rounded-lg bg-gold-400 hover:bg-gold-300 text-navy-950 font-bold text-xs transition-all cursor-pointer">
+          <span>Claim ₹99 Slot</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Brand Wordmark -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="/logo.png" alt="Prevoxa360" class="w-11 h-11 object-contain" />
+        <div>
+          <div class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white leading-none">
+            Prevoxa<span class="text-gold-400">360</span>
+          </div>
+          <div class="text-[11px] font-semibold text-emerald-400 tracking-wide mt-0.5">Authority Engine</div>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#overview" class="hover:text-gold-300 transition-colors">Overview</a>
+        <a href="#beforeAfter" class="hover:text-gold-300 transition-colors">Before &amp; After</a>
+        <a href="#howItWorks" class="hover:text-gold-300 transition-colors">How It Works</a>
+        <a href="#pricing" class="hover:text-gold-300 transition-colors">Pricing</a>
+        <a href="#faq" class="hover:text-gold-300 transition-colors">FAQ</a>
+      </nav>
+
+      <!-- Header CTA -->
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openOnboardingModal()"
+          class="px-4 sm:px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-300 hover:from-gold-300 hover:to-gold-200 text-navy-950 font-display font-extrabold text-xs sm:text-sm shadow-lg transition-all cursor-pointer">
+          Start ₹99 Trial
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. HERO SECTION (2 COLUMN) -->
+  <section class="hero-surface text-white pt-10 pb-16 sm:pt-14 sm:pb-24 border-b border-gold-400/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-emerald-900/80 border border-emerald-500/40 text-emerald-200 text-xs font-bold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+            <span>Trusted by Working Professionals, Founders &amp; Senior Leaders across India</span>
+          </div>
+
+          <h1 class="font-display text-3xl sm:text-4xl lg:text-[46px] font-extrabold leading-[1.14] tracking-tight text-white">
+            Get Prevoxa360 Authority Engine for LinkedIn Profile Growth at <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-200 via-gold-400 to-emerald-400">₹99 for 10 Days</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+            Experience complete LinkedIn execution including a profile makeover, authority content posting, daily strategic commenting, and relevant connection growth with just 15 minutes of your input each week.
+          </p>
+
+          <!-- Key Deliverables Pill Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+            <div class="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-slate-200 flex items-center gap-2">
+              <span class="text-gold-400 font-bold">&#10003;</span>
+              <span>Profile Makeover</span>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-slate-200 flex items-center gap-2">
+              <span class="text-gold-400 font-bold">&#10003;</span>
+              <span>Authority Posts</span>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-slate-200 flex items-center gap-2">
+              <span class="text-gold-400 font-bold">&#10003;</span>
+              <span>Daily Commenting</span>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/10 px-3.5 py-2.5 text-xs font-semibold text-slate-200 flex items-center gap-2">
+              <span class="text-gold-400 font-bold">&#10003;</span>
+              <span>Targeted Network</span>
+            </div>
+          </div>
+
+          <!-- Primary CTA & Micro Trust Strip -->
+          <div class="space-y-3 pt-2">
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <button type="button" onclick="openOnboardingModal()"
+                class="px-7 py-4 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-300 hover:from-gold-300 hover:to-gold-200 text-navy-950 font-display font-extrabold text-base sm:text-lg gold-glow flex items-center justify-center gap-2.5 transition-all transform active:scale-[0.99] cursor-pointer">
+                <span>Start 10 Day Trial at ₹99</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+
+              <a href="#beforeAfter"
+                class="px-6 py-4 rounded-2xl border border-white/20 hover:border-gold-400/60 bg-white/5 text-white font-semibold text-sm sm:text-base text-center transition-all">
+                See Before &amp; After Impact
+              </a>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs sm:text-sm text-emerald-300 font-medium pt-1">
+              <span>One Time ₹99 Trial Fee</span>
+              <span class="text-slate-500">&bull;</span>
+              <span>Auto Renewal Off</span>
+              <span class="text-slate-500">&bull;</span>
+              <span>Dedicated Account Manager</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Hero Widget: Interactive Live LinkedIn Analytics Preview -->
+        <div class="lg:col-span-5">
+          <div class="glass-dark rounded-3xl p-5 sm:p-6 shadow-2xl animate-float">
+            <!-- Top Widget Header -->
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-white/10">
+              <div>
+                <div class="text-[11px] font-bold uppercase tracking-wider text-gold-300">Live Account Simulation</div>
+                <h2 class="font-display font-bold text-white text-base sm:text-lg">Last 10 Days Projection</h2>
+              </div>
+              <div class="flex items-center gap-1.5 bg-navy-950 p-1 rounded-xl border border-white/10">
+                <button type="button" onclick="setProjectionMode('career', this)"
+                  class="proj-btn px-2.5 py-1 rounded-lg bg-emerald-800 text-white text-[11px] font-bold transition-all cursor-pointer">
+                  Career
+                </button>
+                <button type="button" onclick="setProjectionMode('founder', this)"
+                  class="proj-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px] font-bold transition-all cursor-pointer">
+                  Founder
+                </button>
+              </div>
+            </div>
+
+            <!-- 4 Metric Boxes -->
+            <div class="grid grid-cols-2 gap-3 my-4">
+              <div class="rounded-2xl bg-navy-950/90 border border-white/10 p-3.5">
+                <div class="text-xs text-slate-400 font-medium">Profile Views</div>
+                <div class="flex items-baseline justify-between mt-1">
+                  <span id="statViews" class="font-display font-extrabold text-xl text-white">2,840</span>
+                  <span id="statViewsGain" class="text-xs font-bold text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded-full">+34%</span>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-navy-950/90 border border-white/10 p-3.5">
+                <div class="text-xs text-slate-400 font-medium">Post Impressions</div>
+                <div class="flex items-baseline justify-between mt-1">
+                  <span id="statImpressions" class="font-display font-extrabold text-xl text-white">42,600</span>
+                  <span id="statImpressionsGain" class="text-xs font-bold text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded-full">+41%</span>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-navy-950/90 border border-white/10 p-3.5">
+                <div class="text-xs text-slate-400 font-medium">Search Appearances</div>
+                <div class="flex items-baseline justify-between mt-1">
+                  <span id="statSearch" class="font-display font-extrabold text-xl text-white">3,190</span>
+                  <span id="statSearchGain" class="text-xs font-bold text-emerald-400 bg-emerald-950 px-2 py-0.5 rounded-full">+29%</span>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-navy-950/90 border border-white/10 p-3.5">
+                <div class="text-xs text-slate-400 font-medium">Relevant Connections</div>
+                <div class="flex items-baseline justify-between mt-1">
+                  <span id="statConnections" class="font-display font-extrabold text-xl text-gold-300">+145</span>
+                  <span class="text-xs font-bold text-gold-300 bg-gold-400/15 px-2 py-0.5 rounded-full">Targeted</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Animated SVG Trend Curve -->
+            <div class="rounded-2xl bg-navy-950/90 border border-white/10 p-4 mb-4">
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span class="text-slate-300 font-semibold">10 Day Authority Momentum Curve</span>
+                <span class="text-emerald-400 font-bold">Day 1 &rarr; Day 10</span>
+              </div>
+              <svg viewBox="0 0 360 88" class="w-full h-20 overflow-visible">
+                <defs>
+                  <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.35" />
+                    <stop offset="100%" stop-color="#115E46" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <!-- Subtle horizontal grid lines -->
+                <line x1="0" y1="20" x2="360" y2="20" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                <line x1="0" y1="50" x2="360" y2="50" stroke="rgba(255,255,255,0.06)" stroke-width="1" />
+                <line x1="0" y1="78" x2="360" y2="78" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+                <!-- Area under curve -->
+                <path d="M 8 72 C 65 68, 110 58, 175 44 C 235 30, 290 18, 352 10 L 352 80 L 8 80 Z" fill="url(#curveFill)" />
+                <!-- Main gold trend line -->
+                <path d="M 8 72 C 65 68, 110 58, 175 44 C 235 30, 290 18, 352 10" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round" />
+
+                <!-- Milestone dots -->
+                <circle cx="8" cy="72" r="4" fill="#94A3B8" />
+                <circle cx="175" cy="44" r="4.5" fill="#20C997" />
+                <circle cx="352" cy="10" r="5.5" fill="#D4AF37" stroke="#071120" stroke-width="2" />
+              </svg>
+              <div class="flex justify-between text-[10px] text-slate-400 font-semibold mt-1">
+                <span>Day 1 Baseline</span>
+                <span>Day 5 Content &amp; Outreach</span>
+                <span class="text-gold-300">Day 10 Surge</span>
+              </div>
+            </div>
+
+            <!-- LinkedIn Authority Score Bar & Top Strengths -->
+            <div class="rounded-2xl bg-gradient-to-r from-emerald-950 to-navy-950 border border-emerald-500/35 p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-xs font-bold text-white">LinkedIn Authority Score</div>
+                  <div class="text-[11px] text-slate-400">Upgraded from 46/100 baseline</div>
+                </div>
+                <div class="text-right">
+                  <span class="font-display font-extrabold text-xl text-gold-300">84</span>
+                  <span class="text-xs text-slate-400">/100</span>
+                  <span class="ml-1.5 text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-800 text-emerald-100">Strong</span>
+                </div>
+              </div>
+
+              <div class="w-full h-2 rounded-full bg-navy-800 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-gold-400" style="width: 84%"></div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+                <div class="bg-white/5 rounded-lg p-2">
+                  <span class="block font-bold text-emerald-300">Top Strength</span>
+                  <span class="text-slate-300">Headline &amp; Niche Authority</span>
+                </div>
+                <div class="bg-white/5 rounded-lg p-2">
+                  <span class="block font-bold text-gold-300">Active Opportunity</span>
+                  <span class="text-slate-300">High Intent Inbound Replies</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHAT IS PREVOXA360 AUTHORITY ENGINE? (4 CARD GRID) -->
+  <section id="overview" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold uppercase tracking-wider">
+          Done For You Growth System
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900">
+          What Is Prevoxa360 Authority Engine?
+        </h2>
+        <p class="text-slate-600 text-base sm:text-lg">
+          A dedicated human execution team that transforms your LinkedIn profile into a daily magnet for recruiters, enterprise buyers, and executive opportunities.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 card-elevated hover:border-gold-400 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Fully Managed by Prevoxa360</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            No writing posts late at night or worrying about algorithm shifts. Our specialists execute your makeover, posts, comments, and outreach daily.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 card-elevated hover:border-gold-400 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-gold-300 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Improve Search &amp; Feed Visibility</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            We align your headline, About section, and post topics with the exact keywords hiring managers and industry buyers search for every week.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 card-elevated hover:border-gold-400 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Grow Relevant Decision Maker Network</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Instead of random connection spam, we send curated requests to VPs, Founders, Recruiters, and niche peers aligned with your goal.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 card-elevated hover:border-gold-400 transition-all">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-900 text-gold-300 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Create Inbound Career &amp; Business Opportunities</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Consistent presence in industry comment threads and high trust profile positioning sparks natural profile visits and inbound conversations.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. WHAT IMPROVES IN 10 DAYS METRIC SHOWCASE GRID (4 CARDS) -->
+  <section class="py-16 sm:py-24 bg-navy-900 text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Measurable 10 Day Sprint</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">What Improves in 10 Days</h2>
+        <p class="text-slate-300 text-base">
+          We record your exact Day 1 baseline before touching your profile so you can verify every gain on Day 10.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Metric Card 1 -->
+        <div class="rounded-3xl bg-navy-800 border border-gold-400/30 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-300">Profile Authority</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-900 text-emerald-200 text-xs font-bold">Strong</span>
+            </div>
+            <div class="font-display font-extrabold text-3xl text-white mb-2">84 / 100</div>
+            <h3 class="font-bold text-base text-slate-100 mb-2">Profile Visibility Score</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Upgraded headline, visual banner alignment, and scannable About section built to convert profile visitors within 5 seconds.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <div class="w-full h-2 rounded-full bg-navy-950 overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-emerald-500 to-gold-400 rounded-full" style="width: 84%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric Card 2 -->
+        <div class="rounded-3xl bg-navy-800 border border-gold-400/30 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Feed Momentum</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold-400/20 text-gold-300 text-xs font-bold">Organic Lift</span>
+            </div>
+            <div class="font-display font-extrabold text-3xl text-emerald-400 mb-2">+38%</div>
+            <h3 class="font-bold text-base text-slate-100 mb-2">Reach &amp; Impression Growth</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Driven by 4 custom authority posts paired with daily strategic comments on active industry leader discussions.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs text-slate-400 font-medium">
+            Benchmarked against prior 10 day average
+          </div>
+        </div>
+
+        <!-- Metric Card 3 -->
+        <div class="rounded-3xl bg-navy-800 border border-gold-400/30 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-300">Network Quality</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-900 text-emerald-200 text-xs font-bold">Curated</span>
+            </div>
+            <div class="font-display font-extrabold text-3xl text-gold-300 mb-2">+145</div>
+            <h3 class="font-bold text-base text-slate-100 mb-2">Relevant Network Expansion</h3>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              100+ targeted connection invitations sent to decision makers, hiring leaders, and relevant industry peers in your domain.
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs text-slate-400 font-medium">
+            Increases both connections &amp; follower base
+          </div>
+        </div>
+
+        <!-- Metric Card 4 -->
+        <div class="rounded-3xl bg-navy-800 border border-gold-400/30 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Inbound Signals</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-gold-400/20 text-gold-300 text-xs font-bold">High Intent</span>
+            </div>
+            <h3 class="font-display font-extrabold text-xl text-white mb-3">Opportunity Signals</h3>
+            <ul class="space-y-2 text-xs text-slate-200">
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                <span>Recruiter &amp; Headhunter Profile Views</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>Qualified Client &amp; Partner Inquiries</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-gold-400"></span>
+                <span>Executive Peer Conversations</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                <span>Panel &amp; Speaking Invitations</span>
+              </li>
+            </ul>
+          </div>
+          <div class="mt-5 pt-4 border-t border-white/10 text-xs text-gold-300 font-semibold">
+            Real authority without cold spam
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. BEFORE VS AFTER COMPARISON SECTION -->
+  <section id="beforeAfter" class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-14">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-gold-400/20 border border-gold-400/50 text-navy-900 text-xs font-bold uppercase tracking-wider">
+          The Execution Difference
+        </span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900">
+          Stop Guessing. Start Compounding.
+        </h2>
+        <p class="text-slate-600 text-base">
+          See how Prevoxa360 replaces inconsistent solo effort with a disciplined daily growth system.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        <!-- BEFORE CARD -->
+        <div class="rounded-3xl bg-white border-2 border-red-200 p-7 sm:p-9 shadow-sm">
+          <div class="flex items-center justify-between gap-2 pb-5 mb-6 border-b border-red-100">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-red-700">Manual Solo Effort</span>
+              <h3 class="font-display text-2xl font-extrabold text-navy-900 mt-0.5">Before Prevoxa360</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-red-50 text-red-700 font-bold text-xs border border-red-200">
+              ~1 Hour Daily
+            </span>
+          </div>
+
+          <ul class="space-y-4 text-sm text-slate-700">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-red-100 text-red-700 font-bold flex items-center justify-center shrink-0 mt-0.5">&times;</span>
+              <span><strong>Outdated Resume Style Profile:</strong> Dense headline and summary that fail to communicate clear executive authority.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-red-100 text-red-700 font-bold flex items-center justify-center shrink-0 mt-0.5">&times;</span>
+              <span><strong>Confusion on Hooks &amp; Topics:</strong> Staring at a blank screen wondering what to post without sounding promotional.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-red-100 text-red-700 font-bold flex items-center justify-center shrink-0 mt-0.5">&times;</span>
+              <span><strong>Inconsistent Posting Schedule:</strong> Posting once a month and disappearing when work gets busy.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-red-100 text-red-700 font-bold flex items-center justify-center shrink-0 mt-0.5">&times;</span>
+              <span><strong>Random Connections &amp; Weak Reach:</strong> Accepting irrelevant requests while key decision makers never see your profile.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-red-100 text-red-700 font-bold flex items-center justify-center shrink-0 mt-0.5">&times;</span>
+              <span><strong>Zero Visibility Tracking:</strong> No structured measurement of profile views, search appearances, or follower quality.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- AFTER CARD -->
+        <div class="rounded-3xl bg-navy-900 text-white border-2 border-gold-400 p-7 sm:p-9 shadow-2xl relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2 pb-5 mb-6 border-b border-white/15">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-gold-300">Managed Execution</span>
+              <h3 class="font-display text-2xl font-extrabold text-white mt-0.5">After Prevoxa360</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-800 text-emerald-100 font-bold text-xs border border-emerald-500/40">
+              15 Mins Weekly Input
+            </span>
+          </div>
+
+          <ul class="space-y-4 text-sm text-slate-200">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-800 text-gold-300 font-bold flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+              <span><strong>Profile Makeover Included:</strong> Headline, banner, and About polish engineered for immediate credibility.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-800 text-gold-300 font-bold flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+              <span><strong>Ghostwritten Authority Posts:</strong> High signal content tailored to your experience, reviewed by you before publishing.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-800 text-gold-300 font-bold flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+              <span><strong>Daily Strategic Commenting:</strong> Thoughtful comments placed on top industry creators to capture targeted profile views.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-800 text-gold-300 font-bold flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+              <span><strong>Targeted Connection Outreach:</strong> Curated invitations sent daily to relevant leaders, founders, and recruiters.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-800 text-gold-300 font-bold flex items-center justify-center shrink-0 mt-0.5">&#10003;</span>
+              <span><strong>10 Day Growth Report:</strong> Clear Day 1 vs Day 10 analytics showing profile views, connections, and follower lift.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. SECURITY & TRUST SHIELD -->
+  <section class="py-16 sm:py-20 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-emerald-950 border border-gold-400/40 p-7 sm:p-11 text-white shadow-xl">
+        <div class="max-w-3xl mb-10">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold-400/15 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-wider mb-3">
+            Enterprise Grade Safety
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-white">
+            Prevoxa360 Account Protection Protocol
+          </h2>
+          <p class="text-slate-300 text-sm sm:text-base mt-2">
+            Your LinkedIn reputation is your most valuable career asset. Every trial account is protected by three strict technical and legal safeguards.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Shield 1 -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-900 border border-emerald-500/40 flex items-center justify-center text-gold-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Secure Onboarding</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              No LinkedIn password is asked on this website. Your account manager connects after payment for secure onboarding.
+            </p>
+          </div>
+
+          <!-- Shield 2 -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-900 border border-emerald-500/40 flex items-center justify-center text-gold-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <polyline points="9 15 11 17 15 13"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">Mutual NDA Protection</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Signed digitally before onboarding begins. Guarantees strict confidentiality, zero inbox snooping, and instant credential deletion on request.
+            </p>
+          </div>
+
+          <!-- Shield 3 -->
+          <div class="rounded-2xl bg-white/5 border border-white/10 p-6 space-y-3">
+            <div class="w-11 h-11 rounded-xl bg-emerald-900 border border-emerald-500/40 flex items-center justify-center text-gold-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <polyline points="9 12 11 14 15 10"></polyline>
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white">100% Organic Human Execution</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Zero bots, zero browser extensions, and zero automated spam. Every action follows LinkedIn safe daily limits with regional IP consistency.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. WHY PREVOXA360 WORKS BETTER (6 CARD FEATURE GRID) -->
+  <section class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-800">Complete Trial Architecture</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900">Why Prevoxa360 Works Better</h2>
+        <p class="text-slate-600 text-base">
+          Six coordinated pillars working together inside your 10 day trial window.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-white border border-slate-200 p-7 card-elevated">
+          <div class="w-10 h-10 rounded-xl bg-gold-400/20 text-navy-900 font-display font-extrabold flex items-center justify-center mb-4">01</div>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Dedicated Account Manager</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            A real specialist learns your career story, target industry, and positioning goals to keep your voice authentic.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-slate-200 p-7 card-elevated">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 font-display font-extrabold flex items-center justify-center mb-4">02</div>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Profile Makeover Included</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            We polish your headline, banner message, and About narrative before driving new traffic to your profile.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-slate-200 p-7 card-elevated">
+          <div class="w-10 h-10 rounded-xl bg-gold-400/20 text-navy-900 font-display font-extrabold flex items-center justify-center mb-4">03</div>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Planned Thought Leadership Posts</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Four authority posts drafted and published during your trial to showcase domain clarity and leadership perspective.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-slate-200 p-7 card-elevated">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 font-display font-extrabold flex items-center justify-center mb-4">04</div>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Daily Peer &amp; Niche Commenting</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Insightful daily comments on relevant industry posts put your name directly in front of active decision makers.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-slate-200 p-7 card-elevated">
+          <div class="w-10 h-10 rounded-xl bg-gold-400/20 text-navy-900 font-display font-extrabold flex items-center justify-center mb-4">05</div>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Targeted Connection Growth</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Over 100 curated connection requests sent to relevant professionals to grow both network depth and follower count.
+          </p>
+        </div>
+
+        <div class="rounded-3xl bg-white border border-slate-200 p-7 card-elevated">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-900 font-display font-extrabold flex items-center justify-center mb-4">06</div>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">10 Day Transparent Growth Report</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Full Day 1 vs Day 10 comparison across profile views, impressions, search appearances, and new connections.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. SIMPLE PRICING SECTION -->
+  <section id="pricing" class="py-16 sm:py-24 bg-navy-900 text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Transparent Investment</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white">
+          Experience Real Results for ₹99. Upgrade Only If Convinced.
+        </h2>
+        <p class="text-slate-300 text-base">
+          Test our execution quality firsthand for 10 days before choosing a long term growth retainer.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto items-stretch">
+        <!-- CARD 1: ₹99 10 DAY TRIAL -->
+        <div class="rounded-3xl bg-white text-navy-900 border-4 border-gold-400 p-7 sm:p-9 shadow-2xl flex flex-col justify-between relative">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3.5 py-1 rounded-full bg-gold-400 text-navy-950 text-xs font-extrabold uppercase tracking-wider">
+                Most Popular Entry
+              </span>
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                No Auto Renewal
+              </span>
+            </div>
+
+            <h3 class="font-display text-2xl font-extrabold text-navy-900">10 Day Managed Trial</h3>
+            <p class="text-sm text-slate-600 mt-1">Complete hands on LinkedIn management sprint</p>
+
+            <div class="my-6 pb-6 border-b border-slate-200 flex items-baseline gap-3">
+              <span class="font-display font-extrabold text-5xl text-navy-900">₹99</span>
+              <span class="text-lg text-slate-400 line-through font-semibold">₹2,999</span>
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md">One Time Fee</span>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-slate-700 mb-8">
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-700 font-extrabold">&#10003;</span>
+                <span><strong>Light Profile Makeover:</strong> Headline, banner &amp; About section polish</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-700 font-extrabold">&#10003;</span>
+                <span><strong>4 Custom Authority Posts:</strong> Written &amp; published in your voice</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-700 font-extrabold">&#10003;</span>
+                <span><strong>Daily Strategic Commenting:</strong> Active engagement on niche leaders</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-700 font-extrabold">&#10003;</span>
+                <span><strong>100+ Targeted Connection Requests:</strong> Curated decision makers &amp; peers</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-700 font-extrabold">&#10003;</span>
+                <span><strong>Dedicated Account Manager &amp; Mutual NDA:</strong> Secure onboarding, no password asked on website</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-emerald-700 font-extrabold">&#10003;</span>
+                <span><strong>Day 10 Analytics Report:</strong> Full baseline vs Day 10 growth breakdown</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openOnboardingModal()"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-300 hover:from-gold-300 hover:to-gold-200 text-navy-950 font-display font-extrabold text-base shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
+            <span>Start 10 Day Trial at ₹99</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+
+        <!-- CARD 2: FULL SCALE MANAGED PROGRAM -->
+        <div class="rounded-3xl bg-navy-800 text-white border border-white/15 p-7 sm:p-9 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3.5 py-1 rounded-full bg-emerald-900 text-emerald-200 border border-emerald-500/40 text-xs font-bold uppercase tracking-wider">
+                Post Trial Upgrade
+              </span>
+              <!-- Billing Switch -->
+              <div class="inline-flex bg-navy-950 p-1 rounded-xl border border-white/10 text-xs">
+                <button type="button" onclick="setPlanCycle('quarterly', this)"
+                  class="plan-toggle px-2.5 py-1 rounded-lg bg-gold-400 text-navy-950 font-bold cursor-pointer">
+                  90 Days
+                </button>
+                <button type="button" onclick="setPlanCycle('monthly', this)"
+                  class="plan-toggle px-2.5 py-1 rounded-lg text-slate-300 font-bold cursor-pointer">
+                  Monthly
+                </button>
+              </div>
+            </div>
+
+            <h3 class="font-display text-2xl font-extrabold text-white">Full Scale Managed Program</h3>
+            <p class="text-sm text-slate-300 mt-1">Continuous category authority &amp; inbound pipeline</p>
+
+            <div class="my-6 pb-6 border-b border-white/15">
+              <div class="flex items-baseline gap-3">
+                <span id="fullPlanPrice" class="font-display font-extrabold text-4xl sm:text-5xl text-gold-300">₹49,999</span>
+                <span id="fullPlanStrike" class="text-lg text-slate-400 line-through">₹59,999</span>
+                <span class="text-xs text-slate-300 font-semibold">+ GST</span>
+              </div>
+              <div id="fullPlanSub" class="text-xs text-emerald-300 font-semibold mt-1">
+                Complete 90 Day Quarter Execution (Or ₹15,000 per month retainer option)
+              </div>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-slate-200 mb-8">
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 font-extrabold">&#10003;</span>
+                <span><strong>Complete Executive Makeover:</strong> Custom cover banner, headline, About &amp; Featured cards</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 font-extrabold">&#10003;</span>
+                <span><strong>40 to 45 Authority Posts per Quarter:</strong> Carousels, frameworks &amp; executive stories</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 font-extrabold">&#10003;</span>
+                <span><strong>Daily Commenting &amp; Visibility Pods:</strong> Consistent feed presence across target circles</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 font-extrabold">&#10003;</span>
+                <span><strong>1,000+ Targeted Connections:</strong> Precision outreach to CXOs, VPs &amp; hiring heads</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="text-gold-400 font-extrabold">&#10003;</span>
+                <span><strong>10 to 15 Niche Industry Groups:</strong> Active participation &amp; weekly analytics calls</span>
+              </li>
+            </ul>
+          </div>
+
+          <button type="button" onclick="openOnboardingModal()"
+            class="w-full py-4 px-6 rounded-2xl bg-emerald-800 hover:bg-emerald-700 text-white border border-gold-400/50 font-display font-bold text-base flex items-center justify-center gap-2 transition-all cursor-pointer">
+            <span>Begin With ₹99 Trial First</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. SIMPLE 4 STEP SETUP VISUAL FLOW -->
+  <section id="howItWorks" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-800">Fast 3 Minute Activation</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900">Simple 4 Step Onboarding Flow</h2>
+        <p class="text-slate-600 text-base">
+          Complete your profile link, sign the mutual NDA, and activate your ₹99 trial in one seamless flow.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Step 1 -->
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 relative">
+          <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-gold-300 text-xs font-extrabold mb-4">Step 01</span>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Basic Details</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Enter your full name, WhatsApp number, and email address so your dedicated manager can connect with you.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 relative">
+          <span class="inline-block px-3 py-1 rounded-full bg-emerald-900 text-white text-xs font-extrabold mb-4">Step 02</span>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">LinkedIn URL &amp; Goal</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Share your LinkedIn profile link and choose Career Growth or Business Authority so we capture your Day 1 baseline.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 relative">
+          <span class="inline-block px-3 py-1 rounded-full bg-navy-900 text-gold-300 text-xs font-extrabold mb-4">Step 03</span>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Mutual NDA Signature</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Review and digitally sign our mutual confidentiality agreement protecting your privacy and account security.
+          </p>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="rounded-3xl bg-slate-50 border border-slate-200 p-6 relative">
+          <span class="inline-block px-3 py-1 rounded-full bg-gold-400 text-navy-950 text-xs font-extrabold mb-4">Step 04</span>
+          <h3 class="font-display font-bold text-lg text-navy-900 mb-2">Encrypted Login &amp; ₹99 Payment</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Complete your one time ₹99 trial activation. Your manager then connects for secure onboarding.
+          </p>
+        </div>
+      </div>
+
+      <div class="text-center mt-10">
+        <button type="button" onclick="openOnboardingModal()"
+          class="px-8 py-4 rounded-2xl bg-navy-900 hover:bg-navy-800 text-gold-300 border border-gold-400/50 font-display font-extrabold text-base shadow-lg inline-flex items-center gap-2 transition-all cursor-pointer">
+          <span>Launch Step 01 Now</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. CLIENT TESTIMONIALS GRID (6 CARDS) -->
+  <section class="py-16 sm:py-24 bg-slate-50 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-14">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-800">Verified Client Outcomes</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900">
+          What Professionals Say After Their 10 Day Sprint
+        </h2>
+        <p class="text-slate-600 text-base">
+          Real results across IT leadership, banking, operations, enterprise sales, finance, and consulting.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Review 1 -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 card-elevated flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-gold-500 text-sm tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full">+190% Profile Views</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed mb-5">
+              "My profile looked like a static CV for eight years. Within 10 days Prevoxa360 revamped my headline, published four sharp architecture posts, and brought two inbound Principal Architect recruiter messages."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-300 font-bold text-sm flex items-center justify-center">RK</div>
+            <div>
+              <div class="font-bold text-sm text-navy-900">Rohan Kulkarni</div>
+              <div class="text-xs text-slate-500">Principal Cloud Architect, Pune</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 card-elevated flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-gold-500 text-sm tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full">+165 CXO Connections</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed mb-5">
+              "For ₹99 I expected basic tips, not full execution. Their team handled daily commenting on manufacturing leaders and grew my relevant connections by over 160 in just ten days."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-emerald-900 text-gold-300 font-bold text-sm flex items-center justify-center">AM</div>
+            <div>
+              <div class="font-bold text-sm text-navy-900">Ananya Menon</div>
+              <div class="text-xs text-slate-500">VP Supply Chain &amp; Operations, Bengaluru</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 card-elevated flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-gold-500 text-sm tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full">3 Client Discovery Calls</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed mb-5">
+              "The mutual NDA and encrypted login flow gave me complete peace of mind. By Day 8 two founders replied directly to my posts asking about our B2B consulting advisory."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-300 font-bold text-sm flex items-center justify-center">VS</div>
+            <div>
+              <div class="font-bold text-sm text-navy-900">Vikramaditya Singh</div>
+              <div class="text-xs text-slate-500">Founder &amp; Strategy Consultant, Gurugram</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 4 -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 card-elevated flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-gold-500 text-sm tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full">38,000+ Impressions</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed mb-5">
+              "I never had time between quarterly audits to write on LinkedIn. My Prevoxa360 manager took a 15 minute call and turned my risk governance experience into high engagement posts."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-emerald-900 text-gold-300 font-bold text-sm flex items-center justify-center">PN</div>
+            <div>
+              <div class="font-bold text-sm text-navy-900">Priya Nair</div>
+              <div class="text-xs text-slate-500">Director Risk &amp; Compliance, Mumbai</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 5 -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 card-elevated flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-gold-500 text-sm tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full">+220 Followers in 10 Days</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed mb-5">
+              "Every single connection added was a SaaS VP or enterprise buyer in India and Singapore. Seeing the Day 1 vs Day 10 report made upgrading to the quarterly plan an easy decision."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-navy-900 text-gold-300 font-bold text-sm flex items-center justify-center">SD</div>
+            <div>
+              <div class="font-bold text-sm text-navy-900">Siddharth Deshmukh</div>
+              <div class="text-xs text-slate-500">Enterprise Sales Head, Hyderabad</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 6 -->
+        <div class="rounded-3xl bg-white border border-slate-200 p-6 card-elevated flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-gold-500 text-sm tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full">Panel Invite Received</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed mb-5">
+              "The profile makeover alone was worth ten times the ₹99 trial fee. Moving away from degree acronyms to a crisp leadership narrative immediately elevated how peers respond."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-emerald-900 text-gold-300 font-bold text-sm flex items-center justify-center">MC</div>
+            <div>
+              <div class="font-bold text-sm text-navy-900">Meera Chatterjee</div>
+              <div class="text-xs text-slate-500">CFO &amp; Finance Transformation Leader, Delhi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12. INTERACTIVE FAQ ACCORDION -->
+  <section id="faq" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center space-y-3 mb-12">
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-800">Common Questions</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-navy-900">Frequently Asked Questions</h2>
+        <p class="text-slate-600 text-base">
+          Everything you need to know before activating your ₹99 10 Day LinkedIn Management Trial.
+        </p>
+      </div>
+
+      <div class="space-y-4" id="faqContainer">
+        <!-- FAQ 1 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <button type="button" onclick="toggleFaq(0)"
+            class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base cursor-pointer">
+            <span>Why is the 10 Day Trial priced at ₹99 instead of free?</span>
+            <span class="faq-icon text-xl text-gold-600 font-extrabold">+</span>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            Because a dedicated human Account Manager manually audits your profile, writes four custom posts, comments daily, and curates connections for 10 days, the nominal ₹99 fee filters out casual bots and ensures our team works exclusively with serious professionals. There is zero auto renewal after Day 10.
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <button type="button" onclick="toggleFaq(1)"
+            class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base cursor-pointer">
+            <span>What exact deliverables are completed during my 10 day trial?</span>
+            <span class="faq-icon text-xl text-gold-600 font-extrabold">+</span>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            Within 10 days, Prevoxa360 executes four core deliverables: a light profile makeover (headline, banner alignment, and About polish), four custom authority posts, daily strategic commenting on relevant industry leaders, and over 100 targeted connection invitations, ending with a Day 1 vs Day 10 analytics report.
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <button type="button" onclick="toggleFaq(2)"
+            class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base cursor-pointer">
+            <span>Is my LinkedIn account completely safe with Prevoxa360?</span>
+            <span class="faq-icon text-xl text-gold-600 font-extrabold">+</span>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            Yes. We never use automated scraping tools, browser bots, or mass spam extensions. All activity is performed manually by your assigned specialist within LinkedIn safe daily limits, with secure onboarding and regional IP consistency.
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <button type="button" onclick="toggleFaq(3)"
+            class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base cursor-pointer">
+            <span>How does the Mutual Non Disclosure Agreement protect me?</span>
+            <span class="faq-icon text-xl text-gold-600 font-extrabold">+</span>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            Before you enter your login credentials in Step 4, you digitally sign our Mutual NDA in Step 3. It legally binds Prevoxa360 to strict confidentiality, prohibits unauthorized direct messages or data sharing, and guarantees immediate access removal whenever you request it.
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <button type="button" onclick="toggleFaq(4)"
+            class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base cursor-pointer">
+            <span>How much time is required from my side during the 10 days?</span>
+            <span class="faq-icon text-xl text-gold-600 font-extrabold">+</span>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            Only about 15 minutes per week. Once you complete the 3 minute onboarding flow, your manager shares your profile makeover and post drafts on WhatsApp or email for quick approval while handling all daily execution.
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="rounded-2xl border border-slate-200 bg-slate-50 overflow-hidden">
+          <button type="button" onclick="toggleFaq(5)"
+            class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-navy-900 text-base cursor-pointer">
+            <span>What happens after Day 10 ends?</span>
+            <span class="faq-icon text-xl text-gold-600 font-extrabold">+</span>
+          </button>
+          <div class="faq-body hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed">
+            On Day 10 we present your baseline vs Day 10 performance report. You are under zero obligation to continue. If you love the momentum, you can upgrade to our Full Scale Managed Program at ₹49,999 + GST for 90 days or choose our ₹15,000 per month retainer plan.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL BOTTOM CONVERSION BANNER -->
+  <section class="py-16 sm:py-20 bg-gradient-to-br from-navy-950 via-navy-900 to-emerald-950 text-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-gold-400/20 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-wider">
+        Start Today for ₹99
+      </span>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+        Ready to Turn Your LinkedIn Profile Into a Magnet for High Value Opportunities?
+      </h2>
+      <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto">
+        Complete your onboarding, sign the mutual NDA, and let our specialists execute your 10 day growth sprint.
+      </p>
+      <div class="pt-2">
+        <button type="button" onclick="openOnboardingModal()"
+          class="px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-400 to-gold-300 hover:from-gold-300 hover:to-gold-200 text-navy-950 font-display font-extrabold text-base sm:text-lg gold-glow inline-flex items-center gap-2.5 transition-all cursor-pointer">
+          <span>Start 10 Day Trial at ₹99</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLEAN FOOTER -->
+  <footer class="bg-navy-950 text-slate-400 py-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="font-display font-extrabold text-lg text-white">Prevoxa<span class="text-gold-400">360</span></span>
+        <span class="text-slate-600">|</span>
+        <a href="https://prevoxa360.com" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-gold-300 hover:text-gold-200">
+          prevoxa360.com
+        </a>
+      </div>
+      <p class="text-xs text-center sm:text-right">
+        AES 256 Encrypted Onboarding &bull; Mutual NDA Protected &bull; &copy; 2026 Prevoxa360. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- 13. INTERACTIVE MULTI STEP ONBOARDING & ₹99 PAYMENT MODAL             -->
+  <!-- ===================================================================== -->
+  <div id="onboardingModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy-950/85 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center">
+    <div class="relative w-full max-w-xl bg-white text-navy-900 rounded-3xl shadow-2xl border-2 border-gold-400 overflow-hidden my-auto">
+
+      <!-- Modal Top Header & 4 Step Progress -->
+      <div class="bg-navy-900 px-5 sm:px-7 pt-5 pb-5 text-white border-b border-gold-400/30">
+        <div class="flex items-center justify-between gap-3 mb-3.5">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold-400"></span>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-gold-300">Prevoxa360 ₹99 Trial Activation</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="modalStepBadge" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-900 text-emerald-100 border border-emerald-500/40">
+              Step 1 of 4
+            </span>
+            <button type="button" onclick="closeOnboardingModal()" aria-label="Close Modal"
+              class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center font-bold text-lg cursor-pointer">
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Step Progress Indicators -->
+        <div class="grid grid-cols-4 gap-2">
+          <div>
+            <div id="mBar1" class="h-1.5 rounded-full bg-gold-400 transition-all"></div>
+            <div id="mLbl1" class="text-[11px] font-bold text-white mt-1 truncate">1. Details</div>
+          </div>
+          <div>
+            <div id="mBar2" class="h-1.5 rounded-full bg-navy-700 transition-all"></div>
+            <div id="mLbl2" class="text-[11px] font-medium text-slate-400 mt-1 truncate">2. LinkedIn</div>
+          </div>
+          <div>
+            <div id="mBar3" class="h-1.5 rounded-full bg-navy-700 transition-all"></div>
+            <div id="mLbl3" class="text-[11px] font-medium text-slate-400 mt-1 truncate">3. NDA Sign</div>
+          </div>
+          <div>
+            <div id="mBar4" class="h-1.5 rounded-full bg-navy-700 transition-all"></div>
+            <div id="mLbl4" class="text-[11px] font-medium text-slate-400 mt-1 truncate">4. Pay ₹99</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Error Alert Box (Never uses alert()) -->
+      <div id="modalErrorBox" class="hidden mx-5 sm:mx-7 mt-5 p-3.5 rounded-xl bg-red-50 border border-red-200 flex items-start gap-2.5 text-red-800 text-xs sm:text-sm">
+        <span class="font-extrabold text-red-600">!</span>
+        <span id="modalErrorText" class="font-semibold">Please complete all required fields.</span>
+      </div>
+
+      <!-- STEP 1: Basic Details -->
+      <div id="mStep1" class="step-animate p-5 sm:p-7 space-y-4">
+        <div>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">Start Your ₹99 10 Day Trial</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Step 1: Enter your contact details for your dedicated Account Manager</p>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label for="mFullName" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1">Full Name *</label>
+            <input type="text" id="mFullName" placeholder="Aarav Sharma"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-navy-900 text-sm font-medium focus:outline-none focus:bg-white focus:border-emerald-800" />
+          </div>
+
+          <div>
+            <label for="mPhone" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1">WhatsApp Phone Number *</label>
+            <div class="flex rounded-xl border border-slate-300 bg-slate-50 overflow-hidden focus-within:bg-white focus-within:border-emerald-800">
+              <select id="mCountryCode" class="bg-slate-100 text-navy-900 text-sm font-bold px-3 py-3 border-r border-slate-300 focus:outline-none">
+                <option value="+91" selected>+91</option>
+                <option value="+1">+1</option>
+                <option value="+44">+44</option>
+                <option value="+971">+971</option>
+                <option value="+65">+65</option>
+              </select>
+              <input type="tel" id="mPhone" placeholder="98765 43210"
+                class="w-full px-3.5 py-3 bg-transparent text-navy-900 text-sm font-medium focus:outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label for="mEmail" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1">Email Address *</label>
+            <input type="email" id="mEmail" placeholder="aarav@company.com"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-navy-900 text-sm font-medium focus:outline-none focus:bg-white focus:border-emerald-800" />
+          </div>
+        </div>
+
+        <button type="button" onclick="validateModalStep1()"
+          class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-300 hover:from-gold-300 hover:to-gold-200 text-navy-950 font-display font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
+          <span>Continue to LinkedIn Profile</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- STEP 2: LinkedIn URL & Primary Goal -->
+      <div id="mStep2" class="step-animate hidden p-5 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="goModalStep(1)" class="text-xs font-bold text-slate-500 hover:text-navy-900 cursor-pointer">
+            &larr; Back to Details
+          </button>
+          <span class="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+            Hi, <span id="mGreetingName">Leader</span>
+          </span>
+        </div>
+
+        <div>
+          <h3 class="font-display text-xl sm:text-2xl font-extrabold text-navy-900">Your LinkedIn Profile &amp; Goal</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Step 2: Share your profile URL so we can capture your Day 1 baseline</p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label for="mLinkedinUrl" class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1">LinkedIn Profile URL *</label>
+            <input type="url" id="mLinkedinUrl" placeholder="https://www.linkedin.com/in/yourprofile"
+              class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-slate-50 text-navy-900 text-sm font-medium focus:outline-none focus:bg-white focus:border-emerald-800" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-2">Select Your Primary 10 Day Objective *</label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <button type="button" data-goal="Career Growth & Leadership Roles" onclick="selectModalGoal(this)"
+                class="m-goal-btn p-3.5 rounded-xl border-2 border-emerald-800 bg-emerald-50 text-left transition-all cursor-pointer">
+                <div class="font-bold text-sm text-emerald-950">Career Growth</div>
+                <div class="text-xs text-slate-600 mt-0.5">Attract senior roles, recruiters &amp; executive visibility</div>
+              </button>
+
+              <button type="button" data-goal="Business Authority & Inbound Leads" onclick="selectModalGoal(this)"
+                class="m-goal-btn p-3.5 rounded-xl border border-slate-300 bg-slate-50 text-left transition-all cursor-pointer">
+                <div class="font-bold text-sm text-navy-900">Business Authority</div>
+                <div class="text-xs text-slate-600 mt-0.5">Build founder credibility, CXO network &amp; client leads</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="validateModalStep2()"
+          class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-300 hover:from-gold-300 hover:to-gold-200 text-navy-950 font-display font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
+          <span>Next: Review Mutual NDA</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- STEP 3: Scrollable Mutual NDA & Digital Signature -->
+      <div id="mStep3" class="step-animate hidden p-5 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="goModalStep(2)" class="text-xs font-bold text-slate-500 hover:text-navy-900 cursor-pointer">
+            &larr; Back to LinkedIn URL
+          </button>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-900 bg-emerald-100 px-2.5 py-0.5 rounded-full">
+            Legal Protection
+          </span>
+        </div>
+
+        <div>
+          <h3 class="font-display text-xl font-extrabold text-navy-900">Mutual Non Disclosure Agreement</h3>
+          <p class="text-xs text-slate-600 mt-0.5">Step 3: Review and digitally sign before trial activation</p>
+        </div>
+
+        <div class="nda-scroll h-40 overflow-y-auto rounded-xl border border-slate-300 bg-slate-50 p-3.5 text-xs text-slate-700 space-y-2.5 leading-relaxed">
+          <p class="font-bold text-navy-900">1. Strict Confidentiality</p>
+          <p>Prevoxa360 (prevoxa360.com) agrees to safeguard all client information, private messages, and analytical data inside secure workflows accessible solely to your assigned Senior Account Manager. No LinkedIn password is collected on this website.</p>
+          <p class="font-bold text-navy-900">2. Authorized 10 Day Trial Scope</p>
+          <p>Trial work is used exclusively to execute your 10 Day Trial deliverables: profile makeover, four custom authority posts, daily strategic commenting, and targeted connection requests.</p>
+          <p class="font-bold text-navy-900">3. Zero Unauthorized Messaging &amp; Instant Revocation</p>
+          <p>Prevoxa360 guarantees zero unauthorized direct messaging, zero data resale, and immediate access removal upon trial completion or client request at any time.</p>
+        </div>
+
+        <label class="flex items-start gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 cursor-pointer select-none">
+          <input type="checkbox" id="mNdaCheck" class="mt-0.5 w-4 h-4 rounded border-slate-300 text-emerald-800" />
+          <span class="text-xs font-semibold text-navy-900 leading-snug">
+            I accept the Prevoxa360 Mutual Non Disclosure Agreement and authorize 10 day trial management.
+          </span>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label for="mNdaSign" class="block text-[11px] font-bold uppercase tracking-wider text-navy-800 mb-1">Digital Signature (Full Name) *</label>
+            <input type="text" id="mNdaSign" placeholder="Type your full name"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-navy-900 font-semibold text-sm focus:outline-none focus:bg-white focus:border-emerald-800" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-wider text-navy-800 mb-1">Signed Date</label>
+            <div id="mNdaDate" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-700 font-semibold text-xs flex items-center h-[42px]">
+              Today
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="validateModalStep3()"
+          class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-300 hover:from-gold-300 hover:to-gold-200 text-navy-950 font-display font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
+          <span>Accept NDA &amp; Proceed to ₹99 Activation</span>
+          <span>&rarr;</span>
+        </button>
+      </div>
+
+      <!-- STEP 4: Encrypted LinkedIn Credentials + ₹99 Payment -->
+      <div id="mStep4" class="step-animate hidden p-5 sm:p-7 space-y-4">
+        <div class="flex items-center justify-between">
+          <button type="button" onclick="goModalStep(3)" class="text-xs font-bold text-slate-500 hover:text-navy-900 cursor-pointer">
+            &larr; Back to NDA
+          </button>
+          <span class="text-xs font-extrabold text-emerald-800">Secure Payment</span>
+        </div>
+
+        <div class="rounded-xl bg-emerald-900 text-white p-3 flex items-center justify-between gap-2 text-xs">
+          <span class="font-semibold">10 Day LinkedIn Management Trial</span>
+          <span class="font-display font-extrabold text-gold-300 text-sm">Total Payable: ₹99</span>
+        </div>
+
+        <div class="space-y-3">
+          <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-3.5 text-xs text-emerald-900 font-semibold">No LinkedIn password is asked on this website. After payment, your account manager connects with you for secure onboarding.</div>
+
+          <!-- Payment Method Selection -->
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-navy-800 mb-1.5">Select Payment Method (₹99 One Time) *</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-pay="UPI Instant Pay" onclick="selectPaymentMode(this)"
+                class="m-pay-btn py-2.5 px-2 rounded-xl border-2 border-emerald-800 bg-emerald-50 text-emerald-950 font-bold text-xs text-center cursor-pointer">
+                UPI / QR
+              </button>
+              <button type="button" data-pay="Credit or Debit Card" onclick="selectPaymentMode(this)"
+                class="m-pay-btn py-2.5 px-2 rounded-xl border border-slate-300 bg-slate-50 text-navy-900 font-bold text-xs text-center cursor-pointer">
+                Cards
+              </button>
+              <button type="button" data-pay="NetBanking" onclick="selectPaymentMode(this)"
+                class="m-pay-btn py-2.5 px-2 rounded-xl border border-slate-300 bg-slate-50 text-navy-900 font-bold text-xs text-center cursor-pointer">
+                NetBanking
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" onclick="completeTrialActivation()"
+          class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-800 to-emerald-900 hover:from-emerald-700 hover:to-emerald-800 text-white border border-gold-400/60 font-display font-extrabold text-sm sm:text-base shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
+          <span>Pay ₹99 &amp; Activate 10 Day Trial</span>
+          <span>&rarr;</span>
+        </button>
+
+        <p class="text-[11px] text-center text-slate-500">
+          One time ₹99 payment via Razorpay Secure Gateway &bull; Zero auto renewal
+        </p>
+      </div>
+
+      <!-- STEP 5: INSTANT CONFIRMATION RECEIPT -->
+      <div id="mStep5" class="step-animate hidden p-5 sm:p-7 space-y-4">
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-900 to-navy-900 text-white p-5 text-center border border-gold-400/50 space-y-1.5">
+          <div class="w-11 h-11 rounded-full bg-gold-400 text-navy-950 font-extrabold text-xl mx-auto flex items-center justify-center">
+            &#10003;
+          </div>
+          <h3 class="font-display text-xl font-extrabold">₹99 Trial Payment &amp; Onboarding Confirmed</h3>
+          <p class="text-xs text-emerald-200">Your Day 1 audit has been queued and your manager will connect for secure onboarding.</p>
+          <div id="mReceiptRef" class="inline-block mt-1 px-3.5 py-1 rounded-full bg-navy-950 border border-gold-400/50 text-gold-300 font-mono text-xs font-bold">
+            PRV360TRIAL9901
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-2 text-xs">
+          <div class="flex justify-between gap-2 border-b border-slate-200 pb-1.5">
+            <span class="text-slate-500">Client Name:</span>
+            <span id="rName" class="font-bold text-navy-900">Client</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-slate-200 pb-1.5">
+            <span class="text-slate-500">Trial Objective:</span>
+            <span id="rGoal" class="font-bold text-emerald-900">Career Growth</span>
+          </div>
+          <div class="flex justify-between gap-2 border-b border-slate-200 pb-1.5">
+            <span class="text-slate-500">Amount Paid:</span>
+            <span id="rPayment" class="font-bold text-navy-900">₹99 (UPI Instant Pay)</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500">Mutual NDA Signed:</span>
+            <span id="rNda" class="font-bold text-navy-900">Verified</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="copyReceiptSummary()"
+            class="py-3 px-4 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-navy-900 font-bold text-xs cursor-pointer">
+            <span id="mCopyLabel">Copy Receipt ID</span>
+          </button>
+
+          <a id="mWhatsappKickoff" href="https://wa.me/919211487714" target="_blank" rel="noopener noreferrer"
+            class="py-3 px-4 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-bold text-xs text-center shadow-md">
+            Message Account Manager on WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT -->
+  <script>
+    const trialState = {
+      name: '',
+      phone: '',
+      email: '',
+      linkedinUrl: '',
+      goal: 'Career Growth & Leadership Roles',
+      ndaSignedBy: '',
+      ndaTimestamp: '',
+      paymentMode: 'UPI Instant Pay',
+      refId: ''
+    };
+
+    // Countdown urgency timer & NDA date initialization
+    window.onload = function () {
+      const now = new Date();
+      const dateStr = now.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+      const ndaDateEl = document.getElementById('mNdaDate');
+      if (ndaDateEl) ndaDateEl.textContent = dateStr;
+
+      let totalSeconds = 9 * 60 + 47;
+      const timerEl = document.getElementById('urgencyTimer');
+      setInterval(function () {
+        if (totalSeconds <= 0) totalSeconds = 9 * 60 + 47;
+        totalSeconds--;
+        const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+        const secs = String(totalSeconds % 60).padStart(2, '0');
+        if (timerEl) timerEl.textContent = mins + ':' + secs;
+      }, 1000);
+    };
+
+    // Hero live projection mode toggle (Career vs Founder)
+    function setProjectionMode(mode, btn) {
+      document.querySelectorAll('.proj-btn').forEach(b => {
+        b.className = 'proj-btn px-2.5 py-1 rounded-lg text-slate-400 hover:text-white text-[11px] font-bold transition-all cursor-pointer';
+      });
+      btn.className = 'proj-btn px-2.5 py-1 rounded-lg bg-emerald-800 text-white text-[11px] font-bold transition-all cursor-pointer';
+
+      if (mode === 'founder') {
+        document.getElementById('statViews').textContent = '3,420';
+        document.getElementById('statViewsGain').textContent = '+46%';
+        document.getElementById('statImpressions').textContent = '54,800';
+        document.getElementById('statImpressionsGain').textContent = '+52%';
+        document.getElementById('statSearch').textContent = '3,890';
+        document.getElementById('statSearchGain').textContent = '+37%';
+        document.getElementById('statConnections').textContent = '+170';
+      } else {
+        document.getElementById('statViews').textContent = '2,840';
+        document.getElementById('statViewsGain').textContent = '+34%';
+        document.getElementById('statImpressions').textContent = '42,600';
+        document.getElementById('statImpressionsGain').textContent = '+41%';
+        document.getElementById('statSearch').textContent = '3,190';
+        document.getElementById('statSearchGain').textContent = '+29%';
+        document.getElementById('statConnections').textContent = '+145';
+      }
+    }
+
+    // Pricing plan cycle switcher (90 Days ₹49,999 vs Monthly ₹15,000)
+    function setPlanCycle(cycle, btn) {
+      document.querySelectorAll('.plan-toggle').forEach(b => {
+        b.className = 'plan-toggle px-2.5 py-1 rounded-lg text-slate-300 font-bold cursor-pointer';
+      });
+      btn.className = 'plan-toggle px-2.5 py-1 rounded-lg bg-gold-400 text-navy-950 font-bold cursor-pointer';
+
+      if (cycle === 'monthly') {
+        document.getElementById('fullPlanPrice').textContent = '₹15,000';
+        document.getElementById('fullPlanStrike').textContent = '₹19,999';
+        document.getElementById('fullPlanSub').textContent = 'Flexible Monthly Retainer (Or save with 90 Day Quarter at ₹49,999)';
+      } else {
+        document.getElementById('fullPlanPrice').textContent = '₹49,999';
+        document.getElementById('fullPlanStrike').textContent = '₹59,999';
+        document.getElementById('fullPlanSub').textContent = 'Complete 90 Day Quarter Execution (Or ₹15,000 per month retainer option)';
+      }
+    }
+
+    // FAQ Accordion Toggle
+    function toggleFaq(index) {
+      const items = document.querySelectorAll('#faqContainer > div');
+      items.forEach((item, idx) => {
+        const body = item.querySelector('.faq-body');
+        const icon = item.querySelector('.faq-icon');
+        if (idx === index) {
+          const isHidden = body.classList.contains('hidden');
+          body.classList.toggle('hidden');
+          icon.textContent = isHidden ? '−' : '+';
+        } else {
+          body.classList.add('hidden');
+          icon.textContent = '+';
+        }
+      });
+    }
+
+    // Modal Open & Close Controls
+    function openOnboardingModal() {
+      document.getElementById('onboardingModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOnboardingModal() {
+      document.getElementById('onboardingModal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function showModalError(msg) {
+      const box = document.getElementById('modalErrorBox');
+      document.getElementById('modalErrorText').textContent = msg;
+      box.classList.remove('hidden');
+    }
+
+    function clearModalError() {
+      document.getElementById('modalErrorBox').classList.add('hidden');
+    }
+
+    function goModalStep(stepNum) {
+      clearModalError();
+      ['mStep1', 'mStep2', 'mStep3', 'mStep4', 'mStep5'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('mStep' + stepNum).classList.remove('hidden');
+
+      const badge = document.getElementById('modalStepBadge');
+      if (stepNum <= 4) {
+        badge.textContent = 'Step ' + stepNum + ' of 4';
+      } else {
+        badge.textContent = 'Activated';
+        badge.className = 'text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-gold-400 text-navy-950';
+      }
+
+      for (let i = 1; i <= 4; i++) {
+        const bar = document.getElementById('mBar' + i);
+        const lbl = document.getElementById('mLbl' + i);
+        if (i < stepNum) {
+          bar.className = 'h-1.5 rounded-full bg-emerald-500 transition-all';
+          lbl.className = 'text-[11px] font-bold text-emerald-300 mt-1 truncate';
+        } else if (i === stepNum) {
+          bar.className = 'h-1.5 rounded-full bg-gold-400 transition-all';
+          lbl.className = 'text-[11px] font-bold text-white mt-1 truncate';
+        } else {
+          bar.className = 'h-1.5 rounded-full bg-navy-700 transition-all';
+          lbl.className = 'text-[11px] font-medium text-slate-400 mt-1 truncate';
+        }
+      }
+    }
+
+    function validateModalStep1() {
+      const name = document.getElementById('mFullName').value.trim();
+      const code = document.getElementById('mCountryCode').value;
+      const phone = document.getElementById('mPhone').value.trim();
+      const email = document.getElementById('mEmail').value.trim();
+
+      if (name.length < 2) {
+        showModalError('Please enter your full name.');
+        return;
+      }
+      if (phone.replace(/\D/g, '').length < 7) {
+        showModalError('Please enter a valid WhatsApp phone number.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showModalError('Please enter a valid email address.');
+        return;
+      }
+
+      trialState.name = name;
+      trialState.phone = code + ' ' + phone;
+      trialState.email = email;
+
+      document.getElementById('mGreetingName').textContent = name.split(' ')[0];
+      const sigInput = document.getElementById('mNdaSign');
+      if (!sigInput.value) sigInput.value = name;
+
+      goModalStep(2);
+    }
+
+    function selectModalGoal(btn) {
+      document.querySelectorAll('.m-goal-btn').forEach(b => {
+        b.className = 'm-goal-btn p-3.5 rounded-xl border border-slate-300 bg-slate-50 text-left transition-all cursor-pointer';
+      });
+      btn.className = 'm-goal-btn p-3.5 rounded-xl border-2 border-emerald-800 bg-emerald-50 text-left transition-all cursor-pointer';
+      trialState.goal = btn.getAttribute('data-goal');
+    }
+
+    function validateModalStep2() {
+      const url = document.getElementById('mLinkedinUrl').value.trim();
+      if (!url.toLowerCase().includes('linkedin.com')) {
+        showModalError('Please enter a valid LinkedIn profile URL.');
+        return;
+      }
+      trialState.linkedinUrl = url;
+      goModalStep(3);
+    }
+
+    function validateModalStep3() {
+      const checked = document.getElementById('mNdaCheck').checked;
+      const sign = document.getElementById('mNdaSign').value.trim();
+
+      if (!checked) {
+        showModalError('Please check the box to accept the Prevoxa360 Mutual NDA.');
+        return;
+      }
+      if (sign.length < 2) {
+        showModalError('Please enter your full name as your digital signature.');
+        return;
+      }
+
+      trialState.ndaSignedBy = sign;
+      trialState.ndaTimestamp = new Date().toLocaleString('en-US', {
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+
+      goModalStep(4);
+    }
+
+    function selectPaymentMode(btn) {
+      document.querySelectorAll('.m-pay-btn').forEach(b => {
+        b.className = 'm-pay-btn py-2.5 px-2 rounded-xl border border-slate-300 bg-slate-50 text-navy-900 font-bold text-xs text-center cursor-pointer';
+      });
+      btn.className = 'm-pay-btn py-2.5 px-2 rounded-xl border-2 border-emerald-800 bg-emerald-50 text-emerald-950 font-bold text-xs text-center cursor-pointer';
+      trialState.paymentMode = btn.getAttribute('data-pay');
+    }
+
+    function completeTrialActivation() {
+      if (typeof window.prevoxaTrialPay === 'function') {
+        window.prevoxaTrialPay(trialState);
+      } else {
+        showModalError('Payment is being connected. Please message us on WhatsApp to activate your trial.');
+      }
+    }
+
+    function copyReceiptSummary() {
+      const text = [
+        'Prevoxa360 10 Day LinkedIn Management Trial (₹99)',
+        'Reference ID: ' + trialState.refId,
+        'Client: ' + trialState.name,
+        'Objective: ' + trialState.goal,
+        'Payment: ₹99 via ' + trialState.paymentMode,
+        'NDA Signed: ' + trialState.ndaSignedBy + ' on ' + trialState.ndaTimestamp
+      ].join('\n');
+
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      try {
+        document.execCommand('copy');
+        document.getElementById('mCopyLabel').textContent = 'Copied Receipt';
+        setTimeout(() => {
+          document.getElementById('mCopyLabel').textContent = 'Copy Receipt ID';
+        }, 2200);
+      } finally {
+        document.body.removeChild(area);
+      }
+    }
+  </script>
+  <div class="fixed bottom-0 left-0 right-0 z-40 p-3 bg-navy-950/95 backdrop-blur border-t border-gold-400/40 sm:hidden">
+    <button type="button" onclick="openOnboardingModal()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-gold-400 to-gold-300 text-navy-950 font-display font-extrabold text-sm">Start 10 Day Trial at ₹99</button>
+  </div>
+</body>
+</html>
