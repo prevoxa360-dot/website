@@ -13,7 +13,7 @@
     el.textContent = msg;
   }
   function valid(name, phone, email) {
-    return name.length >= 2 && /^[6-9][0-9]{9}$/.test(phone) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+    return name.length >= 2 && /^[6-9][0-9]{9}$/.test(phone) && !/^(\d)\1{9}$/.test(phone) && phone !== '1234567890' && phone !== '9876543210' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
   }
   function saveLead(name, phone, email, designation) {
     var payload = { action: 'trial_99_lead', service: 'trial_99', name: name, mobile: phone, contact: phone, email: email, designation: designation, source: designation.split(' | ')[0], page: location.href };
@@ -36,7 +36,7 @@
     var btn = e.target && e.target.closest ? e.target.closest('button') : null;
     if (!btn) return;
     var t = btn.textContent || '';
-    if (/Continue to LinkedIn Profile/.test(t)) {
+    if (/Continue to .*Payment/i.test(t)) {
       var name = fieldVal('mFullName');
       var phone = fieldVal('mPhone').replace(/\D/g, '').slice(-10);
       var email = fieldVal('mEmail');
@@ -46,8 +46,8 @@
         return;
       }
       setTimeout(function () { saveStep(1); }, 350);
-    } else if (/Review Mutual NDA/.test(t)) {
-      setTimeout(function () { saveStep(2); }, 350);
+    } else if (/Finish.*LinkedIn/.test(t)) {
+      setTimeout(function () { saveStep(4); }, 350);
     } else if (/NDA/.test(t) && /Proceed|Continue|Next/.test(t)) {
       setTimeout(function () { saveStep(3); }, 350);
     }
@@ -61,7 +61,7 @@
     if (busy) return false;
     busy = true;
     showStatus('Saving your details and opening secure payment of Rs99...', false);
-    var designation = 'LinkedIn Trial 99 Step 4 | LinkedIn: ' + (state.linkedinUrl || '') + ' | Goal: ' + (state.goal || '') + ' | NDA signed by: ' + (state.ndaSignedBy || '') + ' | Email: ' + email;
+    var designation = 'LinkedIn Trial 99 Step 2 Payment Pending Rs99 | LinkedIn: ' + (state.linkedinUrl || '') + ' | Goal: ' + (state.goal || '') + ' | NDA signed by: ' + (state.ndaSignedBy || '') + ' | Email: ' + email;
     saveLead(name, phone, email, designation).then(function () {
       return new Promise(function (resolve) { setTimeout(resolve, 600); });
     }).then(function () {
@@ -70,8 +70,8 @@
     }).then(function (order) {
       if (!order || order.status !== 'ok' || !order.orderId) throw new Error((order && order.message) || 'Could not create payment order. Please try again.');
       function openRzp() {
-        var rzp = new window.Razorpay({ key: order.keyId, amount: order.amountPaise, currency: order.currency || 'INR', name: 'Prevoxa360', description: 'LinkedIn Trial 99', order_id: order.orderId, prefill: { name: name, email: email, contact: phone }, theme: { color: '#0b1220' }, modal: { ondismiss: function () { busy = false; showStatus('Payment window closed. Your details are saved. You can tap Pay Rs99 again when ready.', false); } }, handler: function (resp) { fetch(BACKEND, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'verifyPayment', razorpay_order_id: resp.razorpay_order_id, razorpay_payment_id: resp.razorpay_payment_id, razorpay_signature: resp.razorpay_signature, service: 'trial_99', productId: 'trial_99', svc: 'trial_99', customer: { name: name, email: email, contact: phone, mobile: phone }, couponCode: '' }) }).then(function () { location.href = '/thank-you/?service=trial_99'; }).catch(function () { location.href = '/thank-you/?service=trial_99'; }); } });
-        rzp.on('payment.failed', function (r) { busy = false; showStatus((r && r.error && r.error.description) || 'Payment failed. Please try again.', true); });
+        var rzp = new window.Razorpay({ key: order.keyId, amount: order.amountPaise, currency: order.currency || 'INR', name: 'Prevoxa360', description: 'LinkedIn Trial 99', order_id: order.orderId, prefill: { name: name, email: email, contact: phone }, theme: { color: '#0b1220' }, modal: { ondismiss: function () { busy = false; showStatus('Payment window closed. Your details are saved. Tap Pay Rs99 to retry, or WhatsApp us on 9211487714 for help.', false); } }, handler: function (resp) { fetch(BACKEND, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'verifyPayment', razorpay_order_id: resp.razorpay_order_id, razorpay_payment_id: resp.razorpay_payment_id, razorpay_signature: resp.razorpay_signature, service: 'trial_99', productId: 'trial_99', svc: 'trial_99', customer: { name: name, email: email, contact: phone, mobile: phone }, couponCode: '' }) }).then(function () { busy = false; showStatus('Payment successful. Please complete Step 3: NDA.', false); if (window.goModalStep) window.goModalStep(3); }).catch(function () { busy = false; showStatus('Payment successful. Please complete Step 3: NDA.', false); if (window.goModalStep) window.goModalStep(3); }); } });
+        rzp.on('payment.failed', function (r) { busy = false; showStatus((r && r.error && r.error.description) || 'Payment failed. Please tap Pay Rs99 to retry, or WhatsApp us on 9211487714 for help.', true); });
         rzp.open();
       }
       if (window.Razorpay) { openRzp(); return; }
