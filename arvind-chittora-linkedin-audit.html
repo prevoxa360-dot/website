@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Arvind Chittora | LinkedIn Personal Branding Audit | Prevoxa360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0a1730; --navy2:#10254a; --navy3:#16305e;
+  --gold:#c9a24b; --gold2:#e3c87e; --gold-soft:#f3e8cd;
+  --paper:#f6f7f9; --card:#ffffff; --ink:#16233c; --muted:#5b6a84;
+  --line:#dde3ec; --red:#b42318; --red-bg:#fdf0ef; --amber:#9a6a12; --amber-bg:#fdf6e3;
+  --green:#18794e; --green-bg:#eaf6f0;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{animation:none!important;transition:none!important}}
+body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.12;margin:0}
+a{color:var(--navy3)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(900px 480px at 85% -10%,#1d3d73 0%,transparent 60%),linear-gradient(160deg,var(--navy) 0%,var(--navy2) 70%,var(--navy3) 100%);color:#fff;padding:34px 0 52px}
+.brandrow{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid rgba(201,162,75,.35)}
+.brand{font-weight:800;letter-spacing:.22em;font-size:.95rem}
+.brand span{color:var(--gold2)}
+.brand small{display:block;letter-spacing:.14em;font-weight:600;font-size:.62rem;color:#b9c6de;margin-top:3px}
+.audit-tag{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(201,162,75,.55);padding:8px 14px;border-radius:999px}
+.hero-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:40px;margin-top:40px;align-items:start}
+.eyebrow{color:var(--gold2);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.72rem;margin:0 0 12px}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:600}
+.hero .role{font-size:1.08rem;color:#d7e0f0;margin:16px 0 0;max-width:34em}
+.hero .role strong{color:#fff}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.fact{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 14px;font-size:.85rem}
+.fact b{display:block;font-size:1.05rem;color:var(--gold2)}
+.scorecard{background:#fff;color:var(--ink);border-radius:22px;padding:28px;box-shadow:0 24px 50px rgba(0,0,0,.35);text-align:center}
+.scorecard .label{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.bigscore{font-family:"Fraunces",serif;font-size:5.2rem;font-weight:700;line-height:1;color:var(--navy);margin:10px 0 2px}
+.bigscore small{font-size:1.6rem;color:var(--muted);font-weight:500}
+.band{display:inline-block;background:var(--red-bg);color:var(--red);font-weight:800;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 16px;border-radius:999px;margin-top:8px}
+.scorecard p{color:var(--muted);font-size:.92rem;margin:16px 0 0}
+.meter{height:10px;background:#e8ecf3;border-radius:999px;overflow:hidden;margin-top:18px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),#d98a2b 55%,var(--gold));border-radius:999px;transition:width 1.2s ease}
+.meter-scale{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-top:6px;font-weight:700}
+.hero-note{margin-top:34px;color:#b9c6de;font-size:.85rem}
+.hero-note a{color:var(--gold2)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{white-space:nowrap;text-decoration:none;font-weight:700;font-size:.86rem;color:var(--muted);padding:14px 12px;min-height:44px;display:flex;align-items:center}
+.nav a:hover{color:var(--navy)}
+
+section{padding:52px 0 8px}
+.sec-head{max-width:46em;margin-bottom:26px}
+.sec-head h2{font-size:clamp(1.7rem,4vw,2.3rem);font-weight:600;color:var(--navy)}
+.sec-head p{color:var(--muted);margin:10px 0 0}
+.kicker{color:var(--gold);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.7rem;margin:0 0 10px}
+
+/* ---------- before snapshot ---------- */
+.before{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 10px 30px rgba(10,23,48,.07)}
+.before-banner{height:120px;background:linear-gradient(120deg,#123a7d,#1d5bb8 60%,#2a6fd0);position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 18px}
+.plaque{width:64px;height:52px;background:linear-gradient(160deg,#f0d48a,#b98f35);border-radius:6px;border:2px solid #8a6a24;display:flex;align-items:center;justify-content:center;font-size:.5rem;font-weight:800;color:#4d3a08;text-align:center;padding:4px;line-height:1.25}
+.banner-note{position:absolute;right:12px;bottom:10px;background:rgba(10,23,48,.75);color:#fff;font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.before-body{padding:0 28px 28px}
+.avatar{width:104px;height:104px;border-radius:50%;background:linear-gradient(150deg,var(--navy2),var(--navy3));color:var(--gold2);font-family:"Fraunces",serif;font-size:2.2rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:4px solid #fff;margin-top:-52px;position:relative}
+.before h3{font-size:1.7rem;color:var(--navy);margin-top:12px}
+.headline-now{color:var(--ink);font-weight:600;margin:8px 0 0;max-width:52em}
+.meta-line{color:var(--muted);font-size:.9rem;margin-top:8px}
+.meta-line code{background:#eef1f7;padding:2px 7px;border-radius:6px;font-size:.82rem}
+.about-now{background:#f8f9fb;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:18px;font-size:.94rem;color:#33415c}
+.about-now b{color:var(--navy)}
+.gap-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.gap-tags span{background:var(--red-bg);color:var(--red);font-size:.78rem;font-weight:700;padding:6px 12px;border-radius:999px}
+.gap-tags span.good{background:var(--green-bg);color:var(--green)}
+
+/* ---------- verdict ---------- */
+.verdict{background:linear-gradient(150deg,var(--navy),var(--navy3));color:#fff;border-radius:22px;padding:36px}
+.verdict h2{color:#fff;font-size:clamp(1.6rem,3.6vw,2.1rem)}
+.verdict p{color:#d7e0f0;max-width:52em;margin:14px 0 0;font-size:1.02rem}
+.verdict p strong{color:var(--gold2)}
+
+/* ---------- section cards ---------- */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 6px 18px rgba(10,23,48,.05)}
+.card.wide{grid-column:1/-1}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.card h3{font-size:1.3rem;color:var(--navy)}
+.card .sub{color:var(--muted);font-size:.85rem;margin-top:3px}
+.score-pill{flex:none;text-align:center;background:var(--navy);color:#fff;border-radius:14px;padding:8px 14px;min-width:76px}
+.score-pill b{font-family:"Fraunces",serif;font-size:1.5rem;line-height:1}
+.score-pill small{display:block;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold2);font-weight:800;margin-top:3px}
+.bar{height:8px;background:#e8ecf3;border-radius:999px;overflow:hidden;margin:16px 0 4px}
+.bar i{display:block;height:100%;width:0;border-radius:999px;transition:width 1s ease}
+.bar i.hi{background:var(--green)} .bar i.mid{background:#d98a2b} .bar i.lo{background:var(--red)}
+.card h4{margin:18px 0 6px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+.card h4.works{color:var(--green)} .card h4.costs{color:var(--red)}
+.card ul{margin:0;padding-left:18px;color:#33415c;font-size:.94rem}
+.card li{margin:5px 0}
+.card li::marker{color:var(--gold)}
+
+/* ---------- two col panels ---------- */
+.panels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.panel h3{font-size:1.25rem;color:var(--navy);margin-bottom:12px}
+.panel ul{margin:0;padding-left:18px;color:#33415c;font-size:.94rem}
+.panel li{margin:6px 0}
+.panel li::marker{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chips span{font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--amber-bg);color:var(--amber)}
+.chips span.have{background:var(--green-bg);color:var(--green)}
+.chips span.miss{background:var(--red-bg);color:var(--red)}
+
+/* ---------- content chart ---------- */
+.chart{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.chart-row{display:grid;grid-template-columns:230px 1fr 64px;align-items:center;gap:14px;margin:14px 0;font-size:.9rem}
+.chart-row .lbl{font-weight:700;color:var(--navy)}
+.chart-row .lbl small{display:block;font-weight:600;color:var(--muted);font-size:.78rem}
+.track{height:22px;background:#eef1f7;border-radius:8px;overflow:hidden}
+.track i{display:block;height:100%;width:0;border-radius:8px;transition:width 1s ease}
+.track i.gold{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.track i.navy{background:linear-gradient(90deg,var(--navy2),var(--navy3))}
+.track i.grey{background:#b7c1d4}
+.chart-row .val{font-weight:800;color:var(--navy);text-align:right}
+.chart-note{color:var(--muted);font-size:.88rem;margin-top:16px}
+
+/* ---------- closing ---------- */
+.closing{background:radial-gradient(800px 420px at 15% -10%,#1d3d73 0%,transparent 60%),linear-gradient(155deg,var(--navy),var(--navy3));color:#fff;border-radius:24px;padding:42px 36px;margin:56px 0 60px}
+.closing h2{color:#fff;font-size:clamp(1.8rem,4.4vw,2.6rem);max-width:18em}
+.closing .lead{color:#d7e0f0;max-width:50em;margin:16px 0 0}
+.fixgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.fix{background:rgba(255,255,255,.06);border:1px solid rgba(201,162,75,.4);border-radius:14px;padding:18px}
+.fix b{color:var(--gold2);display:block;margin-bottom:6px;font-size:.95rem}
+.fix p{margin:0;color:#d7e0f0;font-size:.9rem}
+.final-line{font-family:"Fraunces",serif;font-size:clamp(1.3rem,3.4vw,1.8rem);line-height:1.35;margin:36px 0 0;max-width:30em}
+.final-line em{color:var(--gold2);font-style:normal}
+.signoff{margin-top:30px;padding-top:22px;border-top:1px solid rgba(201,162,75,.35);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.signoff .team{font-weight:800;letter-spacing:.06em}
+.signoff a{color:var(--gold2);font-weight:700;text-decoration:none;padding:10px 0;display:inline-block}
+footer{color:var(--muted);font-size:.82rem;padding:0 0 44px;text-align:center}
+
+@media (max-width:820px){
+  .hero-grid,.cards,.panels{grid-template-columns:1fr}
+  .fixgrid{grid-template-columns:1fr}
+  .chart-row{grid-template-columns:1fr;gap:6px}
+  .chart-row .val{text-align:left}
+  .verdict,.closing{padding:28px 22px}
+  .before-body{padding:0 20px 24px}
+  .plaque{width:52px;height:44px}
+  section{padding-top:40px}
+}
+@media print{
+  .nav{display:none}
+  body{background:#fff}
+  .card,.panel,.chart,.before{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandrow">
+      <div class="brand">PREVOXA<span>360</span><small>YOUR EXPERIENCE. BETTER PRESENTED.</small></div>
+      <div class="audit-tag">Personal Branding Audit</div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">LinkedIn Audit Report</p>
+        <h1>Arvind Chittora</h1>
+        <p class="role">Managing Director, <strong>Sonoco India GCC</strong> and Director, <strong>Sonoco Conitex India</strong>. Hyderabad. This audit looks at one question only: does your profile build <strong>your</strong> name as a GCC leader, speaker and board voice, or does it only describe your job?</p>
+        <div class="facts">
+          <div class="fact"><b>29+ years</b>global leadership</div>
+          <div class="fact"><b>4,059</b>followers</div>
+          <div class="fact"><b>500+</b>connections</div>
+          <div class="fact"><b>2 to 3</b>posts a week</div>
+          <div class="fact"><b>MBA, CMA, CS</b>plus DIEM and B.Com</div>
+        </div>
+        <p class="hero-note">Profile reviewed live on 30 December 2026: <a href="https://www.linkedin.com/in/arvind-chittora-6398661/" target="_blank" rel="noopener">linkedin.com/in/arvind-chittora-6398661</a></p>
+      </div>
+
+      <div class="scorecard">
+        <div class="label">Personal Branding Score</div>
+        <div class="bigscore">50<small>/100</small></div>
+        <span class="band">Poor</span>
+        <div class="meter"><i data-w="50"></i></div>
+        <div class="meter-scale"><span>0</span><span>65 Average</span><span>80 Good</span><span>100</span></div>
+        <p>Your authority is real. Your profile is not carrying it. Half the score is lost on presentation, not on substance.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" aria-label="Report sections">
+  <div class="wrap">
+    <a href="#before">Before</a>
+    <a href="#verdict">Verdict</a>
+    <a href="#sections">Section Scores</a>
+    <a href="#positioning">Positioning</a>
+    <a href="#content">Content</a>
+    <a href="#fix">We Can Fix This</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- BEFORE -->
+  <section id="before">
+    <div class="sec-head">
+      <p class="kicker">Before Snapshot</p>
+      <h2>What a visitor sees today</h2>
+      <p>A first time visitor, a conference organiser, a journalist or a fellow GCC head, lands here and reads a corporate designation. Nothing on this screen tells them what you are known for.</p>
+    </div>
+
+    <div class="before">
+      <div class="before-banner" aria-label="Current banner: blue background with four award plaques">
+        <div class="plaque">GCC Leader of the Year</div>
+        <div class="plaque">Award Plaque</div>
+        <div class="plaque">Award Plaque</div>
+        <div class="plaque">Award Plaque</div>
+        <span class="banner-note">Banner text too small to read</span>
+      </div>
+      <div class="before-body">
+        <div class="avatar" aria-hidden="true">AC</div>
+        <h3>Arvind Chittora</h3>
+        <p class="headline-now">Managing Director - Sonoco India GCC | Director - Sonoco Conitex India (100% subsidiaries of Sonoco USA, a USD 7.0 Bn NYSE Listed Company) | MBA | CMA | CS | DIEM | B.Com</p>
+        <p class="meta-line">Hyderabad, India &nbsp;·&nbsp; 4,059 followers &nbsp;·&nbsp; 500+ connections &nbsp;·&nbsp; URL not customised: <code>arvind-chittora-6398661</code></p>
+        <div class="about-now">
+          <b>About, in short:</b> roughly 185 words of corporate summary that moves between third person and first person. It states 29+ years and lists competencies inside sentences, but there is no personal story, no point of view, no numbers beyond the years, and no invitation to connect, invite or follow.
+        </div>
+        <div class="gap-tags">
+          <span class="good">Professional photo</span>
+          <span class="good">Active posting</span>
+          <span>No Featured section</span>
+          <span>0 recommendations</span>
+          <span>No Honours section</span>
+          <span>No speaking or media route</span>
+          <span>Revenue stated 3 different ways</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERDICT -->
+  <section id="verdict">
+    <div class="verdict">
+      <p class="kicker">The Verdict</p>
+      <h2>You have the authority. Your profile reads like a CV.</h2>
+      <p>You lead a GCC and sit on a board. You win awards, you speak on panels at IIM Kashipur, GCCPROS, ISF and ET GCC forums, you have been on a podcast, and when you post, your audience responds. That is a personal brand already forming in your feed.</p>
+      <p>But your profile itself works against it. <strong>Your headline says where you work, not what you are known for.</strong> Your proof is buried in a banner nobody can read and in posts that scroll away. There is no Featured section, no Honours section and not one recommendation. Twenty five years at Sonoco are compressed into a single entry with no numbers at all.</p>
+      <p>Anyone who discovers you through a panel or a post, then checks your profile to decide whether to invite, quote or follow you, gets a designation and a list of degrees. They do not get a leader with a point of view. That gap is the whole audit.</p>
+    </div>
+  </section>
+
+  <!-- SECTION SCORES -->
+  <section id="sections">
+    <div class="sec-head">
+      <p class="kicker">Section by Section</p>
+      <h2>Where the 50 points went</h2>
+      <p>Scored for personal branding only: recognition, authority, search visibility and proof. Not for job search.</p>
+    </div>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top">
+          <div><h3>Photo</h3><div class="sub">First impression in every feed, comment and search result</div></div>
+          <div class="score-pill"><b>8</b><small>of 10</small></div>
+        </div>
+        <div class="bar"><i class="hi" data-w="80"></i></div>
+        <h4 class="works">What works</h4>
+        <ul>
+          <li>Professional dark suit headshot. You look like the MD your headline claims.</li>
+          <li>Clear face, formal setting, nothing distracting behind you.</li>
+        </ul>
+        <h4 class="costs">What it costs you</h4>
+        <ul>
+          <li>It is correct, not memorable. At comment size it reads as one more corporate headshot, with nothing that makes a scroller stop and recognise you.</li>
+          <li>No visual identity ties the photo to your banner, posts or event photos, so recognition does not compound.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div><h3>Banner</h3><div class="sub">Your largest free billboard, currently unreadable</div></div>
+          <div class="score-pill"><b>6</b><small>of 10</small></div>
+        </div>
+        <div class="bar"><i class="mid" data-w="60"></i></div>
+        <h4 class="works">What works</h4>
+        <ul>
+          <li>The instinct is right. Four award plaques, including GCC Leader of the Year, signal recognition at a glance.</li>
+        </ul>
+        <h4 class="costs">What it costs you</h4>
+        <ul>
+          <li>The plaque text is too small to read on desktop and disappears completely on mobile, where most visitors see you.</li>
+          <li>No positioning line, no topics you speak on, no call to action. Your best proof is decoration instead of a statement.</li>
+          <li>Awards belong in Featured and Honours where they can be clicked and verified. On the banner they only blur.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div><h3>Headline</h3><div class="sub">The one line that travels with every post and comment</div></div>
+          <div class="score-pill"><b>6</b><small>of 15</small></div>
+        </div>
+        <div class="bar"><i class="lo" data-w="40"></i></div>
+        <h4 class="works">What works</h4>
+        <ul>
+          <li>Both roles are stated clearly, and the NYSE parent adds scale and credibility.</li>
+        </ul>
+        <h4 class="costs">What it costs you</h4>
+        <ul>
+          <li>It is a designation plus five qualifications. There is no positioning phrase, nothing like GCC Leader or Speaker, that tells the market what to remember you for.</li>
+          <li>The parent company revenue line spends your most valuable characters on Sonoco, not on you.</li>
+          <li>Search terms a conference organiser or journalist would type, GCC leader Hyderabad, shared services, GBS, finance transformation, board director, are missing or buried.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div><h3>About</h3><div class="sub">Where a visitor decides whether to follow you</div></div>
+        <div class="score-pill"><b>7</b><small>of 15</small></div>
+        </div>
+        <div class="bar"><i class="lo" data-w="47"></i></div>
+        <h4 class="works">What works</h4>
+        <ul>
+          <li>Seniority and scope come through: 29+ years, global leadership, operational excellence.</li>
+        </ul>
+        <h4 class="costs">What it costs you</h4>
+        <ul>
+          <li>Roughly 185 words that switch between third person and first person. It reads like a company bio pasted in, not a person speaking.</li>
+          <li>No story and no why. Nothing about the journey from finance to plant leadership to building a GCC, which is exactly the story peers would follow you for.</li>
+          <li>No numbers beyond the years, competencies hidden inside sentences instead of listed, and no closing invitation for speaking, panels or media.</li>
+        </ul>
+      </article>
+
+      <article class="card wide">
+        <div class="card-top">
+          <div><h3>Experience</h3><div class="sub">25 years at Sonoco, compressed into one entry with zero numbers</div></div>
+          <div class="score-pill"><b>8</b><small>of 25</small></div>
+        </div>
+        <div class="bar"><i class="lo" data-w="32"></i></div>
+        <h4 class="works">What works</h4>
+        <ul>
+          <li>Longevity itself is proof. September 2001 to today at one global company, across the USA, Europe and Asia, is a serious leadership arc.</li>
+        </ul>
+        <h4 class="costs">What it costs you</h4>
+        <ul>
+          <li>One compressed entry covers finance, plant leadership, the GCC and the board. The progression is invisible, so the most interesting part of your story, how a finance professional became a GCC MD, never gets told.</li>
+          <li>Not a single number: no team size, no GCC headcount, no revenue or savings, no growth. Authority without scale is just a title.</li>
+          <li>Only two entries in total, and the earlier Tata Toyo Radiator role from 1999 to 2001 is blank. The profile looks unfinished at exactly the point a board or panel vetter reads closely.</li>
+          <li>The company revenue figure is inconsistent across your profile, stated as 7.0, 7.3 and 5.8 billion in different places. Small detail, real credibility cost.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div><h3>Skills</h3><div class="sub">50 skills, pointed at your past instead of your position</div></div>
+          <div class="score-pill"><b>5</b><small>of 10</small></div>
+        </div>
+        <div class="bar"><i class="mid" data-w="50"></i></div>
+        <h4 class="works">What works</h4>
+        <ul>
+          <li>The right themes exist. GCC set up and Service Delivery sit at the top.</li>
+        </ul>
+        <h4 class="costs">What it costs you</h4>
+        <ul>
+          <li>Your top skills carry only 2 endorsements each. For a leader with 4,059 followers, that reads as unendorsed.</li>
+          <li>Legacy skills like SAP R/3, SOX and cost accounting dilute the MD positioning and pull your search profile toward hands on finance roles.</li>
+          <li>No certifications section either, despite CMA and CS, and education formatting is inconsistent.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="card-top">
+          <div><h3>Visibility and Content</h3><div class="sub">Your strongest section, and still under built</div></div>
+          <div class="score-pill"><b>10</b><small>of 15</small></div>
+        </div>
+        <div class="bar"><i class="mid" data-w="67"></i></div>
+        <h4 class="works">What works</h4>
+        <ul>
+          <li>Real consistency: 2 to 3 posts a week, 9 authored posts and 1 repost in your last 10. Most leaders at your level post nothing.</li>
+          <li>Credible stages: IIM Kashipur, GCCPROS, ISF, an ET GCC feature and a NxtWave podcast. Genuine thought leadership is starting to appear alongside the announcements.</li>
+        </ul>
+        <h4 class="costs">What it costs you</h4>
+        <ul>
+          <li>Most posts announce events and awards. Announcements get congratulations, frameworks get followers, invitations and quotes.</li>
+          <li>No series, no newsletter, no named point of view that a reader can subscribe to and recognise.</li>
+          <li>Nothing is pinned or featured, so your best moments scroll away within days. 0 recommendations received means nobody else is vouching for you on the page either.</li>
+        </ul>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- POSITIONING -->
+  <section id="positioning">
+    <div class="sec-head">
+      <p class="kicker">Personal Branding Gaps</p>
+      <h2>Positioning, search and proof</h2>
+      <p>A personal brand needs three things working together: a phrase the market repeats, search terms that surface you, and proof a visitor can verify in one click. You currently have fragments of all three, assembled as none.</p>
+    </div>
+
+    <div class="panels">
+      <div class="panel">
+        <h3>Search visibility is weak</h3>
+        <p style="color:#33415c;font-size:.94rem;margin:0 0 12px">When an organiser, journalist or peer searches for a voice on GCCs, these are the terms that should surface you. Today most are missing or diluted across your headline, About and skills.</p>
+        <div class="chips">
+          <span>GCC leader Hyderabad</span>
+          <span>Shared services / GBS</span>
+          <span>Finance transformation</span>
+          <span>Board director</span>
+          <span>Sustainable packaging</span>
+          <span>Speaker</span>
+        </div>
+        <ul style="margin-top:16px">
+          <li>Your URL still carries a number suffix, which looks unclaimed on a visiting card, a panel bio or a press quote.</li>
+          <li>There is no website link and no contact route for speaking or media, so interest has nowhere to go.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Proof exists, it is just buried</h3>
+        <ul>
+          <li><b>No Featured section.</b> The ET GCC feature, the podcast and the Top 50 recognition should be the first thing a visitor can open.</li>
+          <li><b>No Honours section,</b> despite award plaques filling your banner. The awards are visible but not verifiable.</li>
+          <li><b>0 recommendations received.</b> One line each from a peer, a team leader and an industry body would do more than another award post.</li>
+          <li><b>No certifications section</b> for CMA and CS, and education entries are formatted inconsistently.</li>
+          <li><b>Three revenue figures</b> for the same company across the profile. Pick one, date it, and the credibility question disappears.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTENT -->
+  <section id="content">
+    <div class="sec-head">
+      <p class="kicker">Content Deep Dive</p>
+      <h2>Your audience already told you what works</h2>
+      <p>Reactions on your recent posts show a clear pattern. Recognition of you personally outperforms everything else. Company content is your weakest performer.</p>
+    </div>
+
+    <div class="chart">
+      <div class="chart-row">
+        <div class="lbl">Top 50 GCC Leaders, Hyderabad<small>Personal recognition post, your best performer</small></div>
+        <div class="track"><i class="gold" data-w="100"></i></div>
+        <div class="val">219</div>
+      </div>
+      <div class="chart-row">
+        <div class="lbl">Award announcement posts<small>Strong, but congratulations do not build a following</small></div>
+        <div class="track"><i class="navy" data-w="78"></i></div>
+        <div class="val">94 to 171</div>
+      </div>
+      <div class="chart-row">
+        <div class="lbl">Company repost<small>Weakest performer in your recent feed</small></div>
+        <div class="track"><i class="grey" data-w="28"></i></div>
+        <div class="val">61</div>
+      </div>
+      <p class="chart-note">Reactions as observed on your recent posts at the time of this audit. The lesson is not to post more awards. It is that people follow <b>you</b>, your judgement and your experience, not the company page. Original posts in your own voice are where your brand compounds.</p>
+    </div>
+
+    <div class="panels" style="margin-top:18px">
+      <div class="panel">
+        <h3>Content pillars you already have</h3>
+        <div class="chips">
+          <span class="have">GCC leadership</span>
+          <span class="have">AI in the GCC</span>
+          <span class="have">Talent and teams</span>
+          <span class="have">Panels and awards</span>
+        </div>
+        <p style="color:#33415c;font-size:.94rem">These four themes are already present in your feed. They need structure, not invention: named, repeated and written as your point of view rather than event reports.</p>
+      </div>
+      <div class="panel">
+        <h3>Pillars still missing</h3>
+        <div class="chips">
+          <span class="miss">GCC build playbook</span>
+          <span class="miss">Manufacturing and sustainable packaging</span>
+          <span class="miss">Finance and governance</span>
+          <span class="miss">Your personal story</span>
+        </div>
+        <p style="color:#33415c;font-size:.94rem">These are the topics only you can own: building a GCC from inside a manufacturing major, board level governance, and a 25 year journey across three continents. None of them appear as a deliberate thread today.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section id="fix" style="padding-top:8px">
+    <div class="closing">
+      <p class="kicker">The Fix</p>
+      <h2>We can fix this, and handle the profile for you.</h2>
+      <p class="lead">You do not need a new career story. You need the one you already have, positioned properly and published consistently. That is the work we do end to end.</p>
+
+      <div class="fixgrid">
+        <div class="fix"><b>Positioning first</b><p>One clear phrase for what you are known for, carried through your headline, banner and About, with the search terms organisers and peers actually use.</p></div>
+        <div class="fix"><b>Headline and banner</b><p>A headline that leads with your authority instead of your employer, and a banner that states your topics in words people can read on a phone.</p></div>
+        <div class="fix"><b>About with a story</b><p>Your journey in your own voice, competencies listed cleanly, and a clear route for speaking, panels and media enquiries.</p></div>
+        <div class="fix"><b>Experience with proof</b><p>Your Sonoco years split into the roles you actually held, each with the scale and numbers that make authority believable.</p></div>
+        <div class="fix"><b>Featured, Honours, recommendations</b><p>Your feature, podcast and awards placed where visitors can open them, honours recorded properly, and recommendations requested from the right people.</p></div>
+        <div class="fix"><b>Content that compounds</b><p>Defined pillars, a recognisable series and original thought leadership in your voice, handled by experts so it happens every week.</p></div>
+      </div>
+
+      <p class="final-line">Don't get time to manage your LinkedIn? <em>Let us do it, handled by an expert, 100% manual and personalised.</em></p>
+
+      <div class="signoff">
+        <div class="team">Team Prevoxa360</div>
+        <a href="https://www.prevoxa360.com" target="_blank" rel="noopener">www.prevoxa360.com</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Personal branding audit prepared by Prevoxa360 from your public LinkedIn profile, reviewed 30 December 2026. Scores reflect presentation and positioning, not professional capability.</div>
+</footer>
+
+<script>
+(function(){
+  var bars = document.querySelectorAll('[data-w]');
+  function fill(el){ el.style.width = el.getAttribute('data-w') + '%'; }
+  if (!('IntersectionObserver' in window)) { bars.forEach(fill); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { fill(e.target); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.25});
+  bars.forEach(function(b){ io.observe(b); });
+})();
+</script>
+</body>
+</html>
