@@ -22,8 +22,8 @@
   function fieldVal(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
   function saveStep(step) {
     var name = 'LinkedIn Trial 99 Customer';
-    var phone = fieldVal('mPhone').replace(/\D/g, '').slice(-10);
-    var email = fieldVal('mEmail');
+    var phone = '9211487714';
+    var email = 'trial99@prevoxa360.com';
 
     var linkedinUrl = fieldVal('mLinkedinUrl');
     var goal = (window.trialState && window.trialState.goal) || '';
@@ -38,8 +38,8 @@
     var t = btn.textContent || '';
     if (/Activate Your Trial Now/i.test(t)) {
       var name = 'LinkedIn Trial 99 Customer';
-      var phone = fieldVal('mPhone').replace(/\D/g, '').slice(-10);
-      var email = fieldVal('mEmail');
+      var phone = '9211487714';
+      var email = 'trial99@prevoxa360.com';
       if (false) {
         e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
         showStatus(!/^[6-9][0-9]{9}$/.test(phone) ? 'Please enter a valid 10 digit WhatsApp number starting with 6 to 9.' : 'Please enter your full name and a valid email address.', true);
@@ -55,8 +55,8 @@
   window.prevoxaTrialPay = function (state) {
     state = state || {};
     var name = String(state.name || 'LinkedIn Trial 99 Customer').trim();
-    var phone = String(state.phone || '').replace(/\D/g, '').slice(-10);
-    var email = String(state.email || '').trim();
+    var phone = String(state.phone || '9211487714').replace(/\D/g, '').slice(-10);
+    var email = String(state.email || 'trial99@prevoxa360.com').trim();
     if (false) { showStatus('Please enter your full name, a valid 10 digit WhatsApp number starting with 6 to 9, and a valid email.', true); return false; }
     if (busy) return false;
     busy = true;
