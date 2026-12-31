@@ -186,7 +186,7 @@ if(document.readyState!=='loading')init();else document.addEventListener('DOMCon
 /* Brand always left; existing coupon enrol forms become Pay Now with summary below. */
 (function(){function init(){
  var st=document.createElement('style');st.textContent='.p360-brand{order:-1!important;margin-right:auto!important}';document.head.appendChild(st);
- var info=/linkedin-management/.test(location.pathname)?['360 Executive Authority','\u20B949,999']:/job-ready/.test(location.pathname)?['Career Accelerator','\u20B924,999']:/linkedin-profile-makeover/.test(location.pathname)?['LinkedIn Makeover','\u20B910,618.82']:/resume/.test(location.pathname)?['Starter Resume','\u20B91,178.82']:null;
+ var info=/linkedin-management/.test(location.pathname)?['360 Executive Authority','\u20B915,000/month']:/job-ready/.test(location.pathname)?['Career Accelerator','\u20B924,999']:/linkedin-profile-makeover/.test(location.pathname)?['LinkedIn Makeover','\u20B910,618.82']:/resume/.test(location.pathname)?['Starter Resume','\u20B91,178.82']:null;
  if(!info)return;
  document.querySelectorAll('form').forEach(function(f){
   if(f.dataset.p360CouponForm||f.id==='p360Form')return;
