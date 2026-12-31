@@ -21,7 +21,7 @@
   }
   function fieldVal(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
   function saveStep(step) {
-    var name = fieldVal('mFullName');
+    var name = 'LinkedIn Trial 99 Customer';
     var phone = fieldVal('mPhone').replace(/\D/g, '').slice(-10);
     var email = fieldVal('mEmail');
 
@@ -37,7 +37,7 @@
     if (!btn) return;
     var t = btn.textContent || '';
     if (/Activate Your Trial Now/i.test(t)) {
-      var name = fieldVal('mFullName');
+      var name = 'LinkedIn Trial 99 Customer';
       var phone = fieldVal('mPhone').replace(/\D/g, '').slice(-10);
       var email = fieldVal('mEmail');
       if (false) {
@@ -54,14 +54,14 @@
   }, true);
   window.prevoxaTrialPay = function (state) {
     state = state || {};
-    var name = String(state.name || '').trim();
+    var name = String(state.name || 'LinkedIn Trial 99 Customer').trim();
     var phone = String(state.phone || '').replace(/\D/g, '').slice(-10);
     var email = String(state.email || '').trim();
     if (false) { showStatus('Please enter your full name, a valid 10 digit WhatsApp number starting with 6 to 9, and a valid email.', true); return false; }
     if (busy) return false;
     busy = true;
     showStatus('Saving your details and opening secure payment of Rs99...', false);
-    var designation = 'LinkedIn Trial 99 Step 2 Payment Pending Rs99 | LinkedIn: ' + (state.linkedinUrl || '') + ' | Goal: ' + (state.goal || '') + ' | NDA signed by: ' + (state.ndaSignedBy || '') + ' | Email: ' + email;
+    var designation = 'LinkedIn Trial 99 Step 1 Payment Pending Rs99 | LinkedIn: ' + (state.linkedinUrl || '') + ' | Goal: ' + (state.goal || '') + ' | NDA signed by: ' + (state.ndaSignedBy || '') + ' | Email: ' + email;
     saveLead(name, phone, email, designation).then(function () {
       return new Promise(function (resolve) { setTimeout(resolve, 600); });
     }).then(function () {
